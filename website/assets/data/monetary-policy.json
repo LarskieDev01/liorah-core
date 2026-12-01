@@ -1,0 +1,226 @@
+{
+  "status": "proposed protocol specification — not a live network",
+  "currencyName": "Liorah",
+  "symbol": "LIO (provisional; symbol conflicts unresolved)",
+  "smallestUnit": "Lumi",
+  "decimals": 8,
+  "lumiPerLio": 100000000,
+  "nominalMaxSupplyLio": 21000000,
+  "initialSubsidyLumi": 5000000000,
+  "halvingIntervalBlocks": 210000,
+  "targetBlockIntervalSeconds": 600,
+  "coinbaseMaturityBlocks": 100,
+  "premine": 0,
+  "founderAllocation": 0,
+  "investorAllocation": 0,
+  "developerTax": null,
+  "charityTax": null,
+  "tailEmission": null,
+  "scheduledIssuanceLumi": 2099999997690000,
+  "scheduledIssuanceLio": "20,999,999.97690000",
+  "spendableIssuanceLumiAssumingUnspendableGenesis": 2099994997690000,
+  "spendableIssuanceLio": "20,999,949.97690000",
+  "erasWithNonZeroSubsidy": 33,
+  "firstZeroSubsidyHeight": 6930000,
+  "arithmetic": "integer only: subsidy = initialSubsidyLumi >> floor(height / halvingIntervalBlocks)",
+  "eras": [
+    {
+      "era": 0,
+      "startHeight": 0,
+      "subsidyLumi": 5000000000,
+      "cumulativeLumi": 1050000000000000
+    },
+    {
+      "era": 1,
+      "startHeight": 210000,
+      "subsidyLumi": 2500000000,
+      "cumulativeLumi": 1575000000000000
+    },
+    {
+      "era": 2,
+      "startHeight": 420000,
+      "subsidyLumi": 1250000000,
+      "cumulativeLumi": 1837500000000000
+    },
+    {
+      "era": 3,
+      "startHeight": 630000,
+      "subsidyLumi": 625000000,
+      "cumulativeLumi": 1968750000000000
+    },
+    {
+      "era": 4,
+      "startHeight": 840000,
+      "subsidyLumi": 312500000,
+      "cumulativeLumi": 2034375000000000
+    },
+    {
+      "era": 5,
+      "startHeight": 1050000,
+      "subsidyLumi": 156250000,
+      "cumulativeLumi": 2067187500000000
+    },
+    {
+      "era": 6,
+      "startHeight": 1260000,
+      "subsidyLumi": 78125000,
+      "cumulativeLumi": 2083593750000000
+    },
+    {
+      "era": 7,
+      "startHeight": 1470000,
+      "subsidyLumi": 39062500,
+      "cumulativeLumi": 2091796875000000
+    },
+    {
+      "era": 8,
+      "startHeight": 1680000,
+      "subsidyLumi": 19531250,
+      "cumulativeLumi": 2095898437500000
+    },
+    {
+      "era": 9,
+      "startHeight": 1890000,
+      "subsidyLumi": 9765625,
+      "cumulativeLumi": 2097949218750000
+    },
+    {
+      "era": 10,
+      "startHeight": 2100000,
+      "subsidyLumi": 4882812,
+      "cumulativeLumi": 2098974609270000
+    },
+    {
+      "era": 11,
+      "startHeight": 2310000,
+      "subsidyLumi": 2441406,
+      "cumulativeLumi": 2099487304530000
+    },
+    {
+      "era": 12,
+      "startHeight": 2520000,
+      "subsidyLumi": 1220703,
+      "cumulativeLumi": 2099743652160000
+    },
+    {
+      "era": 13,
+      "startHeight": 2730000,
+      "subsidyLumi": 610351,
+      "cumulativeLumi": 2099871825870000
+    },
+    {
+      "era": 14,
+      "startHeight": 2940000,
+      "subsidyLumi": 305175,
+      "cumulativeLumi": 2099935912620000
+    },
+    {
+      "era": 15,
+      "startHeight": 3150000,
+      "subsidyLumi": 152587,
+      "cumulativeLumi": 2099967955890000
+    },
+    {
+      "era": 16,
+      "startHeight": 3360000,
+      "subsidyLumi": 76293,
+      "cumulativeLumi": 2099983977420000
+    },
+    {
+      "era": 17,
+      "startHeight": 3570000,
+      "subsidyLumi": 38146,
+      "cumulativeLumi": 2099991988080000
+    },
+    {
+      "era": 18,
+      "startHeight": 3780000,
+      "subsidyLumi": 19073,
+      "cumulativeLumi": 2099995993410000
+    },
+    {
+      "era": 19,
+      "startHeight": 3990000,
+      "subsidyLumi": 9536,
+      "cumulativeLumi": 2099997995970000
+    },
+    {
+      "era": 20,
+      "startHeight": 4200000,
+      "subsidyLumi": 4768,
+      "cumulativeLumi": 2099998997250000
+    },
+    {
+      "era": 21,
+      "startHeight": 4410000,
+      "subsidyLumi": 2384,
+      "cumulativeLumi": 2099999497890000
+    },
+    {
+      "era": 22,
+      "startHeight": 4620000,
+      "subsidyLumi": 1192,
+      "cumulativeLumi": 2099999748210000
+    },
+    {
+      "era": 23,
+      "startHeight": 4830000,
+      "subsidyLumi": 596,
+      "cumulativeLumi": 2099999873370000
+    },
+    {
+      "era": 24,
+      "startHeight": 5040000,
+      "subsidyLumi": 298,
+      "cumulativeLumi": 2099999935950000
+    },
+    {
+      "era": 25,
+      "startHeight": 5250000,
+      "subsidyLumi": 149,
+      "cumulativeLumi": 2099999967240000
+    },
+    {
+      "era": 26,
+      "startHeight": 5460000,
+      "subsidyLumi": 74,
+      "cumulativeLumi": 2099999982780000
+    },
+    {
+      "era": 27,
+      "startHeight": 5670000,
+      "subsidyLumi": 37,
+      "cumulativeLumi": 2099999990550000
+    },
+    {
+      "era": 28,
+      "startHeight": 5880000,
+      "subsidyLumi": 18,
+      "cumulativeLumi": 2099999994330000
+    },
+    {
+      "era": 29,
+      "startHeight": 6090000,
+      "subsidyLumi": 9,
+      "cumulativeLumi": 2099999996220000
+    },
+    {
+      "era": 30,
+      "startHeight": 6300000,
+      "subsidyLumi": 4,
+      "cumulativeLumi": 2099999997060000
+    },
+    {
+      "era": 31,
+      "startHeight": 6510000,
+      "subsidyLumi": 2,
+      "cumulativeLumi": 2099999997480000
+    },
+    {
+      "era": 32,
+      "startHeight": 6720000,
+      "subsidyLumi": 1,
+      "cumulativeLumi": 2099999997690000
+    }
+  ]
+}

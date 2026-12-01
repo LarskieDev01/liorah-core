@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="ct cd">
+  <title id="ct">LIORAH research coin illustration</title>
+  <desc id="cd">A stylised gold coin bearing the letter L and a small star, surrounded by an orbit of linked blocks representing a chain of verified blocks.</desc>
+  <defs>
+    <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6C65C"/><stop offset="1" stop-color="#8F6C27"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#D4AF37" stop-opacity=".22"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="240" cy="240" r="230" fill="url(#glow)"/>
+  <circle cx="240" cy="240" r="196" fill="none" stroke="#243449" stroke-width="1" stroke-dasharray="2 8"/>
+  <g class="orbit">
+    <g fill="#111C2A" stroke="#D4AF37" stroke-opacity=".7" stroke-width="1.5">
+      <rect x="226" y="30" width="28" height="28" rx="5"/>
+      <rect x="406" y="226" width="28" height="28" rx="5"/>
+      <rect x="226" y="422" width="28" height="28" rx="5"/>
+      <rect x="46" y="226" width="28" height="28" rx="5"/>
+      <rect x="367" y="99" width="22" height="22" rx="4"/>
+      <rect x="367" y="359" width="22" height="22" rx="4"/>
+      <rect x="91" y="359" width="22" height="22" rx="4"/>
+      <rect x="91" y="99" width="22" height="22" rx="4"/>
+    </g>
+  </g>
+  <circle cx="240" cy="240" r="132" fill="#0A111B" stroke="url(#cg)" stroke-width="6"/>
+  <circle cx="240" cy="240" r="114" fill="none" stroke="#D4AF37" stroke-opacity=".35" stroke-width="1.5"/>
+  <circle cx="240" cy="240" r="104" fill="none" stroke="#D4AF37" stroke-opacity=".15" stroke-width="1" stroke-dasharray="1 5"/>
+  <path d="M206 176v118h76" fill="none" stroke="url(#cg)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path class="pulse" d="M276 160l6 16.5 16.5 6-16.5 6-6 16.5-6-16.5-16.5-6 16.5-6z" fill="#F1F5F9"/>
+</svg>

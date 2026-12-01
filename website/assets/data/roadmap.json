@@ -1,0 +1,174 @@
+{
+  "lastVerified": "2026-12-01",
+  "documents": [
+    {
+      "id": "LIO-001",
+      "title": "Project Charter",
+      "status": "approved"
+    },
+    {
+      "id": "LIO-002",
+      "title": "Vision, Mission and Cryptocurrency Differentiation",
+      "status": "approved"
+    },
+    {
+      "id": "LIO-003",
+      "title": "High-Level Solution Architecture",
+      "status": "approved"
+    },
+    {
+      "id": "LIO-004",
+      "title": "Low-Level Solution Architecture",
+      "status": "approved"
+    },
+    {
+      "id": "LIO-005",
+      "title": "Consensus and Mining Architecture",
+      "status": "approved"
+    },
+    {
+      "id": "LIO-006",
+      "title": "Coin Economics and Monetary Policy",
+      "status": "approved"
+    },
+    {
+      "id": "LIO-007",
+      "title": "Security and Threat Architecture",
+      "status": "approved"
+    },
+    {
+      "id": "LIO-008",
+      "title": "Infrastructure and Decentralized Network Architecture",
+      "status": "approved"
+    },
+    {
+      "id": "LIO-009",
+      "title": "Legal and Regulatory Assessment",
+      "status": "approved"
+    },
+    {
+      "id": "LIO-010",
+      "title": "Testing, Quality Assurance and Acceptance Criteria",
+      "status": "approved"
+    },
+    {
+      "id": "LIO-011",
+      "title": "Official Liorah Whitepaper Research Draft",
+      "status": "approved"
+    },
+    {
+      "id": "LIO-012",
+      "title": "Master Architecture Final Approval",
+      "status": "approved"
+    },
+    {
+      "id": "LIO-013",
+      "title": "Source Code Development",
+      "status": "progress"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "LIO-013.01",
+      "title": "Development Environment Preparation",
+      "status": "progress",
+      "evidence": "A cloud build container was inspected (Ubuntu 24.04, 4 vCPU, 15 GiB RAM, C++/CMake/Python/Docker present). The owner's own workstation has not been inspected."
+    },
+    {
+      "id": "LIO-013.02",
+      "title": "Bitcoin Core Baseline Verification",
+      "status": "pending",
+      "evidence": "Candidate v31.3 tag observed upstream (commit 107ecee166a4ddf7acb8d9cc9b8627888becea91). Signature, support status and build not yet verified."
+    },
+    {
+      "id": "LIO-013.03",
+      "title": "Repository Foundation",
+      "status": "blocked",
+      "evidence": "Documentation and website prepared locally. Target private repository not yet reachable from the build session."
+    },
+    {
+      "id": "LIO-013.04",
+      "title": "Independent Network Identity",
+      "status": "pending",
+      "evidence": "Magic bytes, prefixes, ports, seeds and data directories. Gated on legal scope clarification."
+    },
+    {
+      "id": "LIO-013.05",
+      "title": "Experimental Genesis Block",
+      "status": "pending",
+      "evidence": "Not generated. Gated on legal scope clarification."
+    },
+    {
+      "id": "LIO-013.06",
+      "title": "Monetary Configuration",
+      "status": "pending",
+      "evidence": "Schedule specified and verified arithmetically; not implemented in code."
+    },
+    {
+      "id": "LIO-013.07",
+      "title": "Blockchain Engine",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "id": "LIO-013.08",
+      "title": "Mining Engine",
+      "status": "pending",
+      "evidence": "No mining of any kind has been performed."
+    },
+    {
+      "id": "LIO-013.09",
+      "title": "Peer-to-Peer Networking",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "id": "LIO-013.10",
+      "title": "Wallet Engine",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "id": "LIO-013.11",
+      "title": "Transaction Lifecycle",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "id": "LIO-013.12",
+      "title": "Security Verification",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "id": "LIO-013.13",
+      "title": "Infrastructure Automation",
+      "status": "pending",
+      "evidence": "Three-node isolated Docker topology designed, not built."
+    },
+    {
+      "id": "LIO-013.14",
+      "title": "Performance and Recovery",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "id": "LIO-013.15",
+      "title": "Research Release Candidate",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "id": "LIO-013.16",
+      "title": "Independent Review",
+      "status": "pending",
+      "evidence": ""
+    },
+    {
+      "id": "LIO-013.17",
+      "title": "Liorah Core v0.1",
+      "status": "pending",
+      "evidence": ""
+    }
+  ]
+}
