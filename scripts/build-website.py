@@ -92,11 +92,11 @@ ROADMAP_DOCS = [
 ]
 ROADMAP_IMPL = [
     ("LIO-013.01", "Development Environment Preparation", "progress",
-     "A cloud build container was inspected (Ubuntu 24.04, 4 vCPU, 15 GiB RAM, C++/CMake/Python/Docker present). The owner's own workstation has not been inspected."),
-    ("LIO-013.02", "Bitcoin Core Baseline Verification", "pending",
-     "Candidate v31.3 tag observed upstream (commit 107ecee166a4ddf7acb8d9cc9b8627888becea91). Signature, support status and build not yet verified."),
+     "Cloud-first: development runs in a managed cloud container (Ubuntu 24.04, 4 vCPU, 15 GiB RAM, C++/CMake/Python/Docker present). No local workstation is used or required."),
+    ("LIO-013.02", "Bitcoin Core Baseline Verification", "progress",
+     "Candidate v31.3: signed tag 2bf23fcd8003d84b9480e9620800e7b9d8d15a78 → commit 107ecee166a4ddf7acb8d9cc9b8627888becea91. Tag signature verified (fanquake, key E777299FC265DD04793070EB944D35F9AC3DB76A). Release hashes, multi-builder attestations, support status and build not yet verified."),
     ("LIO-013.03", "Repository Foundation", "blocked",
-     "Documentation and website prepared locally. Target private repository not yet reachable from the build session."),
+     "Documentation and website committed in the cloud workspace. The private repository does not exist yet; this session cannot create repositories."),
     ("LIO-013.04", "Independent Network Identity", "pending", "Magic bytes, prefixes, ports, seeds and data directories. Gated on legal scope clarification."),
     ("LIO-013.05", "Experimental Genesis Block", "pending", "Not generated. Gated on legal scope clarification."),
     ("LIO-013.06", "Monetary Configuration", "pending", "Schedule specified and verified arithmetically; not implemented in code."),
@@ -128,15 +128,15 @@ STATUS = {
         {"key": "tests", "label": "Test execution", "value": "Website checks only", "badge": "pass", "badgeText": "Website: pass",
          "detail": "Automated link, asset, secret, console and responsive checks run on the website. No blockchain tests exist yet."},
         {"key": "repository", "label": "Repository", "value": "LarskieDev01/liorah-core — not yet reachable", "badge": "blocked", "badgeText": "Blocked",
-         "detail": "Prepared as a local Git repository. Push waits on repository creation and access for the build session."},
+         "detail": "Committed in the cloud workspace. Push waits on the owner creating the empty private repository on GitHub."},
         {"key": "network", "label": "Experimental network", "value": "None", "badge": "not-executed", "badgeText": "Not executed",
          "detail": "No Genesis Block, no nodes, no mining, no transactions. Nothing is running."},
         {"key": "blockers", "label": "Known blockers", "value": "Legal scope, repository access, symbol and name clearance", "badge": "warn", "badgeText": "Open",
          "detail": "Experimental blockchain work is conditional on legal scope clarification."},
         {"key": "release", "label": "Research release", "value": "None", "badge": "not-executed", "badgeText": "Not executed",
          "detail": "No software is distributed. Public release requires separate approval."},
-        {"key": "website", "label": "Website", "value": "Local prototype, unpublished", "badge": "progress", "badgeText": "Prototype",
-         "detail": "Not deployed publicly. Public hosting requires publication and legal clearance."},
+        {"key": "website", "label": "Website", "value": "Cloud prototype, private preview only", "badge": "progress", "badgeText": "Prototype",
+         "detail": "Private preview only; not deployed publicly. Public hosting requires publication and legal clearance."},
     ],
 }
 
@@ -250,6 +250,9 @@ def page(fname: str, title: str, desc: str, body: str, scripts=(), active=None) 
 </body>
 </html>
 """
+    # Scrollable regions must be keyboard-reachable (WCAG 2.1.1, axe scrollable-region-focusable).
+    doc = doc.replace("<pre>", '<pre tabindex="0">')
+    doc = doc.replace('<div class="table-wrap">', '<div class="table-wrap" tabindex="0" role="group" aria-label="Scrollable table">')
     (SITE / fname).write_text(doc, encoding="utf-8")
 
 
@@ -549,7 +552,7 @@ TECH = page_hero("Technology", "An independent full node, derived from Bitcoin C
   <div class="table-wrap"><table>
     <thead><tr><th scope="col">Component</th><th scope="col">Choice</th><th scope="col">Status</th></tr></thead>
     <tbody>
-      <tr><td>Upstream baseline</td><td>Bitcoin Core, candidate <code>v31.3</code> (tag commit <code>107ecee166a4ddf7acb8d9cc9b8627888becea91</code>)</td><td><span class="badge badge--pending">Unverified</span></td></tr>
+      <tr><td>Upstream baseline</td><td>Bitcoin Core, candidate <code>v31.3</code> (commit <code>107ecee166a4ddf7acb8d9cc9b8627888becea91</code>)</td><td><span class="badge badge--progress">Tag signature verified</span></td></tr>
       <tr><td>Language and build</td><td>C++, CMake</td><td><span class="badge badge--pending">Not built</span></td></tr>
       <tr><td>Signatures</td><td>libsecp256k1 (ECDSA and Schnorr)</td><td><span class="badge badge--pending">Inherited</span></td></tr>
       <tr><td>Proof of Work</td><td>SHA-256d over an 80-byte Bitcoin-derived header</td><td><span class="badge badge--pending">Inherited</span></td></tr>
@@ -797,11 +800,11 @@ STATUS_PAGE = page_hero("Development Status", "What exists, and what does not.",
 </div></section>
 <section class="section section--alt" id="repository"><div class="container grid grid--2" style="gap:2.5rem;align-items:start">
   <div><span class="eyebrow">Source code · GitHub</span><h2>Repository</h2>
-    <p class="muted">The intended home of the source is the private repository <code>LarskieDev01/liorah-core</code>. As of {LAST_VERIFIED} it has not been confirmed to exist or to be reachable from the build environment, so this site deliberately does not link to it.</p>
+    <p class="muted">The intended home of the source is the private repository <code>LarskieDev01/liorah-core</code>. As of {LAST_VERIFIED} it does not exist yet, so this site deliberately does not link to it.</p>
     <p class="muted">Once the repository is created, verified and approved for viewing, this section will carry the link. The repository will remain private until publication review.</p></div>
   <dl class="kv">
     <dt>Owner</dt><dd>LarskieDev01</dd><dt>Name</dt><dd>liorah-core</dd><dt>Visibility</dt><dd>Private (intended)</dd>
-    <dt>Status</dt><dd class="pending">Not verified</dd><dt>Default branch</dt><dd>main</dd><dt>Upstream</dt><dd>bitcoin/bitcoin v31.3 (candidate, unverified)</dd>
+    <dt>Status</dt><dd class="pending">Not yet created</dd><dt>Default branch</dt><dd>main</dd><dt>Upstream</dt><dd>bitcoin/bitcoin v31.3 (candidate; tag signature verified)</dd>
   </dl>
 </div></section>
 <section class="section"><div class="container narrow">
@@ -892,6 +895,8 @@ def write_markdown_docs() -> None:
     index = ["# LIORAH architecture documents", "",
              "These are **summaries** prepared from the consolidated requirements baseline. They are **not** the original "
              "owner-approved documents, which are awaiting import. Import each approved text into its file, replacing the summary.", "",
+             "**Outstanding requirement:** the generated whitepaper draft (`WHITEPAPER.md`, `website/whitepaper.html`) must be replaced by the "
+             "complete owner-approved LIO-011 manuscript. Upstream verification evidence: [UPSTREAM_VERIFICATION.md](UPSTREAM_VERIFICATION.md).", "",
              "| ID | Title | Approval | Full text |", "|---|---|---|---|"]
     for did, short, summary in DOCS:
         approved = "Owner-approved (design)" if did != "LIO-013" else "Active execution plan"

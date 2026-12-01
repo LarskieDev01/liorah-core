@@ -48,10 +48,10 @@
 </div></section>
 <section class="section section--alt"><div class="container">
   <div class="section__head"><span class="eyebrow">Foundation</span><h2>Core technology</h2></div>
-  <div class="table-wrap"><table>
+  <div class="table-wrap" tabindex="0" role="group" aria-label="Scrollable table"><table>
     <thead><tr><th scope="col">Component</th><th scope="col">Choice</th><th scope="col">Status</th></tr></thead>
     <tbody>
-      <tr><td>Upstream baseline</td><td>Bitcoin Core, candidate <code>v31.3</code> (tag commit <code>107ecee166a4ddf7acb8d9cc9b8627888becea91</code>)</td><td><span class="badge badge--pending">Unverified</span></td></tr>
+      <tr><td>Upstream baseline</td><td>Bitcoin Core, candidate <code>v31.3</code> (commit <code>107ecee166a4ddf7acb8d9cc9b8627888becea91</code>)</td><td><span class="badge badge--progress">Tag signature verified</span></td></tr>
       <tr><td>Language and build</td><td>C++, CMake</td><td><span class="badge badge--pending">Not built</span></td></tr>
       <tr><td>Signatures</td><td>libsecp256k1 (ECDSA and Schnorr)</td><td><span class="badge badge--pending">Inherited</span></td></tr>
       <tr><td>Proof of Work</td><td>SHA-256d over an 80-byte Bitcoin-derived header</td><td><span class="badge badge--pending">Inherited</span></td></tr>
@@ -70,7 +70,7 @@
 </div></section>
 <section class="section" id="network-identity"><div class="container">
   <div class="section__head"><span class="eyebrow">Network identity · LIO-013.04</span><h2>Separate from Bitcoin, on purpose.</h2><p>LIORAH must never connect to, or be confused with, the Bitcoin network. Every Bitcoin-specific identity parameter will be reviewed and replaced: Genesis hashes, magic bytes, address and Bech32 prefixes, extended-key prefixes, ports, DNS and fixed seeds, checkpoints, assume-valid data, minimum chainwork, snapshots, historical activation heights, application names and data directories.</p></div>
-  <div class="table-wrap"><table>
+  <div class="table-wrap" tabindex="0" role="group" aria-label="Scrollable table"><table>
     <thead><tr><th scope="col">Environment</th><th scope="col" class="num">P2P port</th><th scope="col" class="num">RPC port</th><th scope="col">Notes</th></tr></thead>
     <tbody>
       <tr><td>Local regtest</td><td class="num">29444</td><td class="num">29443</td><td>Proposed. Localhost only.</td></tr>

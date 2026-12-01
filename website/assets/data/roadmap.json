@@ -72,19 +72,19 @@
       "id": "LIO-013.01",
       "title": "Development Environment Preparation",
       "status": "progress",
-      "evidence": "A cloud build container was inspected (Ubuntu 24.04, 4 vCPU, 15 GiB RAM, C++/CMake/Python/Docker present). The owner's own workstation has not been inspected."
+      "evidence": "Cloud-first: development runs in a managed cloud container (Ubuntu 24.04, 4 vCPU, 15 GiB RAM, C++/CMake/Python/Docker present). No local workstation is used or required."
     },
     {
       "id": "LIO-013.02",
       "title": "Bitcoin Core Baseline Verification",
-      "status": "pending",
-      "evidence": "Candidate v31.3 tag observed upstream (commit 107ecee166a4ddf7acb8d9cc9b8627888becea91). Signature, support status and build not yet verified."
+      "status": "progress",
+      "evidence": "Candidate v31.3: signed tag 2bf23fcd8003d84b9480e9620800e7b9d8d15a78 → commit 107ecee166a4ddf7acb8d9cc9b8627888becea91. Tag signature verified (fanquake, key E777299FC265DD04793070EB944D35F9AC3DB76A). Release hashes, multi-builder attestations, support status and build not yet verified."
     },
     {
       "id": "LIO-013.03",
       "title": "Repository Foundation",
       "status": "blocked",
-      "evidence": "Documentation and website prepared locally. Target private repository not yet reachable from the build session."
+      "evidence": "Documentation and website committed in the cloud workspace. The private repository does not exist yet; this session cannot create repositories."
     },
     {
       "id": "LIO-013.04",

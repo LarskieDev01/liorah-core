@@ -58,7 +58,9 @@ jobs:
           node-version: "22"
       - name: Install Playwright (pinned)
         run: |
-          npm install --no-save --no-package-lock playwright@1.63.0
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.3
           npx playwright install --with-deps chromium
       - name: Responsive, navigation, keyboard, print, console, monetary checks
         run: node tests/website/browser-test.js
+      - name: Accessibility audit (axe-core, WCAG 2.1 A/AA)
+        run: node tests/website/a11y-test.js

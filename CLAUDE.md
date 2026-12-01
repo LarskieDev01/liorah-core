@@ -5,6 +5,9 @@ Read this before any change. The consolidated requirements baseline is `REQUIREM
 ## What this project is
 An independent, non-commercial blockchain research project. The future node is derived from a maintained Bitcoin Core release, with minimal, reviewed changes. The website (`website/`) is an informational workstream, independent of the blockchain, and must never simulate one.
 
+## Development environment: cloud-first
+All work runs in Claude's managed cloud development environment. Never use, inspect or require the owner's personal computer. Never ask the owner to install WSL2, Ubuntu, Docker, Python, Git or other tooling locally. Previews must be cloud-accessible and private (private claude.ai Artifact or GitHub Codespaces with a private port). Never give a localhost URL as a remote preview. The cloud container is ephemeral, so commit and push (or bundle) work before ending a session.
+
 ## Hard rules
 1. **Never fabricate.** No invented hashes, block heights, node counts, transaction counts, hash rates, test results, audits or push results. Unknown values are shown as *Pending* / *Not generated*.
 2. **No financial activity.** No sales, ICO, fundraising, donations, price talk, returns, exchange listings, investment language or wallet-connect features.
@@ -22,5 +25,7 @@ An independent, non-commercial blockchain research project. The future node is d
 - Update `PROJECT_STATUS.md` and `CHANGELOG.md` whenever status changes.
 
 ## Verified facts (2026-12-01)
-- Bitcoin Core candidate `v31.3`: tag object `2bf23fcd8003d84b9480e9620800e7b9d8d15a78`, commit `107ecee166a4ddf7acb8d9cc9b8627888becea91` (observed via `git ls-remote`; signature and build **not** verified).
+- Bitcoin Core candidate `v31.3`: tag object `2bf23fcd8003d84b9480e9620800e7b9d8d15a78`, commit `107ecee166a4ddf7acb8d9cc9b8627888becea91`. Tag signature **verified** (fanquake, primary key `E777299FC265DD04793070EB944D35F9AC3DB76A`, key from guix.sigs). Release hashes, attestations, support status and build **not** verified. See `doc/liorah/UPSTREAM_VERIFICATION.md`.
+- `doc/liorah/LIO-*.md` are summaries, not approved manuscripts. The whitepaper is a generated draft awaiting the approved LIO-011 text.
+- Repository `LarskieDev01/liorah-core` did not exist as of 2026-12-01. Sessions cannot create repositories; the owner creates it, then the session pushes.
 - Scheduled issuance 2,099,999,997,690,000 Lumi; spendable 2,099,994,997,690,000 Lumi; 33 subsidy eras; subsidy 0 from height 6,930,000.

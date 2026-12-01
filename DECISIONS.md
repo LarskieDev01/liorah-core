@@ -23,3 +23,12 @@ Navigation "GitHub" points to `status.html#repository` until the repository is v
 
 ## ADR-008 Whitepaper text provenance (2026-12-01, agent)
 `whitepaper.html` / `WHITEPAPER.md` contain a generated draft, clearly labelled. It must be replaced in full by the approved LIO-011 manuscript when supplied.
+
+## ADR-009 Cloud-first development (accepted, owner, 2026-12-01)
+All development runs in Claude's managed cloud environment. The owner's computer is not used or inspected. Supersedes the local-first / WSL2 environment requirement. Consequence: the workspace is ephemeral, so work is pushed (or bundled) before a session ends.
+
+## ADR-010 Private preview strategy (2026-12-01, agent; for owner review)
+The cloud container has no port forwarding. Previews are provided by (a) a private claude.ai Artifact carrying an unchanged copy of `website/` under `site/`, owner-only, and (b) a GitHub Codespaces dev container serving `website/` on private port 8080. Neither is a public deployment. Limitation of (a): the Artifact sandbox blocks `window.print()`, so whitepaper printing must be tested in Codespaces or a normal browser.
+
+## ADR-011 Upstream authenticity record (2026-12-01)
+Verification evidence for the upstream baseline is kept in `doc/liorah/UPSTREAM_VERIFICATION.md`, one row per check, using PASS / NOT EXECUTED.

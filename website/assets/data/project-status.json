@@ -40,7 +40,7 @@
       "value": "LarskieDev01/liorah-core — not yet reachable",
       "badge": "blocked",
       "badgeText": "Blocked",
-      "detail": "Prepared as a local Git repository. Push waits on repository creation and access for the build session."
+      "detail": "Committed in the cloud workspace. Push waits on the owner creating the empty private repository on GitHub."
     },
     {
       "key": "network",
@@ -69,10 +69,10 @@
     {
       "key": "website",
       "label": "Website",
-      "value": "Local prototype, unpublished",
+      "value": "Cloud prototype, private preview only",
       "badge": "progress",
       "badgeText": "Prototype",
-      "detail": "Not deployed publicly. Public hosting requires publication and legal clearance."
+      "detail": "Private preview only; not deployed publicly. Public hosting requires publication and legal clearance."
     }
   ]
 }

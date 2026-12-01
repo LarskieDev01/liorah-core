@@ -1,5 +1,19 @@
 # Changelog
 
+## [Unreleased] — 2026-12-01 (recovery update)
+### Changed
+- Development model is now cloud-first (ADR-009); owner workstation inspection removed from all plans.
+- Status data: LIO-013.02 in progress (v31.3 tag signature verified); repository blocker restated (repository does not exist yet).
+### Added
+- `.devcontainer/devcontainer.json`: Codespaces private preview on port 8080.
+- `doc/liorah/UPSTREAM_VERIFICATION.md`: upstream authenticity record.
+- Outstanding requirement recorded: replace the whitepaper draft with the approved LIO-011 manuscript.
+### Test results (recovery re-run)
+- Build determinism PASS · static checks PASS (359 references, 66 files secret-scanned) · html-validate PASS (10 pages)
+- JS syntax PASS · JSON PASS · monetary recompute PASS (2,099,999,997,690,000 Lumi; zero subsidy at 6,930,000; boundary heights checked)
+- Browser suite PASS 106/106 · axe-core WCAG 2.1 A/AA PASS 20/20 (after fixing keyboard access to scrollable regions)
+- Previous results (first build) are preserved below unchanged.
+
 ## [Unreleased] — 2026-12-01
 ### Added
 - Static research website (10 pages): home, about, technology, monetary policy, whitepaper (print-ready), roadmap, documentation, development status, legal, 404.
