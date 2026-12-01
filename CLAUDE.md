@@ -1,0 +1,26 @@
+# CLAUDE.md — permanent instructions for AI agents working on LIORAH
+
+Read this before any change. The consolidated requirements baseline is `REQUIREMENTS.md`.
+
+## What this project is
+An independent, non-commercial blockchain research project. The future node is derived from a maintained Bitcoin Core release, with minimal, reviewed changes. The website (`website/`) is an informational workstream, independent of the blockchain, and must never simulate one.
+
+## Hard rules
+1. **Never fabricate.** No invented hashes, block heights, node counts, transaction counts, hash rates, test results, audits or push results. Unknown values are shown as *Pending* / *Not generated*.
+2. **No financial activity.** No sales, ICO, fundraising, donations, price talk, returns, exchange listings, investment language or wallet-connect features.
+3. **Gates.** Do not modify Bitcoin Core, generate a Genesis Block, mine, or start any network without explicit owner approval *and* legal scope clarification (LIO-009). Never deploy anything publicly. Never expose RPC.
+4. **Git.** Never force-push. Never rewrite upstream history. Feature branches: `feature/website`, `feature/network-identity`, `research/consensus`, `release/v0.1`. Run tests and a secret scan before each push. Never commit wallets, `.env`, keys or chain data.
+5. **Attribution.** Preserve upstream copyright and license notices. Do not present Bitcoin's inventions as LIORAH's.
+6. **Privacy.** No personal data, especially of children, in branding, code or chain data.
+7. **Status vocabulary** in reports: PASS, FAIL, BLOCKED, NOT EXECUTED, NOT APPLICABLE. Nothing is complete without evidence.
+8. **Consensus arithmetic** is integer-only.
+
+## Working on the website
+- Edit `scripts/build-website.py` (pages, status, roadmap) and the files under `website/assets/`. Then run `python3 scripts/build-website.py`.
+- Verify with `python3 scripts/check-website.py` and `node tests/website/browser-test.js`. Both must PASS.
+- Relative URLs only (GitHub Pages subdirectory hosting). No external scripts, fonts or trackers.
+- Update `PROJECT_STATUS.md` and `CHANGELOG.md` whenever status changes.
+
+## Verified facts (2026-12-01)
+- Bitcoin Core candidate `v31.3`: tag object `2bf23fcd8003d84b9480e9620800e7b9d8d15a78`, commit `107ecee166a4ddf7acb8d9cc9b8627888becea91` (observed via `git ls-remote`; signature and build **not** verified).
+- Scheduled issuance 2,099,999,997,690,000 Lumi; spendable 2,099,994,997,690,000 Lumi; 33 subsidy eras; subsidy 0 from height 6,930,000.

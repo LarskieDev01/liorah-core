@@ -1,0 +1,43 @@
+# Secrets and local configuration — never commit
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*.json
+.claude/settings.local.json
+
+# Wallets and chain data (future blockchain work)
+wallet.dat
+wallets/
+*.wallet
+blocks/
+chainstate/
+indexes/
+regtest/
+testnet*/
+signet/
+.liorah/
+.bitcoin/
+debug.log
+peers.dat
+banlist.json
+anchors.dat
+mempool.dat
+fee_estimates.dat
+*.cookie
+
+# Build output (future CMake build)
+build/
+build-*/
+
+# Tooling
+node_modules/
+package-lock.json
+__pycache__/
+*.pyc
+test-results/
+playwright-report/
+.DS_Store
+Thumbs.db
+*.bundle

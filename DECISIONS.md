@@ -1,0 +1,25 @@
+# DECISIONS — architecture decision record
+
+## ADR-001 Bitcoin Core as foundation (accepted, owner)
+Use a maintained Bitcoin Core release, not original cryptography or the 2009 codebase. Candidate v31.3. Verification of signatures, support status and build is required at LIO-013.02.
+
+## ADR-002 Static website, vanilla stack (accepted, owner)
+HTML/CSS/vanilla JS, no framework or backend. Free static hosting only after approval.
+
+## ADR-003 Generated-but-committed website (2026-12-01, agent; for owner review)
+Ten pages share header, footer and status data. `scripts/build-website.py` generates them deterministically so status JSON and HTML cannot drift. The output is committed, so hosting needs no build step. Alternative rejected: client-side includes (break without JS or under `file://`).
+
+## ADR-004 Repository bootstrapping before upstream import (2026-12-01, agent; for owner review)
+The website and docs are committed first on a fresh history. At LIO-013.02 Bitcoin Core will be merged with `git merge --allow-unrelated-histories` from the verified tag, preserving its full history and `COPYING`. LIORAH's own MIT notice is kept in `LICENSE` to avoid clobbering upstream `COPYING`. Alternative: start from a Bitcoin Core clone first. This was rejected for now because the baseline is not yet verified and import is gated.
+
+## ADR-005 Separate `monetary.html` page (2026-12-01, agent)
+The spec's file list lacks a monetary page, but navigation requires "Monetary Policy". A dedicated page was added. The homepage also has a monetary section.
+
+## ADR-006 Port allocation review (open)
+Proposed research-testnet ports 19444/19443 equal the regtest defaults of at least one other public project (e.g. Litecoin). This is a local conflict only, but it should be reconsidered before LIO-013.04. Regtest 29444/29443 and mainnet placeholder 9344/9343 show no conflict known to the agent. Not exhaustively verified.
+
+## ADR-007 GitHub link withheld (2026-12-01, agent)
+Navigation "GitHub" points to `status.html#repository` until the repository is verified. The site never links to a repository that has not been verified.
+
+## ADR-008 Whitepaper text provenance (2026-12-01, agent)
+`whitepaper.html` / `WHITEPAPER.md` contain a generated draft, clearly labelled. It must be replaced in full by the approved LIO-011 manuscript when supplied.
