@@ -32,3 +32,6 @@ The cloud container has no port forwarding. Previews are provided by (a) a priva
 
 ## ADR-011 Upstream authenticity record (2026-12-01)
 Verification evidence for the upstream baseline is kept in `doc/liorah/UPSTREAM_VERIFICATION.md`, one row per check, using PASS / NOT EXECUTED.
+
+## ADR-012 Keep v31.3 as the baseline (2026-12-02, agent; owner may revisit)
+v31.3 passed authenticity, support-status and advisory checks (`doc/liorah/UPSTREAM_VERIFICATION.md`). 32.x is a newer maintained major line with a longer support window. Switching would change the baseline version, which the master instructions say must not happen silently, so v31.3 stays. Revisit before LIO-013.04, when the first LIORAH modifications are made: rebasing later is cheaper than now only if no LIORAH patches exist yet.
