@@ -1,0 +1,20 @@
+/* LIORAH print stylesheet — whitepaper and documentation print to PDF cleanly. */
+@media print {
+  @page { margin: 18mm 16mm; }
+  html, body { background: #fff !important; color: #111 !important; font-size: 11pt; line-height: 1.5; }
+  .site-header, .site-nav, .nav-toggle, .site-footer nav, .btn-row, .filter-bar, .skip-link, .toc, .no-print, .hero::before { display: none !important; }
+  .container { max-width: none; padding: 0; }
+  .section, .page-hero { padding: 0 0 12pt; border: 0; background: none !important; }
+  .wp-layout { display: block; }
+  h1, h2, h3 { color: #000 !important; page-break-after: avoid; break-after: avoid; }
+  .prose p, .prose li, p, li, td, dd, dt { color: #111 !important; }
+  .prose h2 .num, .eyebrow, .gold, .timeline__id, .doc-card__id { color: #6b5414 !important; }
+  a { color: #111 !important; text-decoration: underline; }
+  .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #444; word-break: break-all; }
+  pre, code, .formula, .notice, .card, .kv, .table-wrap, .diagram { background: #fff !important; color: #111 !important; border-color: #bbb !important; }
+  pre, .formula, table, figure, .notice { page-break-inside: avoid; break-inside: avoid; }
+  .badge { border-color: #888 !important; color: #333 !important; background: #fff !important; }
+  .site-footer { border: 0; padding: 12pt 0 0; background: #fff !important; }
+  .footer__legal { color: #333 !important; }
+  .reveal { opacity: 1 !important; transform: none !important; }
+}

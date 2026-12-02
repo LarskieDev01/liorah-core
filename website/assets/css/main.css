@@ -1,0 +1,121 @@
+/* LIORAH research website — design tokens and base styles.
+   Mobile-first. No external dependencies. */
+
+:root {
+  --navy-950: #080E18;   /* deep midnight navy — page background */
+  --navy-900: #0A111B;   /* dark navy — alternate band */
+  --navy-800: #111C2A;   /* secondary surface */
+  --navy-700: #1A2738;   /* borders, raised edges */
+  --navy-600: #243449;
+  --gold-500: #D4AF37;   /* gold — primary accent */
+  --gold-600: #B58B35;   /* muted gold */
+  --gold-100: rgba(212, 175, 55, 0.10);
+  --text-100: #F1F5F9;   /* primary text */
+  --text-300: #94A3B8;   /* secondary text */
+  --text-400: #7C8BA1;   /* tertiary (large text / decorative only) */
+  --ok: #6FCF97;
+  --warn: #E8B04B;
+  --bad: #EF7B7B;
+
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 16px;
+  --gutter: 16px;
+  --container: 1160px;
+  --header-h: 64px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--navy-950);
+  color: var(--text-100);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--gold-500); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: #E6C65C; }
+
+:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 .6em; font-weight: 650; letter-spacing: -0.015em; }
+h1 { font-size: clamp(2.2rem, 6vw, 4rem); letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.6rem, 3.6vw, 2.4rem); }
+h3 { font-size: 1.15rem; }
+p { margin: 0 0 1em; }
+ul, ol { padding-left: 1.25em; margin: 0 0 1em; }
+li { margin-bottom: .35em; }
+small { color: var(--text-300); }
+hr { border: 0; border-top: 1px solid var(--navy-700); margin: 2.5rem 0; }
+
+code, kbd, samp, pre, .mono { font-family: var(--font-mono); font-size: .9em; }
+code { background: var(--navy-800); border: 1px solid var(--navy-700); border-radius: 4px; padding: .08em .35em; word-break: break-word; }
+pre { background: var(--navy-900); border: 1px solid var(--navy-700); border-radius: var(--radius-m); padding: 1rem; overflow-x: auto; line-height: 1.5; }
+pre code { background: none; border: 0; padding: 0; }
+
+table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+th, td { text-align: left; padding: .65rem .75rem; border-bottom: 1px solid var(--navy-700); vertical-align: top; }
+th { color: var(--text-300); font-weight: 600; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; }
+td.num, th.num { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+
+.skip-link {
+  position: absolute; left: 16px; top: -48px; z-index: 100;
+  background: var(--gold-500); color: var(--navy-950); padding: .5rem 1rem; border-radius: var(--radius-s); font-weight: 600;
+}
+.skip-link:focus { top: 12px; color: var(--navy-950); }
+
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+.narrow { max-width: 780px; }
+
+.section { padding: 4.5rem 0; }
+.section--alt { background: var(--navy-900); border-top: 1px solid var(--navy-800); border-bottom: 1px solid var(--navy-800); }
+.section__head { max-width: 720px; margin-bottom: 2.5rem; }
+.section__head p { color: var(--text-300); font-size: 1.05rem; }
+
+.eyebrow {
+  display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--gold-500); margin-bottom: 1rem;
+}
+.lead { font-size: 1.15rem; color: var(--text-300); max-width: 640px; }
+.muted { color: var(--text-300); }
+.gold { color: var(--gold-500); }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; }
+  .section { padding: 6rem 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* Grid and flex children may shrink below their content width (prevents
+   <pre> and tables from forcing horizontal page scroll on phones). */
+.grid > *, .hero__grid > *, .wp-layout > *, .genesis > *, .footer__grid > * { min-width: 0; }

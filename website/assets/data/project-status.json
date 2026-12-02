@@ -1,0 +1,78 @@
+{
+  "lastVerified": "2026-12-02",
+  "note": "Manually maintained. No live telemetry. Values change only with supporting evidence.",
+  "items": [
+    {
+      "key": "milestone",
+      "label": "Current milestone",
+      "value": "LIO-013.01 — Development Environment Preparation",
+      "badge": "progress",
+      "badgeText": "In progress",
+      "detail": "Website and documentation prototype prepared as a separate supporting workstream."
+    },
+    {
+      "key": "architecture",
+      "label": "Architecture approval",
+      "value": "LIO-001 to LIO-012 approved by the project owner",
+      "badge": "approved",
+      "badgeText": "Design approved",
+      "detail": "Approved as design documents. Full approved texts are awaiting import; the repository holds summaries."
+    },
+    {
+      "key": "implementation",
+      "label": "Implementation",
+      "value": "No LIORAH blockchain code written",
+      "badge": "not-executed",
+      "badgeText": "Not executed",
+      "detail": "Unmodified Bitcoin Core v31.3 builds and passes its unit tests in the cloud workspace. Nothing has been imported into this repository or modified."
+    },
+    {
+      "key": "tests",
+      "label": "Test execution",
+      "value": "Website + upstream baseline",
+      "badge": "pass",
+      "badgeText": "Pass",
+      "detail": "Website suites pass. Unmodified Bitcoin Core v31.3: 154 unit tests passed, 0 failed, 1 skipped. No LIORAH blockchain tests exist yet."
+    },
+    {
+      "key": "repository",
+      "label": "Repository",
+      "value": "LarskieDev01/liorah-core (private)",
+      "badge": "pass",
+      "badgeText": "Pushed",
+      "detail": "main and feature/website pushed and verified on 2026-12-02. Website pull request #1 is awaiting owner review."
+    },
+    {
+      "key": "network",
+      "label": "Experimental network",
+      "value": "None",
+      "badge": "not-executed",
+      "badgeText": "Not executed",
+      "detail": "No Genesis Block, no nodes, no mining, no transactions. Nothing is running."
+    },
+    {
+      "key": "blockers",
+      "label": "Known blockers",
+      "value": "Legal scope, symbol and name clearance",
+      "badge": "warn",
+      "badgeText": "Open",
+      "detail": "Experimental blockchain work is conditional on legal scope clarification."
+    },
+    {
+      "key": "release",
+      "label": "Research release",
+      "value": "None",
+      "badge": "not-executed",
+      "badgeText": "Not executed",
+      "detail": "No software is distributed. Public release requires separate approval."
+    },
+    {
+      "key": "website",
+      "label": "Website",
+      "value": "Cloud prototype, private preview only",
+      "badge": "progress",
+      "badgeText": "Prototype",
+      "detail": "Private preview only; not deployed publicly. Public hosting requires publication and legal clearance."
+    }
+  ]
+}

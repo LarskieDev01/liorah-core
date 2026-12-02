@@ -1,0 +1,18 @@
+{
+  // LIORAH static website preview in GitHub Codespaces.
+  // Serves website/ on port 8080. Forwarded ports are private by default:
+  // only the signed-in owner can open them. Do not change the port to public.
+  "name": "LIORAH website preview",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "hostRequirements": { "cpus": 2 },
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": { "label": "LIORAH website", "onAutoForward": "openBrowser" }
+  },
+  "postAttachCommand": {
+    "website": "python3 -m http.server 8080 --bind 0.0.0.0 --directory website"
+  },
+  "customizations": {
+    "codespaces": { "openFiles": ["README.md"] }
+  }
+}

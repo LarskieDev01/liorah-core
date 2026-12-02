@@ -18,18 +18,25 @@ LIORAH is not a meme coin, not an ERC-20 or any other token, and not an investme
 | `tests/website/` | Playwright browser QA |
 | `infrastructure/` | Design notes for the future three-node isolated research topology (nothing runnable yet) |
 | `.github/workflows/` | Website CI (least privilege, pinned actions) |
+| `.devcontainer/` | GitHub Codespaces configuration: private website preview on port 8080 |
 | `*.md` | Requirements, architecture, decisions, status, security, contribution, changelog, whitepaper |
 
 Bitcoin Core (`src/`, `test/`, `depends/`, `contrib/`, upstream `doc/`, `CMakeLists.txt`, `COPYING`) will be merged in at milestone **LIO-013.02** with its full upstream history. See [DECISIONS.md](DECISIONS.md) ADR-004.
 
-## Preview the website locally
+## Preview the website (cloud only, private)
 
-```bash
-cd website
-python3 -m http.server 8080 --bind 127.0.0.1
-```
+LIORAH is developed cloud-first. Nothing needs to be installed on your computer.
 
-Then open <http://127.0.0.1:8080/>. Opening `website/index.html` directly from disk also works. Only the status page's JSON refresh needs HTTP.
+**GitHub Codespaces (browser):**
+1. Open https://github.com/LarskieDev01/liorah-core in your browser, signed in as the owner.
+2. Switch the branch selector to `feature/website`.
+3. Select **Code → Codespaces → Create codespace on feature/website**.
+4. Wait for the container to start. The site is served automatically on port **8080**, which is private, and a browser tab opens.
+5. If no tab opens: open the **Ports** panel and select the globe icon next to *LIORAH website (8080)*.
+
+Keep port 8080 **Private**: never set it to Public. Stop the codespace when you're done (**Code → Codespaces → … → Stop codespace**). Personal accounts include a monthly free Codespaces allowance; usage beyond it is billed, so check your GitHub billing settings first.
+
+The `website/` folder is plain static HTML. It also works from any static file server, with no build step.
 
 ## Run the checks
 

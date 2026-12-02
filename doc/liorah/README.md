@@ -2,6 +2,8 @@
 
 These are **summaries** prepared from the consolidated requirements baseline. They are **not** the original owner-approved documents, which are awaiting import. Import each approved text into its file, replacing the summary.
 
+**Outstanding requirement:** the generated whitepaper draft (`WHITEPAPER.md`, `website/whitepaper.html`) must be replaced by the complete owner-approved LIO-011 manuscript. Upstream verification evidence: [UPSTREAM_VERIFICATION.md](UPSTREAM_VERIFICATION.md).
+
 | ID | Title | Approval | Full text |
 |---|---|---|---|
 | [LIO-001](LIO-001.md) | Project Charter | Owner-approved (design) | Awaiting import |

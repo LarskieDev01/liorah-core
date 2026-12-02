@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="at ad" font-family="Inter, system-ui, sans-serif">
+  <title id="at">LIORAH node architecture</title>
+  <desc id="ad">Layered architecture of an independent LIORAH full node: wallet and CLI at the top, then the transaction and UTXO engine, cryptographic verification, proof-of-work consensus, blockchain validation and native storage, connected through a peer-to-peer network to other independent full-node operators.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B58B35"/></marker>
+  </defs>
+  <rect x="0" y="0" width="960" height="560" fill="#0A111B"/>
+  <text x="40" y="44" fill="#94A3B8" font-size="13" letter-spacing="2">ONE INDEPENDENT FULL NODE</text>
+  <rect x="30" y="60" width="600" height="470" rx="14" fill="none" stroke="#243449" stroke-dasharray="4 6"/>
+  <g font-size="16" font-weight="600" fill="#F1F5F9">
+    <rect x="60" y="82" width="540" height="52" rx="8" fill="#111C2A" stroke="#D4AF37"/>
+    <text x="80" y="114">Wallet and CLI</text><text x="580" y="114" text-anchor="end" font-size="12" font-weight="400" fill="#94A3B8">keys stay with the user · JSON-RPC (localhost)</text>
+    <rect x="60" y="150" width="540" height="52" rx="8" fill="#111C2A" stroke="#243449"/>
+    <text x="80" y="182">Transaction and UTXO engine</text><text x="580" y="182" text-anchor="end" font-size="12" font-weight="400" fill="#94A3B8">inputs · outputs · mempool</text>
+    <rect x="60" y="218" width="540" height="52" rx="8" fill="#111C2A" stroke="#243449"/>
+    <text x="80" y="250">Cryptographic verification</text><text x="580" y="250" text-anchor="end" font-size="12" font-weight="400" fill="#94A3B8">secp256k1 signatures · SHA-256d</text>
+    <rect x="60" y="286" width="540" height="52" rx="8" fill="#111C2A" stroke="#243449"/>
+    <text x="80" y="318">Proof-of-Work consensus</text><text x="580" y="318" text-anchor="end" font-size="12" font-weight="400" fill="#94A3B8">difficulty target · cumulative work</text>
+    <rect x="60" y="354" width="540" height="52" rx="8" fill="#111C2A" stroke="#243449"/>
+    <text x="80" y="386">Blockchain validation</text><text x="580" y="386" text-anchor="end" font-size="12" font-weight="400" fill="#94A3B8">consensus rules · subsidy · reorg</text>
+    <rect x="60" y="422" width="540" height="52" rx="8" fill="#111C2A" stroke="#243449"/>
+    <text x="80" y="454">Native blockchain storage</text><text x="580" y="454" text-anchor="end" font-size="12" font-weight="400" fill="#94A3B8">block files · LevelDB UTXO set</text>
+  </g>
+  <g stroke="#B58B35" stroke-width="1.5" marker-end="url(#ah)">
+    <line x1="330" y1="134" x2="330" y2="148"/><line x1="330" y1="202" x2="330" y2="216"/><line x1="330" y1="270" x2="330" y2="284"/><line x1="330" y1="338" x2="330" y2="352"/><line x1="330" y1="406" x2="330" y2="420"/>
+  </g>
+  <text x="60" y="506" fill="#94A3B8" font-size="12">No central database decides validity — each node checks every rule itself.</text>
+  <rect x="660" y="214" width="270" height="72" rx="10" fill="#111C2A" stroke="#D4AF37"/>
+  <text x="795" y="244" text-anchor="middle" fill="#F1F5F9" font-size="16" font-weight="600">Peer-to-peer network</text>
+  <text x="795" y="266" text-anchor="middle" fill="#94A3B8" font-size="12">blocks · transactions · gossip</text>
+  <line x1="632" y1="250" x2="656" y2="250" stroke="#B58B35" stroke-width="1.5" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <g fill="#0A111B" stroke="#243449">
+    <circle cx="700" cy="396" r="34"/><circle cx="795" cy="440" r="34"/><circle cx="890" cy="396" r="34"/>
+  </g>
+  <g fill="#F1F5F9" font-size="12" text-anchor="middle"><text x="700" y="400">Node B</text><text x="795" y="444">Node C</text><text x="890" y="400">Node …</text></g>
+  <g stroke="#B58B35" stroke-width="1.2" stroke-dasharray="3 4">
+    <line x1="720" y1="290" x2="708" y2="362"/><line x1="795" y1="290" x2="795" y2="406"/><line x1="870" y1="290" x2="882" y2="362"/>
+  </g>
+  <text x="795" y="506" text-anchor="middle" fill="#94A3B8" font-size="12">Independent full-node operators</text>
+</svg>

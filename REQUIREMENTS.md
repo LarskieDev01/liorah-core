@@ -31,7 +31,7 @@ Replace Bitcoin genesis hashes, magic bytes, address/Bech32/extended-key prefixe
 `liorahd`, `liorah-cli`, `liorah-wallet`, `liorah-tx` (where applicable); optional `liorah-qt`, `liorah-miner`. Functions: chain/height/block/peer inspection, wallets, addresses, balances, transactions, authorized experimental blocks, verification, backup/restore, graceful stop.
 
 ## R-INF — Infrastructure
-Local-first; Ubuntu 24.04 LTS candidate (WSL2 where applicable); three isolated Docker nodes (A: mining+wallet, B: wallet+validation, C: validation); no public exposure; no paid infrastructure; no central consensus database.
+Cloud-first: development and testing run in Claude's managed cloud environment, and no owner workstation is required (supersedes the earlier local-first/WSL2 requirement, 2026-12-01). Ubuntu 24.04 LTS; three isolated Docker nodes (A: mining+wallet, B: wallet+validation, C: validation); no public exposure; no paid infrastructure; no central consensus database.
 
 ## R-WEB — Website
 Static HTML5/CSS3/vanilla JS; responsive mobile-first; accessible; SVG branding; reduced-motion support; relative URLs; GitHub Pages / Cloudflare Pages compatible; specified palette; navigation (Home, About, Technology, Monetary Policy, Whitepaper, Roadmap, Documentation, Development Status, GitHub); homepage sections 1–18; whitepaper page with print CSS; documentation and status pages; no fabricated statistics; no investment solicitation; no link to an unverified repository.

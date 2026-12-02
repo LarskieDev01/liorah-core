@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Technology — LIORAH</title>
+  <meta name="description" content="LIORAH node architecture, transaction lifecycle, consensus and network identity.">
+  <meta name="theme-color" content="#080E18">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Technology — LIORAH">
+  <meta property="og:description" content="LIORAH node architecture, transaction lifecycle, consensus and network identity.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/print.css">
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="LIORAH home"><img src="assets/images/liorah-logo.svg" alt="" width="32" height="32">LIORAH</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle__bar"></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About LIORAH</a></li>
+        <li><a href="technology.html" aria-current="page">Technology</a></li>
+        <li><a href="monetary.html">Monetary Policy</a></li>
+        <li><a href="whitepaper.html">Whitepaper</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="documentation.html">Documentation</a></li>
+        <li><a href="status.html">Development Status</a></li>
+        <li><a class="nav-github" href="status.html#repository">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container"><span class="eyebrow">Technology</span><h1>An independent full node, derived from Bitcoin Core.</h1><p class="lead">Cryptographic ownership, Proof-of-Work consensus and peer-to-peer verification — reusing reviewed upstream code rather than inventing unreviewed cryptography.</p></div></section>
+<section class="section"><div class="container">
+  <div class="section__head"><span class="eyebrow">Architecture</span><h2>Layers of one node.</h2><p>No central database determines transaction validity. Validity is what every honest node independently computes from the rules and the chain with the most cumulative work.</p></div>
+  <figure class="diagram"><img src="assets/images/architecture.svg" alt="Architecture: wallet and CLI, transaction and UTXO engine, cryptographic verification, Proof-of-Work consensus, blockchain validation and native storage inside one node, connected through a peer-to-peer network to independent full-node operators." width="960" height="560"><figcaption>Planned architecture (LIO-003, LIO-004). Not yet implemented.</figcaption></figure>
+</div></section>
+<section class="section section--alt"><div class="container">
+  <div class="section__head"><span class="eyebrow">Foundation</span><h2>Core technology</h2></div>
+  <div class="table-wrap" tabindex="0" role="group" aria-label="Scrollable table"><table>
+    <thead><tr><th scope="col">Component</th><th scope="col">Choice</th><th scope="col">Status</th></tr></thead>
+    <tbody>
+      <tr><td>Upstream baseline</td><td>Bitcoin Core, candidate <code>v31.3</code> (commit <code>107ecee166a4ddf7acb8d9cc9b8627888becea91</code>)</td><td><span class="badge badge--pass">Verified; unmodified build passes</span></td></tr>
+      <tr><td>Language and build</td><td>C++, CMake</td><td><span class="badge badge--pending">Not built</span></td></tr>
+      <tr><td>Signatures</td><td>libsecp256k1 (ECDSA and Schnorr)</td><td><span class="badge badge--pending">Inherited</span></td></tr>
+      <tr><td>Proof of Work</td><td>SHA-256d over an 80-byte Bitcoin-derived header</td><td><span class="badge badge--pending">Inherited</span></td></tr>
+      <tr><td>State model</td><td>UTXO set in LevelDB; wallet in SQLite</td><td><span class="badge badge--pending">Inherited</span></td></tr>
+      <tr><td>Interfaces</td><td>TCP/IP peer protocol; JSON-RPC bound to localhost</td><td><span class="badge badge--pending">Inherited</span></td></tr>
+      <tr><td>Testing</td><td>C++ unit tests, Python functional tests, fuzzing, sanitizers</td><td><span class="badge badge--pending">Not executed</span></td></tr>
+    </tbody></table></div>
+</div></section>
+<section class="section"><div class="container">
+  <div class="section__head"><span class="eyebrow">How LIORAH works</span><h2>Transaction lifecycle</h2></div>
+  <ol class="steps"><li class="reveal"><h3>Create transaction</h3><p>The wallet selects unspent outputs it controls and defines new outputs: recipient amounts, change and an implicit fee.</p></li><li class="reveal"><h3>Sign transaction</h3><p>Each input is signed with the owner's private key (secp256k1). Keys never leave the user's wallet.</p></li><li class="reveal"><h3>Broadcast to peers</h3><p>The signed transaction is relayed to connected peers, which relay it onward if they consider it valid.</p></li><li class="reveal"><h3>Validate transaction</h3><p>Every node independently checks signatures, scripts, amounts and that the inputs are unspent, then holds it in its mempool.</p></li><li class="reveal"><h3>Include in candidate block</h3><p>A miner assembles valid mempool transactions plus a coinbase claiming the subsidy and fees into a block template.</p></li><li class="reveal"><h3>Perform Proof of Work</h3><p>The miner varies the header nonce until the double SHA-256 header hash falls below the current difficulty target.</p></li><li class="reveal"><h3>Independently verify block</h3><p>Receiving nodes re-check the proof of work and every transaction and rule before accepting the block.</p></li><li class="reveal"><h3>Update accepted state</h3><p>Nodes extend the valid chain with the most cumulative work and update their UTXO sets; deeper blocks become harder to reverse.</p></li></ol>
+</div></section>
+<section class="section section--alt" id="consensus"><div class="container grid grid--2" style="gap:2.5rem;align-items:start">
+  <div><span class="eyebrow">Consensus</span><h2>Proof of Work</h2><p class="muted">The valid chain with the greatest cumulative work is the accepted chain. The initial research configuration reuses Bitcoin's SHA-256d and difficulty retargeting. Production consensus and difficulty mechanisms are unresolved.</p></div>
+  <div class="card"><h3>Research candidates (not adopted)</h3><ul class="muted"><li><strong>RandomX</strong> — CPU-oriented proof of work that may reduce exposure to rented SHA-256 hash power.</li><li><strong>ASERT</strong> — per-block exponential difficulty adjustment that responds faster to hash-rate swings.</li></ul><p>Neither will be adopted without explicit approval and independent testing.</p></div>
+</div></section>
+<section class="section" id="network-identity"><div class="container">
+  <div class="section__head"><span class="eyebrow">Network identity · LIO-013.04</span><h2>Separate from Bitcoin, on purpose.</h2><p>LIORAH must never connect to, or be confused with, the Bitcoin network. Every Bitcoin-specific identity parameter will be reviewed and replaced: Genesis hashes, magic bytes, address and Bech32 prefixes, extended-key prefixes, ports, DNS and fixed seeds, checkpoints, assume-valid data, minimum chainwork, snapshots, historical activation heights, application names and data directories.</p></div>
+  <div class="table-wrap" tabindex="0" role="group" aria-label="Scrollable table"><table>
+    <thead><tr><th scope="col">Environment</th><th scope="col" class="num">P2P port</th><th scope="col" class="num">RPC port</th><th scope="col">Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Local regtest</td><td class="num">29444</td><td class="num">29443</td><td>Proposed. Localhost only.</td></tr>
+      <tr><td>Private research testnet</td><td class="num">19444</td><td class="num">19443</td><td>Proposed. <span class="pending">Possible clash with other projects' regtest defaults — to be verified.</span></td></tr>
+      <tr><td>Future mainnet</td><td class="num">9344</td><td class="num">9343</td><td>Placeholder only. No mainnet is planned.</td></tr>
+    </tbody></table></div>
+  <p class="muted" style="margin-top:1rem">Inherited peer discovery is disabled for Liorah environments, transaction-replay risk will be tested explicitly, and RPC is never exposed publicly.</p>
+</div></section>
+<section class="section section--alt" id="security"><div class="container">
+  <div class="section__head"><span class="eyebrow">Security and decentralization</span><h2>Threat-aware by default.</h2></div>
+  <div class="grid grid--4"><article class="card reveal"><h3>Private-key ownership</h3><p>Coins are controlled by whoever holds the private key. There is no account recovery by a central party.</p></article><article class="card reveal"><h3>Non-custodial wallets</h3><p>The reference wallet stores keys locally. LIORAH operates no custodial service and never asks for keys.</p></article><article class="card reveal"><h3>Independent verification</h3><p>Full nodes validate every block and transaction against consensus rules rather than trusting miners or developers.</p></article><article class="card reveal"><h3>Double-spend prevention</h3><p>An output can be spent once in the accepted chain; conflicting spends are rejected and reversal requires redoing proof of work.</p></article><article class="card reveal"><h3>Peer-to-peer communication</h3><p>Nodes exchange data directly with peers. Research nodes are isolated and RPC is bound to localhost only.</p></article><article class="card reveal"><h3>Founder-independent operation</h3><p>No keys, checkpoints or switches give the founder control over the running network.</p></article><article class="card reveal"><h3>Supply-chain security</h3><p>Pinned dependencies, reproducible builds inherited from upstream, reviewed diffs and secret scanning before every push.</p></article><article class="card reveal"><h3>Independent security review</h3><p>No audit has been performed. Independent review is a mandatory milestone (LIO-013.16) before any release.</p></article></div>
+  <div class="notice reveal" style="margin-top:1.5rem">
+  <p><strong>Unresolved risk — small Proof-of-Work networks.</strong> A new SHA-256d chain shares its hash function with far larger networks. Rented or redirected hash power could exceed the entire LIORAH network, enabling 51% attacks, deep reorganisations and double spends. Low hash rate also makes difficulty adjustment volatile. These risks are open research questions (LIO-005, LIO-007) and are a principal reason no public network is planned.</p>
+</div>
+</div></section>
+<section class="section" id="executables"><div class="container">
+  <div class="section__head"><span class="eyebrow">Planned executables</span><h2>Tools, when authorized.</h2></div>
+  <div class="grid grid--4">
+    <article class="card"><h3><code>liorahd</code></h3><p>The full-node daemon.</p></article>
+    <article class="card"><h3><code>liorah-cli</code></h3><p>Command-line RPC client: chain status, blocks, peers, wallets.</p></article>
+    <article class="card"><h3><code>liorah-wallet</code></h3><p>Offline wallet tool for creation, backup and inspection.</p></article>
+    <article class="card"><h3><code>liorah-tx</code></h3><p>Transaction construction utility, where applicable.</p></article>
+  </div>
+  <p class="muted" style="margin-top:1rem">None of these exist yet. Optional future tools: <code>liorah-qt</code>, <code>liorah-miner</code>. The block explorer is a future architecture item.</p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/images/liorah-logo.svg" alt="" width="32" height="32">LIORAH</a>
+        <p class="footer__tag">The Light of Tomorrow.</p>
+        <p class="muted">Born from a single idea. Built for generations.</p>
+      </div>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul><li><a href="about.html">About</a></li><li><a href="technology.html">Technology</a></li><li><a href="monetary.html">Monetary policy</a></li><li><a href="roadmap.html">Roadmap</a></li></ul>
+      </nav>
+      <nav aria-label="Research">
+        <h2>Research</h2>
+        <ul><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="status.html">Development status</a></li><li><a href="status.html#repository">GitHub</a></li></ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <ul><li><a href="legal.html">Research disclaimer</a></li><li><a href="legal.html#license">MIT license</a></li><li><a href="documentation.html#security-disclosure">Security disclosure</a></li></ul>
+      </nav>
+    </div>
+    <div class="footer__legal">
+      <p>LIORAH is an independent, non-commercial blockchain research initiative. It does not conduct cryptocurrency sales, investment offerings, fundraising, exchange operations or real-money transactions. Experimental coins, if ever created, are solely for technical testing and are not redeemable for money.</p>
+      <p>Software license: MIT, subject to applicable upstream and third-party licenses. Name, symbol and logo are provisional and not registered trademarks. No government endorsement.</p>
+      <p>Copyright © 2026 LIORAH Research Project · Non-commercial research project</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

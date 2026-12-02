@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-labelledby="gt gd" font-family="ui-monospace, Menlo, monospace">
+  <title id="gt">Genesis block placeholder</title>
+  <desc id="gd">Block 0 shown as a dashed outline because the research Genesis Block has not been generated; subsequent blocks are faint outlines.</desc>
+  <rect x="20" y="40" width="200" height="120" rx="12" fill="#111C2A" stroke="#D4AF37" stroke-width="2" stroke-dasharray="6 6"/>
+  <text x="40" y="76" fill="#D4AF37" font-size="14">BLOCK 0</text>
+  <text x="40" y="104" fill="#94A3B8" font-size="12">hash: pending</text>
+  <text x="40" y="124" fill="#94A3B8" font-size="12">nonce: pending</text>
+  <text x="40" y="144" fill="#94A3B8" font-size="12">time: pending</text>
+  <g fill="none" stroke="#243449" stroke-width="1.5">
+    <rect x="270" y="56" width="150" height="88" rx="10"/><rect x="470" y="66" width="120" height="68" rx="10" stroke-opacity=".6"/>
+  </g>
+  <g stroke="#243449" stroke-width="1.5"><line x1="220" y1="100" x2="270" y2="100"/><line x1="420" y1="100" x2="470" y2="100"/></g>
+  <text x="345" y="105" text-anchor="middle" fill="#7C8BA1" font-size="12">block 1</text>
+  <text x="530" y="105" text-anchor="middle" fill="#7C8BA1" font-size="12">…</text>
+</svg>

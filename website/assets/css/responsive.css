@@ -1,0 +1,36 @@
+/* LIORAH responsive breakpoints (mobile-first) */
+
+@media (min-width: 560px) {
+  .grid--2, .grid--3, .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .status-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 768px) {
+  .spec__grid { grid-template-columns: repeat(4, 1fr); }
+  .genesis { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .footer__grid { grid-template-columns: 1.6fr 1fr 1fr 1fr; }
+  .toc ol { columns: 2; column-gap: 2rem; }
+  .hero { padding: 6rem 0 5rem; }
+}
+
+@media (min-width: 960px) {
+  .grid--3 { grid-template-columns: repeat(3, 1fr); }
+  .grid--4 { grid-template-columns: repeat(4, 1fr); }
+  .status-grid { grid-template-columns: repeat(3, 1fr); }
+  .steps { grid-template-columns: repeat(4, 1fr); }
+  .hero__grid { grid-template-columns: 1.15fr .85fr; }
+  .wp-layout { grid-template-columns: 240px 1fr; }
+  .wp-layout .toc { position: sticky; top: calc(var(--header-h) + 1.5rem); align-self: start; max-height: calc(100vh - var(--header-h) - 3rem); overflow-y: auto; }
+  .wp-layout .toc ol { columns: 1; font-size: .88rem; }
+}
+
+/* Desktop navigation */
+@media (min-width: 1180px) {
+  .nav-toggle { display: none; }
+  .site-nav, .no-js .site-nav { display: block; position: static; border: 0; background: transparent; max-height: none; overflow: visible; }
+  .site-nav ul { display: flex; gap: .15rem; padding: 0; align-items: center; }
+  .site-nav a { border: 0; padding: .5rem .6rem; font-size: .88rem; border-radius: var(--radius-s); }
+  .site-nav .nav-github { border: 1px solid var(--navy-600); margin-left: .4rem; padding: .4rem .8rem; }
+  .site-nav .nav-github:hover { border-color: var(--gold-500); }
+}

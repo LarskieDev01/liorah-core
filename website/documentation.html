@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — LIORAH</title>
+  <meta name="description" content="Summaries of LIORAH architecture documents LIO-001 to LIO-013 and contribution guidelines.">
+  <meta name="theme-color" content="#080E18">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Documentation — LIORAH">
+  <meta property="og:description" content="Summaries of LIORAH architecture documents LIO-001 to LIO-013 and contribution guidelines.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/print.css">
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="LIORAH home"><img src="assets/images/liorah-logo.svg" alt="" width="32" height="32">LIORAH</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle__bar"></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About LIORAH</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="monetary.html">Monetary Policy</a></li>
+        <li><a href="whitepaper.html">Whitepaper</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="documentation.html" aria-current="page">Documentation</a></li>
+        <li><a href="status.html">Development Status</a></li>
+        <li><a class="nav-github" href="status.html#repository">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container"><span class="eyebrow">Documentation</span><h1>Architecture documents LIO-001 to LIO-013.</h1><p class="lead">Summaries prepared from the consolidated requirements baseline. They are not the original approved documents, which are awaiting import.</p></div></section>
+<section class="section"><div class="container">
+  <div class="notice" style="margin-bottom:2rem"><p><strong>Status of these pages.</strong> Each card is a clearly identified summary. Complete approved texts will be imported into <code>doc/liorah/</code> in the repository and linked here when supplied.</p></div>
+  <div class="grid grid--3"><article class="card" id="lio-001"><span class="doc-card__id">LIO-001</span><h3>Project Charter</h3><p>Defines LIORAH as an independent, self-funded, non-commercial blockchain research initiative: scope, owner authority, the zero-premine and zero-allocation commitments, and the gated milestone approach.</p><div class="doc-card__meta"><span class="badge badge--approved">Owner approved</span><span class="badge badge--warn">Full text awaiting import</span></div></article><article class="card" id="lio-002"><span class="doc-card__id">LIO-002</span><h3>Vision and Mission</h3><p>Records the founding philosophy — hope, opportunity and technological freedom for future generations — and how LIORAH differs from token projects: its own Layer 1 chain rather than a token on an existing network.</p><div class="doc-card__meta"><span class="badge badge--approved">Owner approved</span><span class="badge badge--warn">Full text awaiting import</span></div></article><article class="card" id="lio-003"><span class="doc-card__id">LIO-003</span><h3>High-Level Architecture</h3><p>Describes the system as independent full nodes derived from Bitcoin Core, connected peer-to-peer, with wallet and CLI on top and no central authority deciding validity.</p><div class="doc-card__meta"><span class="badge badge--approved">Owner approved</span><span class="badge badge--warn">Full text awaiting import</span></div></article><article class="card" id="lio-004"><span class="doc-card__id">LIO-004</span><h3>Low-Level Architecture</h3><p>Maps LIORAH requirements to the upstream source: chain parameters, network identity, subsidy, executables and data directories, with the rule of minimal, reviewed changes to upstream code.</p><div class="doc-card__meta"><span class="badge badge--approved">Owner approved</span><span class="badge badge--warn">Full text awaiting import</span></div></article><article class="card" id="lio-005"><span class="doc-card__id">LIO-005</span><h3>Consensus and Mining</h3><p>SHA-256d Proof of Work over a Bitcoin-derived 80-byte header, greatest-cumulative-work chain selection and a Bitcoin-derived difficulty configuration. RandomX and ASERT remain research candidates only.</p><div class="doc-card__meta"><span class="badge badge--approved">Owner approved</span><span class="badge badge--warn">Full text awaiting import</span></div></article><article class="card" id="lio-006"><span class="doc-card__id">LIO-006</span><h3>Coin Economics</h3><p>21 million nominal supply, 50 LIO initial subsidy, halving every 210,000 blocks, 8 decimals (100,000,000 Lumi per LIO), no premine, no founder, investor, developer or charity allocation, no tail emission.</p><div class="doc-card__meta"><span class="badge badge--approved">Owner approved</span><span class="badge badge--warn">Full text awaiting import</span></div></article><article class="card" id="lio-007"><span class="doc-card__id">LIO-007</span><h3>Security Architecture</h3><p>Threat model covering key custody, consensus attacks on small Proof-of-Work networks, replay between chains, RPC exposure and software supply chain, plus the requirement for independent review.</p><div class="doc-card__meta"><span class="badge badge--approved">Owner approved</span><span class="badge badge--warn">Full text awaiting import</span></div></article><article class="card" id="lio-008"><span class="doc-card__id">LIO-008</span><h3>Infrastructure Architecture</h3><p>Local-first, three isolated research nodes (A: mining and wallet; B: wallet and validation; C: validation) in Docker, never exposed to the public internet, with no centralised consensus database.</p><div class="doc-card__meta"><span class="badge badge--approved">Owner approved</span><span class="badge badge--warn">Full text awaiting import</span></div></article><article class="card" id="lio-009"><span class="doc-card__id">LIO-009</span><h3>Legal and Regulatory Assessment</h3><p>Sets the boundary: research and documentation now; Genesis generation, mining and network operation only after legal scope clarification; no sales, fundraising, exchange or real-money activity.</p><div class="doc-card__meta"><span class="badge badge--approved">Owner approved</span><span class="badge badge--warn">Full text awaiting import</span></div></article><article class="card" id="lio-010"><span class="doc-card__id">LIO-010</span><h3>Quality Assurance</h3><p>Acceptance criteria for the website and for future blockchain milestones: deterministic Genesis, exact subsidy and halving boundaries, invalid-signature and double-spend rejection, reorganisation, isolation and RPC protection.</p><div class="doc-card__meta"><span class="badge badge--approved">Owner approved</span><span class="badge badge--warn">Full text awaiting import</span></div></article><article class="card" id="lio-011"><span class="doc-card__id">LIO-011</span><h3>Whitepaper</h3><p>LIORAH: A Peer-to-Peer Independent Digital Currency System — research draft v1.0. The website hosts a generated draft pending import of the approved manuscript.</p><div class="doc-card__meta"><span class="badge badge--approved">Owner approved</span><span class="badge badge--warn">Full text awaiting import</span> <a href="whitepaper.html">Read draft →</a></div></article><article class="card" id="lio-012"><span class="doc-card__id">LIO-012</span><h3>Master Architecture</h3><p>Consolidated approval of LIO-001 to LIO-011 as the architecture baseline, with consensus and difficulty choices for production explicitly left unresolved.</p><div class="doc-card__meta"><span class="badge badge--approved">Owner approved</span><span class="badge badge--warn">Full text awaiting import</span></div></article><article class="card" id="lio-013"><span class="doc-card__id">LIO-013</span><h3>Source Code Development</h3><p>Execution plan LIO-013.01 to LIO-013.17 from environment preparation to Liorah Core v0.1, each gated by evidence, tests and the relevant approvals.</p><div class="doc-card__meta"><span class="badge badge--progress">Active plan</span></div></article></div>
+</div></section>
+<section class="section section--alt" id="contributing"><div class="container grid grid--2" style="gap:2.5rem;align-items:start">
+  <div class="prose">
+    <span class="eyebrow">Open-source contribution</span>
+    <h2 style="margin-top:0">How participation will work</h2>
+    <p>Public contributions and mining participation are <strong>not</strong> invited yet. The repository is private pending publication review. When contribution opens:</p>
+    <ul>
+      <li><strong>Issues</strong> — bugs and questions through the repository issue tracker, with reproduction steps.</li>
+      <li><strong>Proposals</strong> — consensus or monetary changes require a written LIORAH Improvement Proposal and owner approval before code.</li>
+      <li><strong>Pull requests</strong> — small, focused, tested, following upstream Bitcoin Core coding style (<code>doc/developer-notes.md</code> upstream).</li>
+      <li><strong>Commits</strong> — conventional prefixes such as <code>feat(core):</code>, <code>docs:</code>, <code>test(web):</code>.</li>
+      <li><strong>License</strong> — contributions under MIT; upstream notices preserved.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Repository structure</h3>
+<pre tabindex="0"><code>liorah-core/
+├── src/  test/  depends/  contrib/  doc/   ← upstream (future)
+├── doc/liorah/        LIORAH architecture docs
+├── website/           this static website
+├── infrastructure/    docker · compose · regtest
+├── scripts/           development automation
+├── tests/website/     website QA
+└── .github/workflows/ CI pipelines</code></pre>
+    <div class="card" id="security-disclosure" style="margin-top:1.5rem"><h3>Responsible vulnerability disclosure</h3><p>Report suspected vulnerabilities privately to the project owner through GitHub's private vulnerability reporting once the repository is available — never in a public issue. See <code>SECURITY.md</code>. There is no bug bounty.</p></div>
+  </div>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/images/liorah-logo.svg" alt="" width="32" height="32">LIORAH</a>
+        <p class="footer__tag">The Light of Tomorrow.</p>
+        <p class="muted">Born from a single idea. Built for generations.</p>
+      </div>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul><li><a href="about.html">About</a></li><li><a href="technology.html">Technology</a></li><li><a href="monetary.html">Monetary policy</a></li><li><a href="roadmap.html">Roadmap</a></li></ul>
+      </nav>
+      <nav aria-label="Research">
+        <h2>Research</h2>
+        <ul><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="status.html">Development status</a></li><li><a href="status.html#repository">GitHub</a></li></ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <ul><li><a href="legal.html">Research disclaimer</a></li><li><a href="legal.html#license">MIT license</a></li><li><a href="documentation.html#security-disclosure">Security disclosure</a></li></ul>
+      </nav>
+    </div>
+    <div class="footer__legal">
+      <p>LIORAH is an independent, non-commercial blockchain research initiative. It does not conduct cryptocurrency sales, investment offerings, fundraising, exchange operations or real-money transactions. Experimental coins, if ever created, are solely for technical testing and are not redeemable for money.</p>
+      <p>Software license: MIT, subject to applicable upstream and third-party licenses. Name, symbol and logo are provisional and not registered trademarks. No government endorsement.</p>
+      <p>Copyright © 2026 LIORAH Research Project · Non-commercial research project</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
