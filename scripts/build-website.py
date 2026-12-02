@@ -23,7 +23,7 @@ DATA = SITE / "assets" / "data"
 # ---------------------------------------------------------------------------
 # Verified facts (update only with evidence)
 # ---------------------------------------------------------------------------
-LAST_VERIFIED = "2026-12-01"
+LAST_VERIFIED = "2026-12-02"
 LUMI_PER_LIO = 100_000_000
 INITIAL_SUBSIDY = 50 * LUMI_PER_LIO
 HALVING_INTERVAL = 210_000
@@ -95,8 +95,8 @@ ROADMAP_IMPL = [
      "Cloud-first: development runs in a managed cloud container (Ubuntu 24.04, 4 vCPU, 15 GiB RAM, C++/CMake/Python/Docker present). No local workstation is used or required."),
     ("LIO-013.02", "Bitcoin Core Baseline Verification", "progress",
      "Candidate v31.3: signed tag 2bf23fcd8003d84b9480e9620800e7b9d8d15a78 → commit 107ecee166a4ddf7acb8d9cc9b8627888becea91. Tag signature verified (fanquake, key E777299FC265DD04793070EB944D35F9AC3DB76A). Release hashes, multi-builder attestations, support status and build not yet verified."),
-    ("LIO-013.03", "Repository Foundation", "blocked",
-     "Documentation and website committed in the cloud workspace. The private repository does not exist yet; this session cannot create repositories."),
+    ("LIO-013.03", "Repository Foundation", "progress",
+     "Private repository LarskieDev01/liorah-core created by the owner; main and feature/website pushed and verified 2026-12-02; website PR #1 open."),
     ("LIO-013.04", "Independent Network Identity", "pending", "Magic bytes, prefixes, ports, seeds and data directories. Gated on legal scope clarification."),
     ("LIO-013.05", "Experimental Genesis Block", "pending", "Not generated. Gated on legal scope clarification."),
     ("LIO-013.06", "Monetary Configuration", "pending", "Schedule specified and verified arithmetically; not implemented in code."),
@@ -127,11 +127,11 @@ STATUS = {
          "detail": "Bitcoin Core has not been imported or modified."},
         {"key": "tests", "label": "Test execution", "value": "Website checks only", "badge": "pass", "badgeText": "Website: pass",
          "detail": "Automated link, asset, secret, console and responsive checks run on the website. No blockchain tests exist yet."},
-        {"key": "repository", "label": "Repository", "value": "LarskieDev01/liorah-core — not yet reachable", "badge": "blocked", "badgeText": "Blocked",
-         "detail": "Committed in the cloud workspace. Push waits on the owner creating the empty private repository on GitHub."},
+        {"key": "repository", "label": "Repository", "value": "LarskieDev01/liorah-core (private)", "badge": "pass", "badgeText": "Pushed",
+         "detail": "main and feature/website pushed and verified on 2026-12-02. Website pull request #1 is awaiting owner review."},
         {"key": "network", "label": "Experimental network", "value": "None", "badge": "not-executed", "badgeText": "Not executed",
          "detail": "No Genesis Block, no nodes, no mining, no transactions. Nothing is running."},
-        {"key": "blockers", "label": "Known blockers", "value": "Legal scope, repository access, symbol and name clearance", "badge": "warn", "badgeText": "Open",
+        {"key": "blockers", "label": "Known blockers", "value": "Legal scope, symbol and name clearance", "badge": "warn", "badgeText": "Open",
          "detail": "Experimental blockchain work is conditional on legal scope clarification."},
         {"key": "release", "label": "Research release", "value": "None", "badge": "not-executed", "badgeText": "Not executed",
          "detail": "No software is distributed. Public release requires separate approval."},
@@ -800,11 +800,11 @@ STATUS_PAGE = page_hero("Development Status", "What exists, and what does not.",
 </div></section>
 <section class="section section--alt" id="repository"><div class="container grid grid--2" style="gap:2.5rem;align-items:start">
   <div><span class="eyebrow">Source code · GitHub</span><h2>Repository</h2>
-    <p class="muted">The intended home of the source is the private repository <code>LarskieDev01/liorah-core</code>. As of {LAST_VERIFIED} it does not exist yet, so this site deliberately does not link to it.</p>
-    <p class="muted">Once the repository is created, verified and approved for viewing, this section will carry the link. The repository will remain private until publication review.</p></div>
+    <p class="muted">The intended home of the source is the private repository <code>LarskieDev01/liorah-core</code>. As of {LAST_VERIFIED} it is private. Only the owner can open it, so the site does not link to it until publication review.</p>
+    <p class="muted">The link will be added here once the repository is approved for public viewing.</p></div>
   <dl class="kv">
     <dt>Owner</dt><dd>LarskieDev01</dd><dt>Name</dt><dd>liorah-core</dd><dt>Visibility</dt><dd>Private (intended)</dd>
-    <dt>Status</dt><dd class="pending">Not yet created</dd><dt>Default branch</dt><dd>main</dd><dt>Upstream</dt><dd>bitcoin/bitcoin v31.3 (candidate; tag signature verified)</dd>
+    <dt>Status</dt><dd>Created; branches pushed (2026-12-02)</dd><dt>Default branch</dt><dd>main</dd><dt>Upstream</dt><dd>bitcoin/bitcoin v31.3 (candidate; tag signature verified)</dd>
   </dl>
 </div></section>
 <section class="section"><div class="container narrow">

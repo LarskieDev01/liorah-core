@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] — 2026-12-02 (repository live)
+- Private repository created by the owner; `main` and `feature/website` pushed, remote refs verified; PR #1 opened.
+- GitHub Actions run 46924643101 on `130b7a4`: Static checks success, Browser QA success.
+- Status data updated (LIO-013.03 in progress; repository blocker cleared).
+- Test fix: the roadmap filter test was data-dependent (it assumed at least one blocked milestone). It now checks every filter against the actual data.
+- Local re-run: static PASS, html-validate PASS, browser 106/106 PASS, axe 20/20 PASS.
+
 ## [Unreleased] — 2026-12-01 (recovery update)
 ### Changed
 - Development model is now cloud-first (ADR-009); owner workstation inspection removed from all plans.

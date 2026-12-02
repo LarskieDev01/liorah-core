@@ -1,4 +1,4 @@
-# PROJECT STATUS — last verified 2026-12-02
+# PROJECT STATUS — last verified 2026-12-02 (repository live)
 
 **Development model: cloud-first.** All LIORAH work runs in Claude's managed cloud development environment. The owner's personal computer is not used, inspected or required. No local installation of WSL2, Ubuntu, Docker, Python or Git is needed. (Supersedes the earlier requirement to inspect the owner's workstation.)
 
@@ -12,7 +12,7 @@
 | Genesis Block | NOT EXECUTED | Not generated |
 | Mining / network | NOT EXECUTED | Nothing running |
 | Website prototype | PASS | Recovery re-run: static checks PASS, html-validate PASS, browser 106/106 PASS, axe-core WCAG 2.1 A/AA 20/20 PASS, monetary recompute PASS (see CHANGELOG) |
-| Repository `LarskieDev01/liorah-core` | BLOCKED | Rechecked 2026-12-02: still does not exist. Sessions cannot create repositories (HTTP 403), and a browser in the cloud container is not signed in to the owner's GitHub. **Owner action:** create it, empty and private, at https://github.com/new?owner=LarskieDev01&name=liorah-core&visibility=private (no README, .gitignore or license). Then the session pushes `main` + `feature/website` and opens the PR |
+| Repository `LarskieDev01/liorah-core` | PASS | Created by the owner (private, verified via API). Pushed 2026-12-02: `main` `3c4add6…`, `feature/website` → see git log; remote refs verified with `git ls-remote`. Website PR: https://github.com/LarskieDev01/liorah-core/pull/1 |
 | Website preview | Private | A private claude.ai Artifact preview (owner-only) and a Codespaces config (`.devcontainer/`, port 8080, private). No public deployment |
 
 ## Outstanding documentation requirements
@@ -20,8 +20,7 @@
 2. Replace the generated whitepaper draft (`WHITEPAPER.md`, `website/whitepaper.html`) with the complete approved **LIO-011** manuscript.
 
 ## Open blockers
-1. **Repository creation**: the owner must create the empty private repository on GitHub. Then the session pushes `main` and `feature/website`.
-2. **Legal scope clarification** gates Genesis generation, mining and any network operation (LIO-009).
-3. **Bitcoin Core verification** still needs release hashes, multi-builder attestations, an out-of-band key fingerprint check and a support-status check.
-4. **Name/symbol clearance**: LIO symbol conflicts and LIORAH name/logo IP clearance are unresolved.
-5. **Port review**: 19444/19443 coincide with another project's regtest defaults (ADR-006).
+1. **Legal scope clarification** gates Genesis generation, mining and any network operation (LIO-009).
+2. **Bitcoin Core verification** still needs release hashes, multi-builder attestations, an out-of-band key fingerprint check and a support-status check.
+3. **Name/symbol clearance**: LIO symbol conflicts and LIORAH name/logo IP clearance are unresolved.
+4. **Port review**: 19444/19443 coincide with another project's regtest defaults (ADR-006).

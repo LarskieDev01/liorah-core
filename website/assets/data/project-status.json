@@ -1,5 +1,5 @@
 {
-  "lastVerified": "2026-12-01",
+  "lastVerified": "2026-12-02",
   "note": "Manually maintained. No live telemetry. Values change only with supporting evidence.",
   "items": [
     {
@@ -37,10 +37,10 @@
     {
       "key": "repository",
       "label": "Repository",
-      "value": "LarskieDev01/liorah-core — not yet reachable",
-      "badge": "blocked",
-      "badgeText": "Blocked",
-      "detail": "Committed in the cloud workspace. Push waits on the owner creating the empty private repository on GitHub."
+      "value": "LarskieDev01/liorah-core (private)",
+      "badge": "pass",
+      "badgeText": "Pushed",
+      "detail": "main and feature/website pushed and verified on 2026-12-02. Website pull request #1 is awaiting owner review."
     },
     {
       "key": "network",
@@ -53,7 +53,7 @@
     {
       "key": "blockers",
       "label": "Known blockers",
-      "value": "Legal scope, repository access, symbol and name clearance",
+      "value": "Legal scope, symbol and name clearance",
       "badge": "warn",
       "badgeText": "Open",
       "detail": "Experimental blockchain work is conditional on legal scope clarification."

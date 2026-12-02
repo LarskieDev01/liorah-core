@@ -98,9 +98,18 @@ function record(name, ok, info) { results.push({ name, ok, info }); console.log(
 
     // Roadmap filter
     await d.goto(base + 'roadmap.html');
-    await d.click('button[data-filter="blocked"]');
-    const visible = await d.$$eval('[data-roadmap] li[data-status]', ls => ls.filter(l => !l.hidden).length);
-    record('roadmap: blocked filter shows only blocked milestones', visible >= 1 && visible < 17, String(visible));
+    // Each filter must show exactly the milestones with that status (data-driven; counts may be zero).
+    let filterOk = true; const counts = [];
+    for (const f of ['progress', 'blocked', 'pending', 'all']) {
+      await d.click(`button[data-filter="${f}"]`);
+      const r = await d.$$eval('[data-roadmap] li[data-status]', (ls, f) => ({
+        shown: ls.filter(l => !l.hidden).length,
+        expected: ls.filter(l => f === 'all' || l.dataset.status === f).length,
+        wrong: ls.filter(l => !l.hidden && f !== 'all' && l.dataset.status !== f).length }), f);
+      counts.push(`${f}=${r.shown}`);
+      if (r.shown !== r.expected || r.wrong) filterOk = false;
+    }
+    record('roadmap: every status filter shows exactly its milestones', filterOk, counts.join(' '));
 
     // Genesis values never fabricated
     await d.goto(base + 'index.html');
