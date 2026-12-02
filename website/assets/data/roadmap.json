@@ -77,14 +77,14 @@
     {
       "id": "LIO-013.02",
       "title": "Bitcoin Core Baseline Verification",
-      "status": "progress",
-      "evidence": "v31.3 verified: tag signature, SHA256SUMS 11/11 good signatures, 14/14 Guix attestations, tarball = tag, 31.x maintained, all published advisories fixed. Unmodified build PASS; unit tests 154 passed / 0 failed / 1 skipped. Functional tests pending owner confirmation."
+      "status": "complete",
+      "evidence": "Upstream Bitcoin Core v31.3, unmodified (not LIORAH code). Authenticity: tag signature, SHA256SUMS 11/11, Guix 14/14, tarball = tag, advisories fixed. Build PASS; unit tests 155/155 passed; functional tests 267 passed, 16 skipped (optional components), 3 failed only because the cloud container has no IPv6."
     },
     {
       "id": "LIO-013.03",
       "title": "Repository Foundation",
       "status": "progress",
-      "evidence": "Private repository LarskieDev01/liorah-core created by the owner; main and feature/website pushed and verified 2026-12-02; website PR #1 open."
+      "evidence": "Private repository live; website PR #1 merged after green CI. Complete Bitcoin Core history through v31.3 imported on branch integration/bitcoin-core-baseline (upstream files unchanged), awaiting owner review before merging to main."
     },
     {
       "id": "LIO-013.04",

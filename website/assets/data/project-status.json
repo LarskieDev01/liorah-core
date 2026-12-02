@@ -5,10 +5,10 @@
     {
       "key": "milestone",
       "label": "Current milestone",
-      "value": "LIO-013.01 — Development Environment Preparation",
+      "value": "LIO-013.03 — Repository Foundation",
       "badge": "progress",
       "badgeText": "In progress",
-      "detail": "Website and documentation prototype prepared as a separate supporting workstream."
+      "detail": "LIO-013.02 (Bitcoin Core baseline verification) is complete. The upstream import awaits owner review; LIORAH implementation has not started."
     },
     {
       "key": "architecture",
@@ -24,7 +24,7 @@
       "value": "No LIORAH blockchain code written",
       "badge": "not-executed",
       "badgeText": "Not executed",
-      "detail": "Unmodified Bitcoin Core v31.3 builds and passes its unit tests in the cloud workspace. Nothing has been imported into this repository or modified."
+      "detail": "Unmodified Bitcoin Core v31.3 is imported on a review branch and verified; no Bitcoin Core file is modified. Baseline verification is not LIORAH implementation."
     },
     {
       "key": "tests",
@@ -32,7 +32,7 @@
       "value": "Website + upstream baseline",
       "badge": "pass",
       "badgeText": "Pass",
-      "detail": "Website suites pass. Unmodified Bitcoin Core v31.3: 154 unit tests passed, 0 failed, 1 skipped. No LIORAH blockchain tests exist yet."
+      "detail": "Website suites pass in GitHub Actions. Unmodified Bitcoin Core v31.3: 155/155 unit tests; 267 functional tests passed, 16 skipped, 3 failed only for lack of IPv6 in the cloud container. No LIORAH blockchain tests exist yet."
     },
     {
       "key": "repository",
@@ -40,7 +40,7 @@
       "value": "LarskieDev01/liorah-core (private)",
       "badge": "pass",
       "badgeText": "Pushed",
-      "detail": "main and feature/website pushed and verified on 2026-12-02. Website pull request #1 is awaiting owner review."
+      "detail": "Pull request #1 (website) merged after green CI. Branch integration/bitcoin-core-baseline holds the verified upstream history and awaits owner review."
     },
     {
       "key": "network",
@@ -53,10 +53,10 @@
     {
       "key": "blockers",
       "label": "Known blockers",
-      "value": "Legal scope, symbol and name clearance",
+      "value": "Legal scope, symbol and name clearance, port review",
       "badge": "warn",
       "badgeText": "Open",
-      "detail": "Experimental blockchain work is conditional on legal scope clarification."
+      "detail": "Experimental blockchain work is conditional on legal scope clarification. Moving to Bitcoin Core 32.x before LIO-013.04 is recommended and awaits owner decision."
     },
     {
       "key": "release",
@@ -65,6 +65,14 @@
       "badge": "not-executed",
       "badgeText": "Not executed",
       "detail": "No software is distributed. Public release requires separate approval."
+    },
+    {
+      "key": "ci",
+      "label": "Continuous integration",
+      "value": "GitHub Actions website workflow",
+      "badge": "pass",
+      "badgeText": "Passing",
+      "detail": "Static checks and Browser QA succeeded on main (aee0587, run 46987807967). The upstream Bitcoin Core CI matrix is deliberately disabled in this private repository (ADR-014)."
     },
     {
       "key": "website",
