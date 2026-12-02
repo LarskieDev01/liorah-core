@@ -1,4 +1,4 @@
-# PROJECT STATUS — last verified 2026-12-01 (recovery update)
+# PROJECT STATUS — last verified 2026-12-02
 
 **Development model: cloud-first.** All LIORAH work runs in Claude's managed cloud development environment. The owner's personal computer is not used, inspected or required. No local installation of WSL2, Ubuntu, Docker, Python or Git is needed. (Supersedes the earlier requirement to inspect the owner's workstation.)
 
@@ -12,7 +12,7 @@
 | Genesis Block | NOT EXECUTED | Not generated |
 | Mining / network | NOT EXECUTED | Nothing running |
 | Website prototype | PASS | Recovery re-run: static checks PASS, html-validate PASS, browser 106/106 PASS, axe-core WCAG 2.1 A/AA 20/20 PASS, monetary recompute PASS (see CHANGELOG) |
-| Repository `LarskieDev01/liorah-core` | BLOCKED | The repository does not exist. This session's GitHub integration can push to 17 existing LarskieDev01 repositories but cannot create new ones (`HTTP 403 … sessions are bound to their configured repositories`) |
+| Repository `LarskieDev01/liorah-core` | BLOCKED | Rechecked 2026-12-02: still does not exist. Sessions cannot create repositories (HTTP 403), and a browser in the cloud container is not signed in to the owner's GitHub. **Owner action:** create it, empty and private, at https://github.com/new?owner=LarskieDev01&name=liorah-core&visibility=private (no README, .gitignore or license). Then the session pushes `main` + `feature/website` and opens the PR |
 | Website preview | Private | A private claude.ai Artifact preview (owner-only) and a Codespaces config (`.devcontainer/`, port 8080, private). No public deployment |
 
 ## Outstanding documentation requirements
