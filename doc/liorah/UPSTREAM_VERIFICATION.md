@@ -38,7 +38,23 @@ Sources: `https://bitcoincore.org/bin/bitcoin-core-31.3/` (SHA256SUMS, SHA256SUM
 | Support status (31.x maintained) | PASS |
 | Published security advisories fixed in 31.3 | PASS |
 | Signer keys certified out-of-band (web of trust / fingerprint from a second channel) | NOT EXECUTED: keys come from guix.sigs on GitHub. Mitigated, not eliminated, by 11 independent signers and 14 matching attestations, with release files served from bitcoincore.org (a separate host) |
-| Unmodified upstream build + unit tests | see "Baseline build" below |
+| Unmodified upstream build | PASS |
+| Upstream unit tests (ctest) | PASS: 154 passed, 0 failed, 1 skipped |
+| Upstream Python functional tests | NOT EXECUTED: they start local Bitcoin regtest node processes, so they wait for owner confirmation (see PROJECT_STATUS) |
+
+## Baseline build (2026-12-02)
+Unmodified source at the verified tag, built in a scratch directory outside this repository. Nothing was committed or modified.
+
+| Item | Value |
+|---|---|
+| Host | Cloud container, Ubuntu 24.04, x86_64, 4 vCPU |
+| Toolchain | GCC 13.3.0, CMake 3.28.3; Ubuntu packages: libboost-dev, libevent-dev, libsqlite3-dev, libcapnp-dev/capnproto |
+| Configure | `cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo` (defaults: wallet ON, IPC ON, ZMQ OFF, GUI OFF, fuzz OFF, bench OFF) |
+| Build | `cmake --build build -j4`: exit 0, 10m33s wall |
+| Binaries | bitcoind, bitcoin-cli, bitcoin-node, bitcoin-tx, bitcoin-util, bitcoin-wallet, bitcoin, test_bitcoin |
+| Unit tests | `ctest --test-dir build -j4`: 155 tests, **154 passed, 0 failed, 1 skipped** (`script_assets_tests`, which upstream skips without an external asset file); 38.3 s |
+
+Not yet covered: functional tests, fuzz, sanitizer builds (ASan/UBSan), reproducible Guix build. These are LIO-013.02 follow-ups or later milestones.
 
 ## How to reproduce
 ```bash

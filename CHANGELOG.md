@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] — 2026-12-02 (LIO-013.02 baseline)
+- Bitcoin Core v31.3 release verified (signatures, attestations, tarball/tag equality, support, advisories).
+- Unmodified upstream build PASS (GCC 13.3, 10m33s); ctest 154 passed, 0 failed, 1 skipped. Functional tests not run (owner decision pending).
+- Network: session moved to the owner's LIORAH environment; `bitcoincore.org` allowed there.
+
 ## [Unreleased] — 2026-12-02 (repository live)
 - Private repository created by the owner; `main` and `feature/website` pushed, remote refs verified; PR #1 opened.
 - GitHub Actions run 46924643101 on `130b7a4`: Static checks success, Browser QA success.

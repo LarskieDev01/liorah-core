@@ -94,7 +94,7 @@ ROADMAP_IMPL = [
     ("LIO-013.01", "Development Environment Preparation", "progress",
      "Cloud-first: development runs in a managed cloud container (Ubuntu 24.04, 4 vCPU, 15 GiB RAM, C++/CMake/Python/Docker present). No local workstation is used or required."),
     ("LIO-013.02", "Bitcoin Core Baseline Verification", "progress",
-     "Candidate v31.3: signed tag 2bf23fcd8003d84b9480e9620800e7b9d8d15a78 → commit 107ecee166a4ddf7acb8d9cc9b8627888becea91. Tag signature verified (fanquake, key E777299FC265DD04793070EB944D35F9AC3DB76A). Release hashes, multi-builder attestations, support status and build not yet verified."),
+     "v31.3 verified: tag signature, SHA256SUMS 11/11 good signatures, 14/14 Guix attestations, tarball = tag, 31.x maintained, all published advisories fixed. Unmodified build PASS; unit tests 154 passed / 0 failed / 1 skipped. Functional tests pending owner confirmation."),
     ("LIO-013.03", "Repository Foundation", "progress",
      "Private repository LarskieDev01/liorah-core created by the owner; main and feature/website pushed and verified 2026-12-02; website PR #1 open."),
     ("LIO-013.04", "Independent Network Identity", "pending", "Magic bytes, prefixes, ports, seeds and data directories. Gated on legal scope clarification."),
@@ -123,10 +123,10 @@ STATUS = {
          "detail": "Website and documentation prototype prepared as a separate supporting workstream."},
         {"key": "architecture", "label": "Architecture approval", "value": "LIO-001 to LIO-012 approved by the project owner", "badge": "approved", "badgeText": "Design approved",
          "detail": "Approved as design documents. Full approved texts are awaiting import; the repository holds summaries."},
-        {"key": "implementation", "label": "Implementation", "value": "No blockchain code written or modified", "badge": "not-executed", "badgeText": "Not executed",
-         "detail": "Bitcoin Core has not been imported or modified."},
-        {"key": "tests", "label": "Test execution", "value": "Website checks only", "badge": "pass", "badgeText": "Website: pass",
-         "detail": "Automated link, asset, secret, console and responsive checks run on the website. No blockchain tests exist yet."},
+        {"key": "implementation", "label": "Implementation", "value": "No LIORAH blockchain code written", "badge": "not-executed", "badgeText": "Not executed",
+         "detail": "Unmodified Bitcoin Core v31.3 builds and passes its unit tests in the cloud workspace. Nothing has been imported into this repository or modified."},
+        {"key": "tests", "label": "Test execution", "value": "Website + upstream baseline", "badge": "pass", "badgeText": "Pass",
+         "detail": "Website suites pass. Unmodified Bitcoin Core v31.3: 154 unit tests passed, 0 failed, 1 skipped. No LIORAH blockchain tests exist yet."},
         {"key": "repository", "label": "Repository", "value": "LarskieDev01/liorah-core (private)", "badge": "pass", "badgeText": "Pushed",
          "detail": "main and feature/website pushed and verified on 2026-12-02. Website pull request #1 is awaiting owner review."},
         {"key": "network", "label": "Experimental network", "value": "None", "badge": "not-executed", "badgeText": "Not executed",
@@ -552,7 +552,7 @@ TECH = page_hero("Technology", "An independent full node, derived from Bitcoin C
   <div class="table-wrap"><table>
     <thead><tr><th scope="col">Component</th><th scope="col">Choice</th><th scope="col">Status</th></tr></thead>
     <tbody>
-      <tr><td>Upstream baseline</td><td>Bitcoin Core, candidate <code>v31.3</code> (commit <code>107ecee166a4ddf7acb8d9cc9b8627888becea91</code>)</td><td><span class="badge badge--progress">Tag signature verified</span></td></tr>
+      <tr><td>Upstream baseline</td><td>Bitcoin Core, candidate <code>v31.3</code> (commit <code>107ecee166a4ddf7acb8d9cc9b8627888becea91</code>)</td><td><span class="badge badge--pass">Verified; unmodified build passes</span></td></tr>
       <tr><td>Language and build</td><td>C++, CMake</td><td><span class="badge badge--pending">Not built</span></td></tr>
       <tr><td>Signatures</td><td>libsecp256k1 (ECDSA and Schnorr)</td><td><span class="badge badge--pending">Inherited</span></td></tr>
       <tr><td>Proof of Work</td><td>SHA-256d over an 80-byte Bitcoin-derived header</td><td><span class="badge badge--pending">Inherited</span></td></tr>
@@ -804,7 +804,7 @@ STATUS_PAGE = page_hero("Development Status", "What exists, and what does not.",
     <p class="muted">The link will be added here once the repository is approved for public viewing.</p></div>
   <dl class="kv">
     <dt>Owner</dt><dd>LarskieDev01</dd><dt>Name</dt><dd>liorah-core</dd><dt>Visibility</dt><dd>Private (intended)</dd>
-    <dt>Status</dt><dd>Created; branches pushed (2026-12-02)</dd><dt>Default branch</dt><dd>main</dd><dt>Upstream</dt><dd>bitcoin/bitcoin v31.3 (candidate; tag signature verified)</dd>
+    <dt>Status</dt><dd>Created; branches pushed (2026-12-02)</dd><dt>Default branch</dt><dd>main</dd><dt>Upstream</dt><dd>bitcoin/bitcoin v31.3 (verified; unmodified build passes)</dd>
   </dl>
 </div></section>
 <section class="section"><div class="container narrow">

@@ -21,18 +21,18 @@
     {
       "key": "implementation",
       "label": "Implementation",
-      "value": "No blockchain code written or modified",
+      "value": "No LIORAH blockchain code written",
       "badge": "not-executed",
       "badgeText": "Not executed",
-      "detail": "Bitcoin Core has not been imported or modified."
+      "detail": "Unmodified Bitcoin Core v31.3 builds and passes its unit tests in the cloud workspace. Nothing has been imported into this repository or modified."
     },
     {
       "key": "tests",
       "label": "Test execution",
-      "value": "Website checks only",
+      "value": "Website + upstream baseline",
       "badge": "pass",
-      "badgeText": "Website: pass",
-      "detail": "Automated link, asset, secret, console and responsive checks run on the website. No blockchain tests exist yet."
+      "badgeText": "Pass",
+      "detail": "Website suites pass. Unmodified Bitcoin Core v31.3: 154 unit tests passed, 0 failed, 1 skipped. No LIORAH blockchain tests exist yet."
     },
     {
       "key": "repository",

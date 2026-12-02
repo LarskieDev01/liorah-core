@@ -78,7 +78,7 @@
       "id": "LIO-013.02",
       "title": "Bitcoin Core Baseline Verification",
       "status": "progress",
-      "evidence": "Candidate v31.3: signed tag 2bf23fcd8003d84b9480e9620800e7b9d8d15a78 → commit 107ecee166a4ddf7acb8d9cc9b8627888becea91. Tag signature verified (fanquake, key E777299FC265DD04793070EB944D35F9AC3DB76A). Release hashes, multi-builder attestations, support status and build not yet verified."
+      "evidence": "v31.3 verified: tag signature, SHA256SUMS 11/11 good signatures, 14/14 Guix attestations, tarball = tag, 31.x maintained, all published advisories fixed. Unmodified build PASS; unit tests 154 passed / 0 failed / 1 skipped. Functional tests pending owner confirmation."
     },
     {
       "id": "LIO-013.03",

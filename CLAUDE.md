@@ -25,7 +25,7 @@ All work runs in Claude's managed cloud development environment. Never use, insp
 - Update `PROJECT_STATUS.md` and `CHANGELOG.md` whenever status changes.
 
 ## Verified facts (2026-12-01)
-- Bitcoin Core candidate `v31.3`: tag object `2bf23fcd8003d84b9480e9620800e7b9d8d15a78`, commit `107ecee166a4ddf7acb8d9cc9b8627888becea91`. Tag signature **verified** (fanquake, primary key `E777299FC265DD04793070EB944D35F9AC3DB76A`, key from guix.sigs). Release hashes, attestations, support status and build **not** verified. See `doc/liorah/UPSTREAM_VERIFICATION.md`.
+- Bitcoin Core candidate `v31.3`: tag object `2bf23fcd8003d84b9480e9620800e7b9d8d15a78`, commit `107ecee166a4ddf7acb8d9cc9b8627888becea91`. Tag signature **verified** (fanquake, primary key `E777299FC265DD04793070EB944D35F9AC3DB76A`, key from guix.sigs). 2026-12-02: SHA256SUMS 11/11 good signatures, Guix 14/14, tarball = tag, 31.x maintained, advisories fixed; unmodified build PASS, ctest 154/0/1 (pass/fail/skip). Functional tests not run. See `doc/liorah/UPSTREAM_VERIFICATION.md`.
 - `doc/liorah/LIO-*.md` are summaries, not approved manuscripts. The whitepaper is a generated draft awaiting the approved LIO-011 text.
 - Repository `LarskieDev01/liorah-core` is private and live (2026-12-02). Use `gh api repos/...` (REST); GraphQL is blocked, so `gh pr create` fails. Open PRs with `gh api repos/LarskieDev01/liorah-core/pulls`.
 - Scheduled issuance 2,099,999,997,690,000 Lumi; spendable 2,099,994,997,690,000 Lumi; 33 subsidy eras; subsidy 0 from height 6,930,000.
