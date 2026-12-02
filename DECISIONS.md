@@ -35,3 +35,34 @@ Verification evidence for the upstream baseline is kept in `doc/liorah/UPSTREAM_
 
 ## ADR-012 Keep v31.3 as the baseline (2026-12-02, agent; owner may revisit)
 v31.3 passed authenticity, support-status and advisory checks (`doc/liorah/UPSTREAM_VERIFICATION.md`). 32.x is a newer maintained major line with a longer support window. Switching would change the baseline version, which the master instructions say must not happen silently, so v31.3 stays. Revisit before LIO-013.04, when the first LIORAH modifications are made: rebasing later is cheaper than now only if no LIORAH patches exist yet.
+
+## ADR-013 Upstream selection: v31.3 now, latest verified 32.x before LIO-013.04 (2026-12-02, agent recommendation; owner authorized the evaluation)
+**Final selection for the current milestone (LIO-013.02/.03): Bitcoin Core v31.3.** It is fully verified (ADR-011), built, unit-tested, functionally tested and imported with complete history on `integration/bitcoin-core-baseline`.
+
+**Recommendation for LIORAH implementation:** before the first LIORAH change (LIO-013.04), re-base onto the latest maintained 32.x point release, currently v32.1, after repeating the same verification protocol (tag signature, SHA256SUMS signatures, Guix attestations, tarball = tag, build, unit and functional tests).
+
+Evidence (official sources, read 2026-12-02):
+- bitcoincore.org lifecycle: 31.x is maintained until after v34.0; 32.x until after v35.0. One more major cycle of security backports.
+- v32.1 release notes: "Due to last-minute issues, 32.0, although tagged, was never fully announced or released." 32.1 is the first published 32.x release. With it, 29.x and older reached end of life.
+- The 32.1 notable changes are P2P/relay policy, RPC deprecations and removals (for example `-deprecatedrpc=startingheight` removed, `fullrbf` and `bip125-replaceable` keys removed by default, `taproot` removed from `getdeploymentinfo`), REST cache headers, txindex size, IPC mining interface changes, and BIP 323 (version bits 5–28 ignored for signalling). None of these introduces a new consensus rule. Upstream tags present: v32.0, v32.1.
+
+Rationale: no LIORAH patch exists yet, so a re-base now costs only one verification and build cycle. After LIORAH patches exist, every upstream major merge becomes conflict work. 32.x gives the longest security-backport window.
+
+Cost control: no 32.x compilation was run for this decision. It will run once, at migration time.
+
+Status: recommendation; the migration itself is owner-gated, together with LIO-013.04.
+
+## ADR-014 Upstream import method (2026-12-02, agent; authorized by owner)
+The complete Bitcoin Core history through the signed tag v31.3 (48,350 commits) was merged into `integration/bitcoin-core-baseline` with `--allow-unrelated-histories`. The first parent is LIORAH `main` (aee0587) and the second parent is upstream commit 107ecee. History is not rewritten.
+
+Conflicts resolved as follows:
+- README, CONTRIBUTING and SECURITY: the LIORAH versions are kept; the upstream versions are preserved verbatim as `*.bitcoin-core.md`.
+- `.gitignore`: upstream rules followed by LIORAH rules.
+
+`COPYING` and all upstream copyright notices are unchanged.
+
+Upstream `.github/workflows/ci.yml` was moved unchanged to `.github/upstream-workflows-disabled/` so that the multi-hour upstream CI matrix does not consume the private repository's Actions minutes. The baseline is instead built and tested in the cloud environment (UPSTREAM_VERIFICATION.md).
+
+`scripts/check-website.py` now scans LIORAH-owned paths only. Upstream files are verified identical to the signed tag (tree diff: only the four paths above differ) and contain legitimate test keys.
+
+The tag ref `v31.3` could not be pushed (the session git proxy returns HTTP 403 for tag pushes). The tagged commit is on the branch; pushing the tag is left to the owner.
