@@ -93,10 +93,10 @@ ROADMAP_DOCS = [
 ROADMAP_IMPL = [
     ("LIO-013.01", "Development Environment Preparation", "progress",
      "Cloud-first: development runs in a managed cloud container (Ubuntu 24.04, 4 vCPU, 15 GiB RAM, C++/CMake/Python/Docker present). No local workstation is used or required."),
-    ("LIO-013.02", "Bitcoin Core Baseline Verification", "progress",
-     "v31.3 verified: tag signature, SHA256SUMS 11/11 good signatures, 14/14 Guix attestations, tarball = tag, 31.x maintained, all published advisories fixed. Unmodified build PASS; unit tests 154 passed / 0 failed / 1 skipped. Functional tests pending owner confirmation."),
+    ("LIO-013.02", "Bitcoin Core Baseline Verification", "complete",
+     "Upstream Bitcoin Core v31.3, unmodified (not LIORAH code). Authenticity: tag signature, SHA256SUMS 11/11, Guix 14/14, tarball = tag, advisories fixed. Build PASS; unit tests 155/155 passed; functional tests 267 passed, 16 skipped (optional components), 3 failed only because the cloud container has no IPv6."),
     ("LIO-013.03", "Repository Foundation", "progress",
-     "Private repository LarskieDev01/liorah-core created by the owner; main and feature/website pushed and verified 2026-12-02; website PR #1 open."),
+     "Private repository live; website PR #1 merged after green CI. Complete Bitcoin Core history through v31.3 imported on branch integration/bitcoin-core-baseline (upstream files unchanged), awaiting owner review before merging to main."),
     ("LIO-013.04", "Independent Network Identity", "pending", "Magic bytes, prefixes, ports, seeds and data directories. Gated on legal scope clarification."),
     ("LIO-013.05", "Experimental Genesis Block", "pending", "Not generated. Gated on legal scope clarification."),
     ("LIO-013.06", "Monetary Configuration", "pending", "Schedule specified and verified arithmetically; not implemented in code."),
@@ -112,29 +112,31 @@ ROADMAP_IMPL = [
     ("LIO-013.16", "Independent Review", "pending", ""),
     ("LIO-013.17", "Liorah Core v0.1", "pending", ""),
 ]
-STATUS_LABEL = {"approved": "Design approved", "progress": "In progress", "blocked": "Blocked", "pending": "Not started"}
-BADGE = {"approved": "approved", "progress": "progress", "blocked": "blocked", "pending": "pending"}
+STATUS_LABEL = {"approved": "Design approved", "complete": "Complete", "progress": "In progress", "blocked": "Blocked", "pending": "Not started"}
+BADGE = {"approved": "approved", "complete": "pass", "progress": "progress", "blocked": "blocked", "pending": "pending"}
 
 STATUS = {
     "lastVerified": LAST_VERIFIED,
     "note": "Manually maintained. No live telemetry. Values change only with supporting evidence.",
     "items": [
-        {"key": "milestone", "label": "Current milestone", "value": "LIO-013.01 — Development Environment Preparation", "badge": "progress", "badgeText": "In progress",
-         "detail": "Website and documentation prototype prepared as a separate supporting workstream."},
+        {"key": "milestone", "label": "Current milestone", "value": "LIO-013.03 — Repository Foundation", "badge": "progress", "badgeText": "In progress",
+         "detail": "LIO-013.02 (Bitcoin Core baseline verification) is complete. The upstream import awaits owner review; LIORAH implementation has not started."},
         {"key": "architecture", "label": "Architecture approval", "value": "LIO-001 to LIO-012 approved by the project owner", "badge": "approved", "badgeText": "Design approved",
          "detail": "Approved as design documents. Full approved texts are awaiting import; the repository holds summaries."},
         {"key": "implementation", "label": "Implementation", "value": "No LIORAH blockchain code written", "badge": "not-executed", "badgeText": "Not executed",
-         "detail": "Unmodified Bitcoin Core v31.3 builds and passes its unit tests in the cloud workspace. Nothing has been imported into this repository or modified."},
+         "detail": "Unmodified Bitcoin Core v31.3 is imported on a review branch and verified; no Bitcoin Core file is modified. Baseline verification is not LIORAH implementation."},
         {"key": "tests", "label": "Test execution", "value": "Website + upstream baseline", "badge": "pass", "badgeText": "Pass",
-         "detail": "Website suites pass. Unmodified Bitcoin Core v31.3: 154 unit tests passed, 0 failed, 1 skipped. No LIORAH blockchain tests exist yet."},
+         "detail": "Website suites pass in GitHub Actions. Unmodified Bitcoin Core v31.3: 155/155 unit tests; 267 functional tests passed, 16 skipped, 3 failed only for lack of IPv6 in the cloud container. No LIORAH blockchain tests exist yet."},
         {"key": "repository", "label": "Repository", "value": "LarskieDev01/liorah-core (private)", "badge": "pass", "badgeText": "Pushed",
-         "detail": "main and feature/website pushed and verified on 2026-12-02. Website pull request #1 is awaiting owner review."},
+         "detail": "Pull request #1 (website) merged after green CI. Branch integration/bitcoin-core-baseline holds the verified upstream history and awaits owner review."},
         {"key": "network", "label": "Experimental network", "value": "None", "badge": "not-executed", "badgeText": "Not executed",
          "detail": "No Genesis Block, no nodes, no mining, no transactions. Nothing is running."},
-        {"key": "blockers", "label": "Known blockers", "value": "Legal scope, symbol and name clearance", "badge": "warn", "badgeText": "Open",
-         "detail": "Experimental blockchain work is conditional on legal scope clarification."},
+        {"key": "blockers", "label": "Known blockers", "value": "Legal scope, symbol and name clearance, port review", "badge": "warn", "badgeText": "Open",
+         "detail": "Experimental blockchain work is conditional on legal scope clarification. Moving to Bitcoin Core 32.x before LIO-013.04 is recommended and awaits owner decision."},
         {"key": "release", "label": "Research release", "value": "None", "badge": "not-executed", "badgeText": "Not executed",
          "detail": "No software is distributed. Public release requires separate approval."},
+        {"key": "ci", "label": "Continuous integration", "value": "GitHub Actions website workflow", "badge": "pass", "badgeText": "Passing",
+         "detail": "Static checks and Browser QA succeeded on main (aee0587, run 46987807967). The upstream Bitcoin Core CI matrix is deliberately disabled in this private repository (ADR-014)."},
         {"key": "website", "label": "Website", "value": "Cloud prototype, private preview only", "badge": "progress", "badgeText": "Prototype",
          "detail": "Private preview only; not deployed publicly. Public hosting requires publication and legal clearance."},
     ],
@@ -553,12 +555,12 @@ TECH = page_hero("Technology", "An independent full node, derived from Bitcoin C
     <thead><tr><th scope="col">Component</th><th scope="col">Choice</th><th scope="col">Status</th></tr></thead>
     <tbody>
       <tr><td>Upstream baseline</td><td>Bitcoin Core, candidate <code>v31.3</code> (commit <code>107ecee166a4ddf7acb8d9cc9b8627888becea91</code>)</td><td><span class="badge badge--pass">Verified; unmodified build passes</span></td></tr>
-      <tr><td>Language and build</td><td>C++, CMake</td><td><span class="badge badge--pending">Not built</span></td></tr>
+      <tr><td>Language and build</td><td>C++, CMake</td><td><span class="badge badge--pass">Upstream baseline builds</span></td></tr>
       <tr><td>Signatures</td><td>libsecp256k1 (ECDSA and Schnorr)</td><td><span class="badge badge--pending">Inherited</span></td></tr>
       <tr><td>Proof of Work</td><td>SHA-256d over an 80-byte Bitcoin-derived header</td><td><span class="badge badge--pending">Inherited</span></td></tr>
       <tr><td>State model</td><td>UTXO set in LevelDB; wallet in SQLite</td><td><span class="badge badge--pending">Inherited</span></td></tr>
       <tr><td>Interfaces</td><td>TCP/IP peer protocol; JSON-RPC bound to localhost</td><td><span class="badge badge--pending">Inherited</span></td></tr>
-      <tr><td>Testing</td><td>C++ unit tests, Python functional tests, fuzzing, sanitizers</td><td><span class="badge badge--pending">Not executed</span></td></tr>
+      <tr><td>Testing</td><td>C++ unit tests, Python functional tests, fuzzing, sanitizers</td><td><span class="badge badge--pass">Upstream unit and functional tests run</span></td></tr>
     </tbody></table></div>
 </div></section>
 <section class="section"><div class="container">
@@ -738,6 +740,7 @@ ROADMAP = page_hero("Roadmap", "Design first. Evidence always.",
   <div class="section__head"><h2>LIO-013 execution milestones</h2><p>Followed in sequence. Experimental blockchain work, Genesis generation, mining and network operation are gated on legal scope clarification.</p></div>
   <div class="filter-bar" data-roadmap-filter hidden role="group" aria-label="Filter milestones by status">
     <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="complete" aria-pressed="false">Complete</button>
     <button type="button" data-filter="progress" aria-pressed="false">In progress</button>
     <button type="button" data-filter="blocked" aria-pressed="false">Blocked</button>
     <button type="button" data-filter="pending" aria-pressed="false">Not started</button>
@@ -800,7 +803,7 @@ STATUS_PAGE = page_hero("Development Status", "What exists, and what does not.",
 </div></section>
 <section class="section section--alt" id="repository"><div class="container grid grid--2" style="gap:2.5rem;align-items:start">
   <div><span class="eyebrow">Source code · GitHub</span><h2>Repository</h2>
-    <p class="muted">The intended home of the source is the private repository <code>LarskieDev01/liorah-core</code>. As of {LAST_VERIFIED} it is private. Only the owner can open it, so the site does not link to it until publication review.</p>
+    <p class="muted">The intended home of the source is the private repository <code>LarskieDev01/liorah-core</code>. Repository: <code>https://github.com/LarskieDev01/liorah-core</code>, connected and private as of {LAST_VERIFIED}. Only the owner can open it, so the site shows the address as text and does not link to it until publication review.</p>
     <p class="muted">The link will be added here once the repository is approved for public viewing.</p></div>
   <dl class="kv">
     <dt>Owner</dt><dd>LarskieDev01</dd><dt>Name</dt><dd>liorah-core</dd><dt>Visibility</dt><dd>Private (intended)</dd>

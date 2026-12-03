@@ -115,9 +115,19 @@ def main() -> int:
         for m in re.finditer(r'(?:href|src)="(/[^/"][^"]*)"', path.read_text(encoding="utf-8")):
             errors.append(f"{name}: root-absolute URL breaks subdirectory hosting: {m.group(1)}")
 
+    # Scope: LIORAH-owned paths only. Imported Bitcoin Core files are verified
+    # byte-for-byte against the signed upstream tag (see
+    # doc/liorah/UPSTREAM_VERIFICATION.md) and legitimately contain test keys.
+    liorah_dirs = ("website", "scripts", "tests/website", "doc/liorah", "infrastructure", ".devcontainer")
+    liorah_root = {".gitignore", ".htmlvalidate.json", "ARCHITECTURE.md", "CHANGELOG.md", "CLAUDE.md",
+                   "CONTRIBUTING.md", "DECISIONS.md", "LICENSE", "PROJECT_STATUS.md", "README.md",
+                   "REQUIREMENTS.md", "SECURITY.md", "WHITEPAPER.md"}
+    candidates = [ROOT / n for n in sorted(liorah_root)] + [ROOT / ".github/workflows/website.yml"]
+    for d in liorah_dirs:
+        candidates += sorted((ROOT / d).rglob("*")) if (ROOT / d).exists() else []
     scanned = 0
-    for f in ROOT.rglob("*"):
-        if not f.is_file() or ".git" in f.parts or "node_modules" in f.parts or f.suffix in {".png", ".pdf", ".ico"}:
+    for f in candidates:
+        if not f.is_file() or "node_modules" in f.parts or f.suffix in {".png", ".pdf", ".ico"}:
             continue
         if f.name == "check-website.py":
             continue

@@ -172,7 +172,7 @@
   content: ""; position: absolute; left: 0; top: .45rem; width: 15px; height: 15px; border-radius: 50%;
   background: var(--navy-950); border: 2px solid var(--navy-600);
 }
-.timeline li[data-status="approved"]::before { border-color: var(--ok); }
+.timeline li[data-status="approved"]::before, .timeline li[data-status="complete"]::before { border-color: var(--ok); }
 .timeline li[data-status="progress"]::before { border-color: var(--gold-500); background: var(--gold-100); }
 .timeline li[data-status="blocked"]::before { border-color: var(--bad); }
 .timeline__head { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin-bottom: .25rem; }

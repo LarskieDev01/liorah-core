@@ -100,7 +100,7 @@ function record(name, ok, info) { results.push({ name, ok, info }); console.log(
     await d.goto(base + 'roadmap.html');
     // Each filter must show exactly the milestones with that status (data-driven; counts may be zero).
     let filterOk = true; const counts = [];
-    for (const f of ['progress', 'blocked', 'pending', 'all']) {
+    for (const f of ['complete', 'progress', 'blocked', 'pending', 'all']) {
       await d.click(`button[data-filter="${f}"]`);
       const r = await d.$$eval('[data-roadmap] li[data-status]', (ls, f) => ({
         shown: ls.filter(l => !l.hidden).length,

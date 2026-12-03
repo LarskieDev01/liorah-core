@@ -39,8 +39,8 @@ Sources: `https://bitcoincore.org/bin/bitcoin-core-31.3/` (SHA256SUMS, SHA256SUM
 | Published security advisories fixed in 31.3 | PASS |
 | Signer keys certified out-of-band (web of trust / fingerprint from a second channel) | NOT EXECUTED: keys come from guix.sigs on GitHub. Mitigated, not eliminated, by 11 independent signers and 14 matching attestations, with release files served from bitcoincore.org (a separate host) |
 | Unmodified upstream build | PASS |
-| Upstream unit tests (ctest) | PASS: 154 passed, 0 failed, 1 skipped |
-| Upstream Python functional tests | NOT EXECUTED: they start local Bitcoin regtest node processes, so they wait for owner confirmation (see PROJECT_STATUS) |
+| Upstream unit tests (ctest) | PASS: 155 passed, 0 failed, 0 skipped (`script_assets_tests` run with the authentic qa-assets file) |
+| Upstream Python functional tests | PASS with environment exceptions: 267 passed, 0 failed due to code, 3 FAIL (no IPv6 in the container), 16 skipped (optional components). Details below |
 
 ## Baseline build (2026-12-02)
 Unmodified source at the verified tag, built in a scratch directory outside this repository. Nothing was committed or modified.
@@ -54,7 +54,28 @@ Unmodified source at the verified tag, built in a scratch directory outside this
 | Binaries | bitcoind, bitcoin-cli, bitcoin-node, bitcoin-tx, bitcoin-util, bitcoin-wallet, bitcoin, test_bitcoin |
 | Unit tests | `ctest --test-dir build -j4`: 155 tests, **154 passed, 0 failed, 1 skipped** (`script_assets_tests`, which upstream skips without an external asset file); 38.3 s |
 
-Not yet covered: functional tests, fuzz, sanitizer builds (ASan/UBSan), reproducible Guix build. These are LIO-013.02 follow-ups or later milestones.
+Not yet covered: fuzz, sanitizer builds (ASan/UBSan), reproducible Guix build. These are LIO-013.02 follow-ups or later milestones.
+
+## script_assets_tests (2026-12-02)
+| Item | Value |
+|---|---|
+| Asset | `unit_test_data/script_assets_test.json` from `bitcoin-core/qa-assets` (official upstream assets repository), commit `eb41c85cca75ac77eebf558bcd4ee0a63c68d4b6` |
+| Asset SHA-256 | `cd789a58ec45916e1721cdd14e82ca4c93100959f1cef4e229b22e3bf539f095` (9,243,520 bytes, 2,244 vectors; plain JSON, not a Git LFS pointer) |
+| Command | `DIR_UNIT_TEST_DATA=<qa-assets>/unit_test_data build/bin/test_bitcoin --run_test=script_assets_tests` and `ctest -R script_assets` |
+| Result | **PASS**: test case executed (not skipped), 141,917 of 141,917 assertions passed, 1.6 s; ctest 1/1 passed |
+| Unit test total | 155 passed, 0 failed, 0 skipped (the other 154 results are from the unchanged build and were not re-run) |
+
+## Functional tests (2026-12-02)
+Upstream Python functional suite on the same unmodified build. Regtest only: isolated, nonmonetary, localhost-only node processes with disposable data directories in the session scratchpad (deleted with the container). No wallet or chain data was kept or committed. No LIORAH code is involved.
+
+| Item | Value |
+|---|---|
+| Command | `python3 build/test/functional/test_runner.py -j4 --tmpdirprefix=<scratch>` (start 22:45:03Z, end 22:52:24Z, runtime 438 s) |
+| Scripts | 286 |
+| Passed | **267** (265 in the full run plus `interface_ipc.py` and `interface_ipc_mining.py`, which pass after installing the Python `pycapnp` 2.2.4 module) |
+| Failed | **3**, all one environmental cause: `rpc_bind.py --ipv4`, `rpc_bind.py --nonloopback` and `feature_bind_extra.py` raise `FileNotFoundError: /proc/net/tcp6`. The cloud container has no IPv6 stack, so the test helper cannot enumerate sockets. Not a code defect; re-run on an IPv6-capable host |
+| Skipped (16) | 5 USDT tracepoint tests (`interface_usdt_*`; build has no USDT); 5 previous-release tests (`wallet_backwards_compatibility`, `wallet_migration`, `mempool_compatibility`, `feature_unsupported_utxo_db`, `feature_coinstatsindex_compatibility`) need old release binaries; `interface_zmq` (ZMQ OFF, no python3-zmq); `tool_bench_sanity_check` (bench OFF); `tool_bitcoin_chainstate` (not built); `rpc_bind.py --ipv6` (no IPv6); `feature_bind_port_externalip` and `feature_bind_port_discover` (need routable 1.1.1.1/2.2.2.2 on a local interface) |
+| Limitations | No IPv6, no routable addresses, no previous-release binaries, no USDT/ZMQ/bench build options. Enabling them would need a different host or extra builds and downloads; not required for the baseline decision |
 
 ## How to reproduce
 ```bash

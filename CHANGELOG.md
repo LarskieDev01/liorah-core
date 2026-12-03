@@ -1,5 +1,19 @@
 # Changelog
 
+## [Unreleased] — 2026-12-02 (LIO-013.02 complete, upstream import)
+### Added
+- `integration/bitcoin-core-baseline`: Bitcoin Core v31.3 with complete history merged into LIORAH `main` (ADR-014). Upstream README/CONTRIBUTING/SECURITY preserved as `*.bitcoin-core.md`; upstream CI moved to `.github/upstream-workflows-disabled/`.
+- ADR-013 (upstream selection: v31.3 now; latest verified 32.x recommended before LIO-013.04) and ADR-014 (import method).
+- Roadmap status "Complete"; status card for continuous integration; repository address shown as text.
+### Changed
+- PR #1 merged into `main` (aee0587) after green CI.
+- `check-website.py` scans LIORAH-owned paths only.
+- Status data: LIO-013.02 Complete; current milestone LIO-013.03.
+### Test results
+- Upstream unit tests: 155 passed, 0 failed, 0 skipped (`script_assets_tests`: 141,917/141,917 assertions with qa-assets file sha256 cd789a58…).
+- Upstream functional tests (regtest, isolated): 267 passed, 16 skipped, 3 failed (no IPv6 in the container: `/proc/net/tcp6` missing).
+- Website on the integration branch: static PASS, html-validate PASS, build deterministic PASS, browser PASS, axe 20/20 PASS.
+
 ## [Unreleased] — 2026-12-02 (LIO-013.02 baseline)
 - Bitcoin Core v31.3 release verified (signatures, attestations, tarball/tag equality, support, advisories).
 - Unmodified upstream build PASS (GCC 13.3, 10m33s); ctest 154 passed, 0 failed, 1 skipped. Functional tests not run (owner decision pending).
