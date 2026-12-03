@@ -49,7 +49,7 @@ python3 build/test/functional/test_runner.py -j4
 python3 scripts/build-website.py && python3 scripts/check-website.py
 node tests/website/browser-test.js && node tests/website/a11y-test.js   # needs playwright, axe-core@4.10.3
 ```
-Last results: v32.1 unit 376/376 PASS; functional PENDING (run in progress); website all PASS.
+Last results: v32.1 unit 376/376 PASS; functional 279 pass / 19 skip / 3 fail (no IPv6 in container); website all PASS.
 
 ## Known defects and limitations
 - 3 upstream functional tests fail in this container because it has no IPv6 (`/proc/net/tcp6` missing); they are not code defects.

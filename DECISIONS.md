@@ -77,7 +77,7 @@ The owner authorized adopting v32.1 if verification, compatibility and tests pas
 - Toolchain compatible.
 - Unmodified build PASS.
 - Unit tests 376/376.
-- Functional tests: see the record.
+- Functional tests: 279 passed, 19 skipped, 3 failed. All 3 failures are caused by the container having no IPv6, the same as on v31.3.
 
 **Selected upstream: v32.1** (`f0de87f040621468b956f01f526a43a010310501`), merged into `main` through `integration/bitcoin-core-v32.1` with a true merge commit. The full history and the v31.3 ancestry are both kept.
 

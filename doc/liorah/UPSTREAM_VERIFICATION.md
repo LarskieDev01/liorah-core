@@ -26,7 +26,7 @@
 | Integration merge | PASS: `integration/bitcoin-core-v32.1` merge commit `9615cccbab…` (parents LIORAH `main` b9510b9 and upstream f0de87f). Tree = v32.1 except the five documented LIORAH paths (ADR-014) |
 | Unmodified build | PASS: `cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo`, `cmake --build build -j4`, exit 0, 778 s; `bitcoind --version`: "Bitcoin Core daemon version v32.1.0" |
 | Unit tests (ctest, with qa-assets `script_assets_test.json`) | PASS: 376 of 376 passed, 0 failed, 0 skipped (v32.1 registers each secp256k1 test individually, so the count differs from v31.3) |
-| Functional tests | PENDING: run in progress (2026-12-03) |
+| Functional tests (regtest, isolated, disposable data; `test_runner.py -j4`, 17:09:04Z–17:18:04Z, runtime 538 s) | PASS with environment exceptions: 301 scripts; **279 passed, 19 skipped, 3 failed**. The 3 failures (`rpc_bind.py --ipv4`, `rpc_bind.py --nonloopback`, `feature_bind_extra.py`) all raise `FileNotFoundError: /proc/net/tcp6` (container has no IPv6), same as v31.3. Skips: 5 USDT, 8 previous-release, ZMQ, bench, bitcoin-chainstate, GUI, `rpc_bind --ipv6`, 2 routable-address bind tests. IPC tests pass (pycapnp 2.2.4) |
 
 ## v31.3 verification (fallback; 2026-12-01/02)
 

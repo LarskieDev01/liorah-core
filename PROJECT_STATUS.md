@@ -1,15 +1,15 @@
-# PROJECT STATUS — last verified 2026-12-02 (LIO-013.02 complete; upstream import on review branch)
+# PROJECT STATUS — last verified 2026-12-03 (foundation complete on Bitcoin Core v32.1)
 
 **Development model: cloud-first.** All LIORAH work runs in Claude's managed cloud development environment. The owner's personal computer is not used, inspected or required. No local installation of WSL2, Ubuntu, Docker, Python or Git is needed. (Supersedes the earlier requirement to inspect the owner's workstation.)
 
 | Area | Status | Evidence |
 |---|---|---|
 | Architecture LIO-001…012 | Owner-approved (design) | Owner statement. The repository holds **summaries only**; full approved texts are awaiting import |
-| Current milestone | LIO-013.03 Repository Foundation, in progress | LIO-013.02 complete. Upstream import on `integration/bitcoin-core-baseline`, awaiting owner review before merging to `main` |
+| Current milestone | LIO-013.04 Independent Network Identity: **specification complete, implementation BLOCKED by legal scope** | LIO-013.01–.03 complete. `doc/liorah/NETWORK_IDENTITY_SPEC.md`, `ACCEPTANCE_TESTS.md` |
 | Cloud workspace | PASS | Original workspace intact; both branches present; `liorah-core.bundle` verified ("complete history") |
 | Bitcoin Core baseline (LIO-013.02) | PASS (with documented environment limits) | v31.3 fully verified: tag sig, SHA256SUMS 11/11, Guix 14/14, tarball = tag, 31.x maintained, advisories fixed. Unmodified build PASS. Unit tests 155 passed / 0 failed / 0 skipped (`script_assets_tests` run with the authentic qa-assets file). Functional tests (regtest, isolated): 267 passed, 16 skipped (optional components), 3 FAIL caused only by the container lacking IPv6. See `doc/liorah/UPSTREAM_VERIFICATION.md` |
-| Upstream import (LIO-013.03) | PASS (on review branch) | `integration/bitcoin-core-baseline` = LIORAH `main` + Bitcoin Core v31.3 with complete history (48,350 commits). Only README/CONTRIBUTING/SECURITY/.gitignore were resolved and `ci.yml` moved to a disabled folder; upstream texts preserved (ADR-014). Website QA passes on the branch |
-| Upstream selection | v31.3 (current); 32.x recommended before LIO-013.04 | ADR-013; owner decision |
+| Upstream import (LIO-013.03) | PASS (merged: PR #2 v31.3, then v32.1 integration PR) | `integration/bitcoin-core-baseline` = LIORAH `main` + Bitcoin Core v31.3 with complete history (48,350 commits). Only README/CONTRIBUTING/SECURITY/.gitignore were resolved and `ci.yml` moved to a disabled folder; upstream texts preserved (ADR-014). Website QA passes on the branch |
+| Upstream selection | **v32.1 adopted** (ADR-015); v31.3 fallback | v32.1: sig PASS, SHA256SUMS 8/8, Guix 16/16, tarball = tag, advisories fixed, build PASS, unit 376/0/0, functional 279 pass / 19 skip / 3 fail (no IPv6). `doc/liorah/UPSTREAM_VERIFICATION.md` |
 | LIORAH blockchain implementation | NOT EXECUTED | No Bitcoin Core file modified; no LIORAH consensus, identity or monetary code |
 | Genesis Block | NOT EXECUTED | Not generated |
 | Mining / network | NOT EXECUTED | Nothing running |
@@ -22,7 +22,7 @@
 2. Replace the generated whitepaper draft (`WHITEPAPER.md`, `website/whitepaper.html`) with the complete approved **LIO-011** manuscript.
 
 ## Open blockers
-1. **Legal scope clarification** gates Genesis generation, mining and any network operation (LIO-009).
-2. **Owner review:** merge `integration/bitcoin-core-baseline` into `main`, and decide on the 32.x re-base before LIO-013.04 (ADR-013). Out-of-band signer-key certification is still outstanding. Optionally push tag `v31.3` (the agent's proxy refuses tag pushes).
+1. **Legal scope clarification** (request drafted: `doc/liorah/LEGAL_CLARIFICATION_REQUEST.md`) gates LIO-013.04 implementation, Genesis generation, mining and any network operation (LIO-009).
+2. Out-of-band signer-key certification is outstanding (low priority; mitigated by multiple independent signatures). Upstream tag refs are not on GitHub (the agent's proxy refuses tag pushes); the commits are in history.
 3. **Name/symbol clearance**: LIO symbol conflicts and LIORAH name/logo IP clearance are unresolved.
 4. **Port review**: 19444/19443 coincide with another project's regtest defaults (ADR-006).

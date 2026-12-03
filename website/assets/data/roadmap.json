@@ -1,5 +1,5 @@
 {
-  "lastVerified": "2026-12-02",
+  "lastVerified": "2026-12-03",
   "documents": [
     {
       "id": "LIO-001",
@@ -78,19 +78,19 @@
       "id": "LIO-013.02",
       "title": "Bitcoin Core Baseline Verification",
       "status": "complete",
-      "evidence": "Upstream Bitcoin Core v31.3, unmodified (not LIORAH code). Authenticity: tag signature, SHA256SUMS 11/11, Guix 14/14, tarball = tag, advisories fixed. Build PASS; unit tests 155/155 passed; functional tests 267 passed, 16 skipped (optional components), 3 failed only because the cloud container has no IPv6."
+      "evidence": "Upstream Bitcoin Core, unmodified (not LIORAH code). Selected foundation v32.1: tag signature, SHA256SUMS 8/8, Guix 16/16, tarball = tag, advisories fixed; build PASS; unit tests 376/376; functional tests 279 passed, 19 skipped (optional components), 3 failed only because the cloud container has no IPv6. v31.3 was verified the same way and is kept as fallback."
     },
     {
       "id": "LIO-013.03",
       "title": "Repository Foundation",
-      "status": "progress",
-      "evidence": "Private repository live; website PR #1 merged after green CI. Complete Bitcoin Core history through v31.3 imported on branch integration/bitcoin-core-baseline (upstream files unchanged), awaiting owner review before merging to main."
+      "status": "complete",
+      "evidence": "Private repository with CI. Complete Bitcoin Core history merged into main (v31.3, then v32.1) with upstream files unchanged and licences preserved."
     },
     {
       "id": "LIO-013.04",
       "title": "Independent Network Identity",
-      "status": "pending",
-      "evidence": "Magic bytes, prefixes, ports, seeds and data directories. Gated on legal scope clarification."
+      "status": "blocked",
+      "evidence": "Specification and acceptance tests written (magic bytes, ports, prefixes, seeds, data directories, replay assessment). Implementation is blocked until legal scope clarification is recorded."
     },
     {
       "id": "LIO-013.05",
