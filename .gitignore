@@ -1,4 +1,4 @@
-# ---- Bitcoin Core v31.3 upstream rules (unchanged) ----
+# ---- Bitcoin Core v32.1 upstream rules (unchanged) ----
 # Patterns that are specific to a text editor, IDE, operating system, or user
 # environment are not added here. They should be added to your local gitignore
 # file instead:
