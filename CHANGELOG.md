@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] — 2026-12-03 (Bitcoin Core v32.1 foundation)
+### Changed
+- PR #2 merged: Bitcoin Core v31.3 baseline with complete history on `main` (b9510b9).
+- Upstream foundation upgraded to Bitcoin Core v32.1 via `integration/bitcoin-core-v32.1` (true merge; v31.3 retained as fallback, ADR-015).
+- Website status data: v32.1 foundation, LIO-013.03 complete, LIO-013.04 specification complete and implementation blocked.
+### Added
+- `HANDOVER.md`; `doc/liorah/NETWORK_IDENTITY_SPEC.md`, `ACCEPTANCE_TESTS.md`, `LEGAL_CLARIFICATION_REQUEST.md`.
+### Test results (v32.1, unmodified)
+- Authenticity: tag signature PASS; SHA256SUMS 8/8; Guix 16/16; tarball = tag.
+- Build PASS (778 s). Unit tests 376 passed, 0 failed, 0 skipped. Functional 279 passed, 19 skipped, 3 failed (no IPv6 in container).
+
 ## [Unreleased] — 2026-12-02 (LIO-013.02 complete, upstream import)
 ### Added
 - `integration/bitcoin-core-baseline`: Bitcoin Core v31.3 with complete history merged into LIORAH `main` (ADR-014). Upstream README/CONTRIBUTING/SECURITY preserved as `*.bitcoin-core.md`; upstream CI moved to `.github/upstream-workflows-disabled/`.

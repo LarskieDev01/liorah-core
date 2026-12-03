@@ -1,14 +1,14 @@
 {
-  "lastVerified": "2026-12-02",
+  "lastVerified": "2026-12-03",
   "note": "Manually maintained. No live telemetry. Values change only with supporting evidence.",
   "items": [
     {
       "key": "milestone",
       "label": "Current milestone",
-      "value": "LIO-013.03 — Repository Foundation",
-      "badge": "progress",
-      "badgeText": "In progress",
-      "detail": "LIO-013.02 (Bitcoin Core baseline verification) is complete. The upstream import awaits owner review; LIORAH implementation has not started."
+      "value": "LIO-013.04 — Independent Network Identity",
+      "badge": "warn",
+      "badgeText": "Blocked",
+      "detail": "Specification complete; implementation waits for legal scope clarification. LIO-013.01 to LIO-013.03 are complete."
     },
     {
       "key": "architecture",
@@ -24,7 +24,7 @@
       "value": "No LIORAH blockchain code written",
       "badge": "not-executed",
       "badgeText": "Not executed",
-      "detail": "Unmodified Bitcoin Core v31.3 is imported on a review branch and verified; no Bitcoin Core file is modified. Baseline verification is not LIORAH implementation."
+      "detail": "Verified, unmodified Bitcoin Core v32.1 is the foundation on main; no Bitcoin Core file is modified. Upstream verification is not LIORAH implementation."
     },
     {
       "key": "tests",
@@ -32,7 +32,7 @@
       "value": "Website + upstream baseline",
       "badge": "pass",
       "badgeText": "Pass",
-      "detail": "Website suites pass in GitHub Actions. Unmodified Bitcoin Core v31.3: 155/155 unit tests; 267 functional tests passed, 16 skipped, 3 failed only for lack of IPv6 in the cloud container. No LIORAH blockchain tests exist yet."
+      "detail": "Website suites pass in GitHub Actions. Unmodified Bitcoin Core v32.1: 376/376 unit tests; 279 functional tests passed, 19 skipped, 3 failed only for lack of IPv6 in the cloud container. No LIORAH blockchain tests exist yet."
     },
     {
       "key": "repository",
@@ -40,7 +40,7 @@
       "value": "LarskieDev01/liorah-core (private)",
       "badge": "pass",
       "badgeText": "Pushed",
-      "detail": "Pull request #1 (website) merged after green CI. Branch integration/bitcoin-core-baseline holds the verified upstream history and awaits owner review."
+      "detail": "Website and upstream-history pull requests merged after green CI. main holds the website, documentation and verified Bitcoin Core v32.1 history."
     },
     {
       "key": "network",
@@ -56,7 +56,7 @@
       "value": "Legal scope, symbol and name clearance, port review",
       "badge": "warn",
       "badgeText": "Open",
-      "detail": "Experimental blockchain work is conditional on legal scope clarification. Moving to Bitcoin Core 32.x before LIO-013.04 is recommended and awaits owner decision."
+      "detail": "Experimental blockchain work is conditional on legal scope clarification; a request for counsel is drafted."
     },
     {
       "key": "release",

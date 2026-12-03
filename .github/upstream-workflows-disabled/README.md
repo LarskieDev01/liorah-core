@@ -1,6 +1,6 @@
 # Upstream Bitcoin Core CI workflow (disabled)
 
-`ci.yml` is Bitcoin Core v31.3's own GitHub Actions workflow, kept unchanged.
+`ci.yml` is Bitcoin Core v32.1's own GitHub Actions workflow, kept unchanged.
 GitHub only runs files under `.github/workflows/`, so this copy does not execute.
 
 Reason: the upstream matrix (eight job families, multi-hour builds) would consume

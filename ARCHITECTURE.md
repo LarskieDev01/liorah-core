@@ -19,7 +19,7 @@ Status: **design baseline** (LIO-003, LIO-004, LIO-012 owner-approved as designs
 No central database determines validity.
 
 ## Source strategy
-- Base: Bitcoin Core release (candidate `v31.3`, to be verified at LIO-013.02), imported **with full upstream history**.
+- Base: Bitcoin Core v32.1 (verified, ADR-015; v31.3 retained as fallback), imported **with full upstream history**.
 - LIORAH changes are confined, where possible, to: `src/kernel/chainparams.cpp` (and related chain-parameter files), the subsidy function in `src/validation.cpp`, address/Bech32 parameters, ports, seeds, client name and data directory, and build target names. Every change is recorded in `DECISIONS.md` and covered by tests.
 - Upstream updates are merged rather than rebased, to keep upstream history intact.
 

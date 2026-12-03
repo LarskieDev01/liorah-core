@@ -1,5 +1,35 @@
 # Bitcoin Core upstream verification record (LIO-013.02)
 
+**Current foundation: Bitcoin Core v32.1** (adopted 2026-12-03, ADR-015). The v31.3 record below the v32.1 section is kept as the documented fallback.
+
+## v32.1 verification (2026-12-03)
+
+| Item | Value |
+|---|---|
+| Official release | https://bitcoincore.org/en/releases/32.1/ (32.0 was tagged but, per the release notes, never fully released) |
+| Tag | `v32.1`, message "Bitcoin Core 32.1 final", tagger fanquake |
+| Tag object | `94f59fa45ea443882655625f4a647608274453e2` |
+| Tagged commit | `f0de87f040621468b956f01f526a43a010310501` |
+| Lifecycle | 32.x released 2026-10-27, maintained until after v35.0 (31.x: after v34.0) |
+| Source tarball | `bitcoin-32.1.tar.gz`, SHA-256 `a5f2f61e32cf7f790641c9ec306a3c88ca7b5a556946956b1f35ffd7e27813f9` |
+| Toolchain requirement | GCC ≥ 12.1 or Clang ≥ 17.0, CMake ≥ 3.22 (`doc/dependencies.md`); workspace has GCC 13.3.0, CMake 3.28.3 |
+
+| Check | Status |
+|---|---|
+| Tag signature (`git verify-tag`, key from guix.sigs builder-keys) | PASS: good signature, fanquake, primary key `E777299FC265DD04793070EB944D35F9AC3DB76A` |
+| `SHA256SUMS.asc` multi-signature | PASS: 8 signatures, 8 good (achow101, benthecarman, fanquake, guggero, pinheadmz, sedited, Sjors, willcl-ark), 0 bad or unknown |
+| Tarball listed in `SHA256SUMS` | PASS |
+| Guix attestations (`guix.sigs/32.1`, guix.sigs commit `15aa366609653998c5254acc697cf04c373ed8c5`) | PASS: 16 of 16 builders attest the same tarball hash, 16 of 16 attestation signatures good |
+| Tarball content equals signed git tag (`git archive`) | PASS: identical (`diff -r` exit 0) |
+| Published advisories | PASS: CVE-2026-117348 (fixed in 32.1 per advisory), CVE-2026-117349 and -117350 (fixed in 32.1), CVE-2026-117346 (64-bit fix in 32.1; 32-bit systems and FAT32 block storage remain affected in all versions, a documented limitation: LIORAH targets 64-bit Linux on ext4/xfs) |
+| Signer keys certified out-of-band | NOT EXECUTED (same limitation as v31.3; mitigated by 8 + 16 independent signatures) |
+| Integration merge | PASS: `integration/bitcoin-core-v32.1` merge commit `9615cccbab…` (parents LIORAH `main` b9510b9 and upstream f0de87f). Tree = v32.1 except the five documented LIORAH paths (ADR-014) |
+| Unmodified build | PASS: `cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo`, `cmake --build build -j4`, exit 0, 778 s; `bitcoind --version`: "Bitcoin Core daemon version v32.1.0" |
+| Unit tests (ctest, with qa-assets `script_assets_test.json`) | PASS: 376 of 376 passed, 0 failed, 0 skipped (v32.1 registers each secp256k1 test individually, so the count differs from v31.3) |
+| Functional tests (regtest, isolated, disposable data; `test_runner.py -j4`, 17:09:04Z–17:18:04Z, runtime 538 s) | PASS with environment exceptions: 301 scripts; **279 passed, 19 skipped, 3 failed**. The 3 failures (`rpc_bind.py --ipv4`, `rpc_bind.py --nonloopback`, `feature_bind_extra.py`) all raise `FileNotFoundError: /proc/net/tcp6` (container has no IPv6), same as v31.3. Skips: 5 USDT, 8 previous-release, ZMQ, bench, bitcoin-chainstate, GUI, `rpc_bind --ipv6`, 2 routable-address bind tests. IPC tests pass (pycapnp 2.2.4) |
+
+## v31.3 verification (fallback; 2026-12-01/02)
+
 Verified 2026-12-01 in the LIORAH cloud workspace. **Nothing was compiled, modified or imported.** Only the tag was fetched (`git fetch --depth 1 origin tag v31.3`) into a throwaway scratch directory.
 
 | Item | Value |
