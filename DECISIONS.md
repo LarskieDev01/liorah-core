@@ -66,3 +66,21 @@ Upstream `.github/workflows/ci.yml` was moved unchanged to `.github/upstream-wor
 `scripts/check-website.py` now scans LIORAH-owned paths only. Upstream files are verified identical to the signed tag (tree diff: only the four paths above differ) and contain legitimate test keys.
 
 The tag ref `v31.3` could not be pushed (the session git proxy returns HTTP 403 for tag pushes). The tagged commit is on the branch; pushing the tag is left to the owner.
+
+## ADR-015 Adopt Bitcoin Core v32.1 as the LIORAH engineering foundation (2026-12-03; owner-authorized conditional adoption)
+The owner authorized adopting v32.1 if verification, compatibility and tests pass. Evidence (UPSTREAM_VERIFICATION.md, v32.1 section):
+- Signed tag (fanquake).
+- SHA256SUMS: 8/8 good signatures.
+- Guix: 16/16 matching attestations.
+- Tarball = tag.
+- All published advisories fixed (residual 32-bit/FAT32 limitation documented).
+- Toolchain compatible.
+- Unmodified build PASS.
+- Unit tests 376/376.
+- Functional tests: see the record.
+
+**Selected upstream: v32.1** (`f0de87f040621468b956f01f526a43a010310501`), merged into `main` through `integration/bitcoin-core-v32.1` with a true merge commit. The full history and the v31.3 ancestry are both kept.
+
+**Fallback: v31.3** (`107ecee166a4ddf7acb8d9cc9b8627888becea91`). It stays in history and in the verification record. To fall back, branch from the v31.3 import merge (`b9510b9`). No second active implementation is maintained.
+
+ADR-012 and ADR-013 are superseded for the upstream choice.
