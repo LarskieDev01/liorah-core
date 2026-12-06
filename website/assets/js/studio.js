@@ -280,12 +280,29 @@
   const UAT = ['Authorized load works', 'Anonymous access is blocked', 'Clean simulator state', 'Mine to maturity gives a correct balance', 'Send 10 LIO A→B; it goes pending',
     'Confirm; amounts, fee and change are correct', 'Invalid or duplicate spend rejected with balances unchanged', 'Explorer finds the transaction', 'Node disconnect and reconnect',
     'Refresh keeps the session', 'Mobile works', 'TEST/UAT/PROD metadata and storage are separated'];
+  // Owner UAT checklist: steps and expected outcomes match the automated suite (tests/studio/studio-uat.js).
+  const OWNER_UAT = [
+    ['Owner login', 'Open the PROD URL in a signed-out browser, then sign in with your Vercel account.', 'Signed out: Vercel login page, no LIORAH content. Signed in: Research Studio loads with the PROD badge.'],
+    ['Dashboard', 'Open Dashboard.', 'Version 1.0.0, environment PROD, source commit and build time shown; simulated height 0 on a clean session; the simulation label is visible.'],
+    ['Block generation', 'Mining Lab: set batch to 100, choose "Mine batch".', 'Height 100 on nodes A, B and C; each block shows previous hash, Merkle root, nonce and target.'],
+    ['Coinbase maturity', 'Wallet Lab after 100 blocks.', 'Wallet A: spendable 50.00000000 LIO, immature 4950.00000000 LIO (a reward matures after 100 blocks).'],
+    ['Wallet creation', 'Wallet Lab: "Add simulated wallet".', 'Wallet C appears with a simulated identifier and 0 balance (identifiers are not real addresses).'],
+    ['Transfer of 10 simulated LIO', 'Transaction Lab: Wallet A to Wallet B, amount 10, fee 0.0001, submit.', 'Accepted, "Pending in mempool" on all nodes; change 39.99990000 LIO; fee 0.00010000 LIO.'],
+    ['Transaction confirmation', '"Confirm: mine 1 block".', 'Block 101 contains the transaction; Wallet B +10 LIO; coinbase 50.0001 LIO; supply conserved.'],
+    ['Invalid transaction rejection', 'Submit amount 0, an amount above the balance, or "Attempt duplicate spend of last tx".', 'Rejected with a reason code; balances unchanged.'],
+    ['Explorer search', 'Block Explorer: search the txid, then height 101, then "zzz".', 'Transaction with 1 confirmation; Block 101; "Invalid query" for bad input.'],
+    ['Node synchronization', 'Network Lab: disconnect A-B and A-C, mine on C, reconnect.', 'While split A stays at 101 and C reaches 102; after reconnect all nodes converge on 102.'],
+    ['Session persistence', 'Reload the page.', 'Same height and history restored and re-validated; Export gives a JSON file; Reset returns to height 0.'],
+    ['Mobile usability', 'Open PROD on a phone (signed in).', 'All modules reachable from the menu, no sideways scrolling, mining and transfers work.'],
+  ];
   R.testing = () => {
     const t = build.tests; const u = build.uat || {};
     const auto = t ? table(['Suite', 'Result'], (t.suites || []).map((s) => [esc(s.name), `${esc(s.summary)} ${badge(s.status)}`]), 'No suites recorded') : `<p>${badge('NOT EXECUTED')} No CI results are attached to this build. CI records them in <code>build-info.json</code> at deployment.</p>`;
     return `<article class="card"><h3>Automated tests (this build)</h3>${auto}</article>
       <article class="card"><h3>UAT scenarios</h3>${table(['#', 'Scenario', 'Automated', 'Owner sign-off'], UAT.map((s, i) => [String(i + 1), esc(s), badge(u[i + 1] || 'NOT EXECUTED'), badge('NOT RECORDED')]), '')}
-      <p class="muted small">Automated results come from the browser UAT suite (tests/studio). Owner sign-off is recorded only by the owner in PROJECT_STATUS.md; this page never marks it as passed.</p></article>`;
+      <p class="muted small">Automated results come from the browser UAT suite (tests/studio). Owner sign-off is recorded only by the owner in PROJECT_STATUS.md; this page never marks it as passed.</p></article>
+      <article class="card" id="owner-uat"><h3>Owner UAT checklist</h3>${table(['Check', 'Steps', 'Expected outcome', 'Owner result'], OWNER_UAT.map(([c, st, ex]) => [esc(c), esc(st), esc(ex), badge('NOT RECORDED')]), '')}
+      <p class="muted small">Every expected outcome is also checked automatically. Record your own result (PASS or FAIL per check, with date) in PROJECT_STATUS.md; this page cannot record approval.</p></article>`;
   };
 
   R.release = () => `<div class="grid grid--2"><article class="card"><h3>LIORAH Research Studio</h3>${kv([['Version', 'v' + esc(build.version)], ['Environment', `<span class="env-badge env-${ENV.toLowerCase()}">${ENV}</span>`], ['Commit', build.commit ? `<code>${esc(build.commit)}</code>` : '<span class="pending">Not generated</span>'], ['Artifact SHA-256', build.artifact ? `<code class="break">${esc(build.artifact)}</code>` : '<span class="pending">Not generated</span>'], ['Built', esc(build.builtAt || 'Not generated')], ['Hosting', esc(build.provider || 'Not recorded')], ['Release status', esc(build.release || 'Not recorded')]])}</article>

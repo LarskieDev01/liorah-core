@@ -85,6 +85,8 @@ function record(name, ok, info, uatNo) {
     const wA = await page.textContent('#module-wallets .wallet:nth-of-type(1)');
     record('mine to maturity: Wallet A spendable 50.00000000 LIO, immature 4950.00000000 LIO', wA.includes('Spendable (mature)50.00000000 LIO') && wA.includes('Immature coinbase4950.00000000 LIO'), wA.match(/Spendable \(mature\)[\d.]+ LIO/)?.[0], 4);
 
+    await page.click('[data-act="add-wallet"]');
+    record('wallet creation: Wallet C added with a simulated identifier and zero balance', await sim(page, () => { const s = window.LiorahStudio.sim; return s.wallets.length === 3 && s.wallets[2].name === 'Wallet C' && window.LiorahSim.walletView(s.nodes.A, s.wallets[2].address).spendable === 0n; }));
     // UAT-5 send 10 LIO A→B, pending
     await go(page, 'transactions');
     await page.fill('#tx-amount', '10'); await page.fill('#tx-fee', '0.0001');
@@ -168,6 +170,8 @@ function record(name, ok, info, uatNo) {
 
     // validate chains, export
     await page.click('[data-act="validate"]');
+    await go(page, 'testing');
+    record('owner UAT checklist shown with 12 checks, owner results not recorded', await page.evaluate(() => { const r = document.querySelectorAll('#owner-uat tbody tr'); return r.length === 12 && [...r].every((x) => x.textContent.includes('NOT RECORDED')); }));
     record('chain re-validation PASS on all nodes', (await page.textContent('#validate-out')).match(/PASS/g)?.length === 3);
     await go(page, 'history');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="export"]')]);
