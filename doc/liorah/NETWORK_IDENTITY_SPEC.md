@@ -1,6 +1,6 @@
 # LIO-013.04 — Independent Network Identity: Specification and Implementation Plan
 
-Status: **SPECIFICATION ONLY. Not implemented.** Implementation is gated on recorded legal scope clarification (LIO-009, see `LEGAL_CLARIFICATION_REQUEST.md`) and owner approval. No value below is final until marked *Adopted* in `DECISIONS.md`.
+Status: **Design values DECIDED (ADR-016, §7); NOT IMPLEMENTED.** Implementation is gated on recorded legal scope clarification (LIO-009, see `LEGAL_CLARIFICATION_REQUEST.md`). §7 supersedes the candidate values in §2 and §4.
 
 Upstream foundation: Bitcoin Core v32.1 (commit `f0de87f040621468b956f01f526a43a010310501`). File and line references are to that revision.
 
@@ -64,3 +64,38 @@ The earlier research proposal 19444/19443 equals Litecoin's regtest defaults and
 4. Apply §2 changes; build; run all upstream unit and functional tests (regtest) to show nothing else changed.
 5. Add LIORAH tests AT-NET-01..06 (ACCEPTANCE_TESTS.md).
 6. Review diff: identity-only. ADR records every adopted value.
+
+## 7. Decided values (ADR-016, 2026-12-06)
+Derivations are reproducible with `python3 contrib/liorah/derive-identity.py`. Conflict checks used chain parameters read from source: Bitcoin Core v32.1, Litecoin (`litecoin-project/litecoin` 9fe73a4) and Dogecoin (`dogecoin/dogecoin` 138f7a8). Bech32 prefixes were checked against SLIP-0173, and extended-key prefixes against SLIP-0132 (`satoshilabs/slips` 5daa374). The IANA port registry could not be reached from the cloud environment, so that check is NOT EXECUTED.
+
+| Item | Research network (`liorahresearch`) | Research regtest (`liorahregtest`, automated tests only) | Future production |
+|---|---|---|---|
+| Chain type / `-chain=` | `liorahresearch` | `liorahregtest` | not allocated |
+| Network magic | `f5 df b4 8d` (n=64) | `fb 9d ae ee` (n=121) | not allocated (derived the same way, label `production`, when approved) |
+| P2P port | 27444 | 27544 | not allocated |
+| RPC port (127.0.0.1 only) | 27443 | 27543 | not allocated |
+| Base58 P2PKH / P2SH / secret key | 127 (`t…`) / 125 (`s…`) / 254 | same as research | not allocated |
+| Extended public / private key | `02042A33` (`Rpub…`) / `020425F9` (`Rprv…`) | same as research | not allocated |
+| Bech32 HRP | `tlio` | `rlio` | `lio` (reserved, unused) |
+| Data directory | `~/.liorah/research/` | `~/.liorah/regtest/` | `~/.liorah/` |
+| Config / PID | `liorah.conf` / `liorahd.pid` | same | same |
+| Client name / UA | `Liorah Core` / `/LiorahCore:0.1.0/` | same | same |
+| Executables | `liorahd`, `liorah-cli`, `liorah-wallet`, `liorah-tx` | same | same |
+| Signed-message magic | `"Liorah Signed Message:\n"` | same | same |
+| DNS seeds / fixed seeds | none / none | none / none | decided at production approval |
+| Assume-valid / min chainwork / AssumeUTXO / checkpoints | zero / zero / none / none | same | same at genesis |
+| Soft forks (BIP34/65/66, CSV, SegWit, Taproot) | active from height 1; Taproot `ALWAYS_ACTIVE`; `MinBIP9WarningHeight` 0 | same | same |
+| PoW | SHA-256d; `powLimit` = 2^224−1 (`0x1d00ffff`); retarget every 2016 blocks, 600 s target (Bitcoin rules) | `powLimit` 0x207fffff, no retargeting (**accelerated PoW for tests only**) | Bitcoin rules |
+| Monetary | 50 LIO, halving 210,000, maturity 100, `MAX_MONEY` 21,000,000 LIO | **identical** (the regtest halving 150 is NOT inherited) | identical |
+
+**Discovery policy.** No DNS or fixed seeds. Peers come only from explicit `-addnode`/`-connect`. Defaults are `-dnsseed=0`, `-fixedseeds=0`, `-listenonion=0`, `-i2pacceptincoming=0` and `-natpmp=0`. RPC binds 127.0.0.1 only.
+
+**Genesis parameters (LIO-013.05; generation is gated).**
+- Header and fields: version 1, `hashPrevBlock` = 0, Merkle root = the hash of the single coinbase transaction, `nBits` = the chain's `powLimit`.
+- `nTime`: the actual UTC time of generation, recorded with the command output.
+- `nNonce`: found by search and recorded, never chosen by hand.
+- Coinbase input `scriptSig`: `0x04ffff001d`, push(4) + push("From a single light, a thousand generations shall rise.").
+- One output of 50 LIO with an **`OP_RETURN` script** (provably unspendable, no key exists). The output is also not added to the UTXO set, as in upstream.
+- Verification: AT-GEN-01/02.
+
+**Replay assessment.** See §3. Histories are disjoint; the signed-message magic and network magic differ; the BIP324 salt includes the magic. AT-NET-05 confirms rejection by test.

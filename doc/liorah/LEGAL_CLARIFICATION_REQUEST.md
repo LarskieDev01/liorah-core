@@ -20,3 +20,19 @@ Status: **OPEN. Not answered.** This is a draft for the owner to send to qualifi
 
 ## What the project will do with the answer
 The answer is recorded in `DECISIONS.md` and `PROJECT_STATUS.md`. Only then may LIO-013.04 implementation and the experimental operations (Genesis, mining, research network) start, and only within the scope the answer permits.
+
+## One-page outstanding-action summary for counsel (2026-12-06)
+Please confirm, for an individual resident in the Kingdom of Saudi Arabia acting non-commercially, whether each activity below is permitted as described, needs a licence, registration or notification, or is prohibited:
+
+| # | Activity | Current state |
+|---|---|---|
+| 1 | Private development of blockchain node source code (derived from MIT-licensed Bitcoin Core), stored in a **private** GitHub repository | Ongoing (upstream integration and specifications only) |
+| 2 | Running an **isolated, non-monetary** experimental network: 3 nodes on one private cloud host, no public access | Not started |
+| 3 | Generating an experimental Genesis Block for that network | Not started |
+| 4 | Test-only Proof-of-Work block generation (research mining) producing non-redeemable test units | Not started |
+| 5 | Test wallet transfers of those units between the owner's own research wallets | Not started |
+| 6 | Hosting on cloud infrastructure located outside the Kingdom (not used to avoid local rules) | Development only |
+| 7 | Future publication of the source code as open source | Not planned before advice |
+| 8 | Residency, commercial-registration or activity-licensing duties for items 1–7, including whether non-commercial status matters | Unknown |
+
+Requested output: a written answer per item (permitted / conditions / prohibited), any filing needed, and the conditions under which a public test network or production network could later be considered.

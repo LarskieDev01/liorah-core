@@ -2,6 +2,8 @@
 
 Status: **PLAN. No LIORAH-specific test exists or has run yet**, except the independent monetary recomputation in `scripts/build-website.py` (integer arithmetic, asserted at every site build).
 
+Execution: `.github/workflows/core.yml` runs upstream and LIORAH tests on every `src/` change (suites: full, targeted, sanitizers, fuzz); `release-candidate.yml` reruns them for an internal release.
+
 Rules: upstream Bitcoin Core unit and functional tests must keep passing on every LIORAH change, and LIORAH tests are added beside them (`src/test/liorah_*_tests.cpp`, `test/functional/liorah_*.py`). Results use PASS / FAIL / BLOCKED / NOT EXECUTED. No test may be weakened or disabled to obtain a pass. Upstream tests passing is **not** evidence that LIORAH-specific code or the LIORAH network is correct.
 
 | ID | Area | Test | Pass criterion | Gate |

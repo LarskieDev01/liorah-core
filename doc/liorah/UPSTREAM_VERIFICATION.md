@@ -22,11 +22,28 @@
 | Guix attestations (`guix.sigs/32.1`, guix.sigs commit `15aa366609653998c5254acc697cf04c373ed8c5`) | PASS: 16 of 16 builders attest the same tarball hash, 16 of 16 attestation signatures good |
 | Tarball content equals signed git tag (`git archive`) | PASS: identical (`diff -r` exit 0) |
 | Published advisories | PASS: CVE-2026-117348 (fixed in 32.1 per advisory), CVE-2026-117349 and -117350 (fixed in 32.1), CVE-2026-117346 (64-bit fix in 32.1; 32-bit systems and FAT32 block storage remain affected in all versions, a documented limitation: LIORAH targets 64-bit Linux on ext4/xfs) |
-| Signer keys certified out-of-band | NOT EXECUTED (same limitation as v31.3; mitigated by 8 + 16 independent signatures) |
+| Signer-key provenance, second channel (2026-12-06) | PARTIAL: all 8 SHA256SUMS signer fingerprints were fetched independently from keyserver.ubuntu.com (not guix.sigs) and the UIDs match the expected maintainers. With that keyserver-only keyring, 7/8 signatures verify GOOD; Sjors Provoost's signature is cryptographically valid but the keyserver copy of the key carries an older, expired expiry date. fanquake, achow101 and sedited fingerprints also appear in Bitcoin Core's own `contrib/verify-commits/trusted-keys` (v32.1). keys.openpgp.org and GitHub account key pages were unreachable. No personal web-of-trust or in-person fingerprint check was done, so this is **not** full out-of-band certification |
 | Integration merge | PASS: `integration/bitcoin-core-v32.1` merge commit `9615cccbab…` (parents LIORAH `main` b9510b9 and upstream f0de87f). Tree = v32.1 except the five documented LIORAH paths (ADR-014) |
 | Unmodified build | PASS: `cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo`, `cmake --build build -j4`, exit 0, 778 s; `bitcoind --version`: "Bitcoin Core daemon version v32.1.0" |
 | Unit tests (ctest, with qa-assets `script_assets_test.json`) | PASS: 376 of 376 passed, 0 failed, 0 skipped (v32.1 registers each secp256k1 test individually, so the count differs from v31.3) |
 | Functional tests (regtest, isolated, disposable data; `test_runner.py -j4`, 17:09:04Z–17:18:04Z, runtime 538 s) | PASS with environment exceptions: 301 scripts; **279 passed, 19 skipped, 3 failed**. The 3 failures (`rpc_bind.py --ipv4`, `rpc_bind.py --nonloopback`, `feature_bind_extra.py`) all raise `FileNotFoundError: /proc/net/tcp6` (container has no IPv6), same as v31.3. Skips: 5 USDT, 8 previous-release, ZMQ, bench, bitcoin-chainstate, GUI, `rpc_bind --ipv6`, 2 routable-address bind tests. IPC tests pass (pycapnp 2.2.4) |
+
+## v32.1 functional-test exceptions: classification (2026-12-06)
+Root cause of the 3 failures, confirmed from the logs and `test/functional/test_framework/netutil.py` (`netstat('tcp6')` reads `/proc/net/tcp6` unconditionally): the agent container's kernel exposes no IPv6 (`/proc/net/tcp6` absent). The node code is not involved. Resolution path: `core.yml` suite `targeted` on a GitHub-hosted runner (see PROJECT_STATUS for the run result).
+
+| Test (v32.1) | Result | Class | Justification |
+|---|---|---|---|
+| rpc_bind.py --ipv4, rpc_bind.py --nonloopback, feature_bind_extra.py | FAIL here | Required for the research release (RPC/P2P bind safety) | Run on an IPv6-capable CI runner |
+| rpc_bind.py --ipv6 | Skip | Required (localhost RPC binding) | Environment-dependent; CI runner |
+| feature_bind_port_externalip.py, feature_bind_port_discover.py | Skip | Environment-dependent | Need addresses on a non-loopback interface; the CI runner provides IPv4 |
+| interface_zmq.py | Skip | Optional component | ZMQ notifications are not required for the research release; covered in CI (`-DWITH_ZMQ=ON`) |
+| interface_usdt_coinselection/mempool/net/utxocache/validation.py (5) | Skip | Optional component | USDT tracing is not part of the release build; deferred |
+| wallet_backwards_compatibility, wallet_migration, wallet_ancient_migration, mempool_compatibility, feature_unsupported_utxo_db, feature_coinstatsindex_compatibility, feature_txindex_compatibility (7) | Skip | Not applicable to LIORAH data formats; deferred | They test compatibility with earlier **Bitcoin Core** releases. LIORAH has no prior releases. Run upstream-side only if a migration path is ever needed |
+| tool_bench_sanity_check.py | Skip | Optional component | Benchmarks are not built; performance work is LIO-013.14 |
+| tool_bitcoin_chainstate.py | Skip | Optional component | Experimental kernel tool, not shipped |
+| interface_gui.py | Skip | Optional component | No GUI in v0.1.0 |
+
+Coverage claim: the functional suite is **not** complete in this container. Complete coverage of the required tests depends on the CI run above.
 
 ## v31.3 verification (fallback; 2026-12-01/02)
 

@@ -84,3 +84,11 @@ The owner authorized adopting v32.1 if verification, compatibility and tests pas
 **Fallback: v31.3** (`107ecee166a4ddf7acb8d9cc9b8627888becea91`). It stays in history and in the verification record. To fall back, branch from the v31.3 import merge (`b9510b9`). No second active implementation is maintained.
 
 ADR-012 and ADR-013 are superseded for the upstream choice.
+
+## ADR-016 Network identity values decided (2026-12-06, agent; design only)
+The values for the research network, research regtest and the production placeholders are fixed in `NETWORK_IDENTITY_SPEC.md` §7.
+- Magic bytes are derived reproducibly (`contrib/liorah/derive-identity.py`).
+- No conflict with Bitcoin v32.1, Litecoin or Dogecoin source parameters, SLIP-0173 or SLIP-0132. The IANA port registry was not reachable, so that check is NOT EXECUTED; ports remain configurable.
+- The earlier 19444/19443 proposal is withdrawn (Litecoin regtest). This closes ADR-006.
+- Monetary parameters are unchanged on every LIORAH chain. Only the research regtest uses accelerated PoW, and it is documented as test-only.
+- Implementation remains gated on LIO-009.
