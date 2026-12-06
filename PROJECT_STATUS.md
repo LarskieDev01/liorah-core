@@ -1,11 +1,14 @@
-# PROJECT STATUS — last verified 2026-12-03 (foundation complete on Bitcoin Core v32.1)
+# PROJECT STATUS — last verified 2026-12-06 (foundation complete on Bitcoin Core v32.1; release pipeline prepared)
 
 **Development model: cloud-first.** All LIORAH work runs in Claude's managed cloud development environment. The owner's personal computer is not used, inspected or required. No local installation of WSL2, Ubuntu, Docker, Python or Git is needed. (Supersedes the earlier requirement to inspect the owner's workstation.)
 
 | Area | Status | Evidence |
 |---|---|---|
 | Architecture LIO-001…012 | Owner-approved (design) | Owner statement. The repository holds **summaries only**; full approved texts are awaiting import |
-| Current milestone | LIO-013.04 Independent Network Identity: **specification complete, implementation BLOCKED by legal scope** | LIO-013.01–.03 complete. `doc/liorah/NETWORK_IDENTITY_SPEC.md`, `ACCEPTANCE_TESTS.md` |
+| Current milestone | LIO-013.04 Independent Network Identity: **design values decided (ADR-016), implementation BLOCKED by legal scope** | LIO-013.01–.03 complete. `doc/liorah/NETWORK_IDENTITY_SPEC.md` §7, `ACCEPTANCE_TESTS.md` |
+| Upstream functional coverage (v32.1) | PASS: 286 passed, 0 failed, 15 skipped (optional or not applicable) | Container run + CI `core.yml` targeted run 47641016363 (7/7 bind/ZMQ tests). Classification in UPSTREAM_VERIFICATION |
+| Core CI and release pipeline | PREPARED | `core.yml` (targeted verified; full, sanitizers and fuzz suites NOT EXECUTED), `release-candidate.yml` (NOT EXECUTED; refuses unchanged upstream), `RELEASE_PROCESS.md` |
+| Release readiness (v0.1.0-rc1) | BLOCKED | No LIORAH protocol code; legal gate; independent review required for v0.1.0 |
 | Cloud workspace | PASS | Original workspace intact; both branches present; `liorah-core.bundle` verified ("complete history") |
 | Bitcoin Core baseline (LIO-013.02) | PASS (with documented environment limits) | v31.3 fully verified: tag sig, SHA256SUMS 11/11, Guix 14/14, tarball = tag, 31.x maintained, advisories fixed. Unmodified build PASS. Unit tests 155 passed / 0 failed / 0 skipped (`script_assets_tests` run with the authentic qa-assets file). Functional tests (regtest, isolated): 267 passed, 16 skipped (optional components), 3 FAIL caused only by the container lacking IPv6. See `doc/liorah/UPSTREAM_VERIFICATION.md` |
 | Upstream import (LIO-013.03) | PASS (merged: PR #2 v31.3, then v32.1 integration PR) | `integration/bitcoin-core-baseline` = LIORAH `main` + Bitcoin Core v31.3 with complete history (48,350 commits). Only README/CONTRIBUTING/SECURITY/.gitignore were resolved and `ci.yml` moved to a disabled folder; upstream texts preserved (ADR-014). Website QA passes on the branch |

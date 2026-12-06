@@ -43,7 +43,15 @@ Root cause of the 3 failures, confirmed from the logs and `test/functional/test_
 | tool_bitcoin_chainstate.py | Skip | Optional component | Experimental kernel tool, not shipped |
 | interface_gui.py | Skip | Optional component | No GUI in v0.1.0 |
 
-Coverage claim: the functional suite is **not** complete in this container. Complete coverage of the required tests depends on the CI run above.
+**CI resolution (2026-12-06).** `core.yml` suite `targeted`, GitHub-hosted `ubuntu-24.04` runner, run 47641016363 on commit `7da7ba5` (v32.1 source unchanged):
+- All 7 tests PASS: `rpc_bind.py --ipv4`, `--ipv6`, `--nonloopback`; `feature_bind_extra.py`; `feature_bind_port_externalip.py`; `feature_bind_port_discover.py`; `interface_zmq.py`.
+- Routable test addresses were set on an isolated dummy interface (upstream's documented setup).
+- An earlier run (47639052360) masked a configuration failure (missing `pipefail`). That workflow defect is fixed, and the run is not counted.
+
+**Combined v32.1 functional result** (container run plus CI targeted run, same source):
+- 286 passed, 0 failed, 15 skipped.
+- The 15 skips are 5 USDT, 7 previous-Bitcoin-release compatibility, bench, bitcoin-chainstate and GUI. All are classified above as optional or not applicable to LIORAH.
+- No required test remains unexecuted. The two halves ran in different environments; a single full run in CI (`suite=full`) has not been executed.
 
 ## v31.3 verification (fallback; 2026-12-01/02)
 

@@ -20,6 +20,11 @@ on:
 permissions:
   contents: read
 
+defaults:
+  run:
+    # Explicit bash enables -o pipefail, so "| tee" cannot hide a failing test.
+    shell: bash
+
 concurrency:
   group: core-${{ github.ref }}-${{ inputs.suite || 'full' }}
   cancel-in-progress: true
@@ -85,10 +90,14 @@ jobs:
       - name: Functional tests (targeted)
         if: env.SUITE == 'targeted'
         run: |
-          # Routable-address bind tests need an address on a non-loopback interface.
-          export BIND_TEST_ROUTABLE_IPV4="$(ip -4 -o addr show scope global | awk '{split($4,a,"/"); print a[1]; exit}')"
-          V6="$(ip -6 -o addr show scope global | awk '{split($4,a,"/"); print a[1]; exit}')"
-          [ -n "$V6" ] && export BIND_TEST_ROUTABLE_IPV6="$V6"
+          # Upstream's documented setup for the routable-address bind tests (1.1.1.5 and
+          # 1111:1111::5 on an UP, non-loopback interface). A dummy interface keeps the
+          # addresses inside the runner VM; nothing is reachable from outside.
+          sudo ip link add liotest0 type dummy
+          sudo ip link set liotest0 up
+          sudo ip addr add 1.1.1.5/32 dev liotest0
+          sudo ip -6 addr add 1111:1111::5/128 dev liotest0
+          ip addr show liotest0
           ls -l /proc/net/tcp6
           python3 build/test/functional/test_runner.py -j"$(nproc)" --tmpdirprefix="$RUNNER_TEMP/ft" \
             rpc_bind.py feature_bind_extra.py feature_bind_port_externalip.py feature_bind_port_discover.py interface_zmq.py \
