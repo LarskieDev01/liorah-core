@@ -26,12 +26,14 @@
     if (first === 'uat' || /^liorah-studio-uat(-|$)/.test(first)) return 'UAT';
     return 'PROD';
   }
-  const ENV = detectEnv();
+  // Deployment metadata (assets/data/environment.json, written per environment at deploy time) takes
+  // precedence; the hostname is the fallback for local runs and aliases.
+  let ENV = detectEnv();
   let build = { version: '1.0.0', commit: null, builtAt: null, artifact: null, tests: null, uat: null, provider: null };
 
   // ------------------------------------------------------------ persistence (IndexedDB, per environment)
   const Store = {
-    db: null, name: 'liorah-studio:' + ENV.toLowerCase(),
+    db: null, get name() { return 'liorah-studio:' + ENV.toLowerCase(); },
     open() {
       return new Promise((resolve) => {
         if (!('indexedDB' in window)) return resolve(false);
@@ -401,6 +403,9 @@
     if (location.protocol !== 'file:') {
       try { const r = await fetch('assets/data/build-info.json', { cache: 'no-store' }); if (r.ok) build = Object.assign(build, await r.json()); } catch (e) { /* metadata optional */ }
     }
+    if (location.protocol !== 'file:') {
+      try { const r = await fetch('assets/data/environment.json', { cache: 'no-store' }); if (r.ok) { const e = (await r.json()).environment; if (['TEST', 'UAT', 'PROD'].includes(e)) ENV = e; } } catch (e) { /* hostname fallback */ }
+    }
     const ok = await Store.open();
     let restored = false;
     if (ok) {
@@ -414,6 +419,6 @@
     setStatus(restored ? `Session restored from this browser (${Store.name}).` : ok ? 'New simulation started.' : 'Browser storage unavailable: the session will not persist.');
     if (!restored && ok) persist();
   }
-  window.LiorahStudio = { get sim() { return sim; }, env: ENV, store: Store };
+  window.LiorahStudio = { get sim() { return sim; }, get env() { return ENV; }, store: Store };
   boot();
 })();

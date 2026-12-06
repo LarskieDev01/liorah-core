@@ -115,7 +115,7 @@ jobs:
           h = hashlib.sha256()
           for p in sorted(x for x in d.rglob("*") if x.is_file()):
               rel = p.relative_to(d).as_posix()
-              if rel == "assets/data/build-info.json": continue
+              if rel in ("assets/data/build-info.json", "assets/data/environment.json"): continue
               h.update(rel.encode() + b"\0" + hashlib.sha256(p.read_bytes()).hexdigest().encode() + b"\n")
           assert h.hexdigest() == info["artifact"], "artifact hash mismatch"
           print("artifact", info["artifact"], "commit", info["commit"])
@@ -131,6 +131,7 @@ jobs:
           prot=$(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$project" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["id"], (d.get("ssoProtection") or {}).get("deploymentType"))')
           read -r pid ptype <<< "$prot"
           [ "$ptype" = all ] || { echo "::error::$project is not protected with All Deployments ($ptype); refusing to deploy"; exit 1; }
+          printf '{"environment": "%s"}\n' "$(echo "$TARGET" | tr a-z A-Z)" > dist/assets/data/environment.json
           cd dist && VERCEL_PROJECT_ID="$pid" npx --yes "vercel@${VERCEL_CLI_VERSION}" deploy --prod --yes --token "$VERCEL_TOKEN" | tee ../deploy.log
       - name: Smoke test (anonymous blocked, authorized works)
         env:

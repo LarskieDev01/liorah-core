@@ -5,7 +5,7 @@ Usage: python3 scripts/studio/package.py --out dist [--commit SHA] [--tests summ
        [--uat studio-uat.json] [--provider "Vercel ..."] [--release TEXT]
 
 Copies website/ to --out, computes a SHA-256 over the copied files (sorted path + content
-hash, excluding build-info.json) and writes assets/data/build-info.json into the copy only.
+hash, excluding build-info.json and environment.json) and writes assets/data/build-info.json into the copy only.
 The repository copy of build-info.json stays a generic placeholder. Standard library only.
 """
 from __future__ import annotations
@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 INFO = Path("assets/data/build-info.json")
+ENVFILE = Path("assets/data/environment.json")  # written per environment at deploy time
 EXCLUDE = {".DS_Store"}
 
 
@@ -26,7 +27,7 @@ def tree_hash(d: Path) -> str:
     h = hashlib.sha256()
     for p in sorted(x for x in d.rglob("*") if x.is_file()):
         rel = p.relative_to(d).as_posix()
-        if rel == INFO.as_posix():
+        if rel in (INFO.as_posix(), ENVFILE.as_posix()):
             continue
         h.update(rel.encode() + b"\0" + hashlib.sha256(p.read_bytes()).hexdigest().encode() + b"\n")
     return h.hexdigest()

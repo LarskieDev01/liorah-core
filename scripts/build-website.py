@@ -971,6 +971,8 @@ def main() -> None:
     dump("project-status.json", STATUS)
     # Placeholder metadata for source builds. The deployment pipeline overwrites this file in the
     # artifact (commit, build time, artifact hash, CI results); the repository copy stays generic.
+    # Per-environment deployment metadata; the deploy step overwrites it (TEST/UAT/PROD). Excluded from the artifact hash.
+    dump("environment.json", {"environment": None})
     dump("build-info.json", {"product": "LIORAH Research Studio", "version": STUDIO_VERSION, "commit": None, "builtAt": None,
                              "artifact": None, "provider": None, "release": "Source build (not deployed)", "tests": None, "uat": None})
     dump("monetary-policy.json", MONETARY)

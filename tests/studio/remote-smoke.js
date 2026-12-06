@@ -35,6 +35,8 @@ const accessBlocked = (r) => r.status === 401 || r.status === 403 || ((r.status 
   const first = new URL(BASE).hostname.split('.')[0];
   const detected = /^liorah-studio-test(-|$)/.test(first) ? 'TEST' : /^liorah-studio-uat(-|$)/.test(first) ? 'UAT' : 'PROD';
   rec(`hostname maps to ${ENV}`, detected === ENV ? 'PASS' : 'FAIL', detected);
+  const envMeta = await (await get('assets/data/environment.json')).json();
+  rec(`deployment metadata says ${ENV}`, envMeta.environment === ENV ? 'PASS' : 'FAIL', String(envMeta.environment));
   for (const p of ['.git/config', '.env', 'wallet.dat', '../CLAUDE.md', 'scripts/build-website.py']) {
     const r = await get(p); const t = r.status === 200 ? await r.text() : '';
     rec(`no sensitive file /${p}`, r.status !== 200 || /<!DOCTYPE html>/i.test(t) ? 'PASS' : 'FAIL', `HTTP ${r.status}`);

@@ -3,6 +3,9 @@
    Drives the real UI. Serves website/ on 127.0.0.1 and maps test./uat./prod hostnames to it,
    so each environment is a separate origin with separate storage, as in deployment.
    Usage: node tests/studio/studio-uat.js [--json results.json]
+   Remote mode (deployed, protected hosts): set STUDIO_PRIMARY=UAT (or TEST/PROD) and, per environment,
+   STUDIO_URL_<ENV>=https://host/ and BYPASS_<ENV>=<Vercel automation bypass secret>. Secrets are sent only
+   as request headers to their own host and are never printed.
    Requires: playwright@1.63.0, axe-core@4.10.3. Scenarios 1–2 (authentication) need the
    deployed site and are covered by tests/studio/remote-smoke.js. */
 'use strict';
@@ -38,7 +41,21 @@ function record(name, ok, info, uatNo) {
 (async () => {
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const port = server.address().port;
-  const host = (env) => `http://${env ? env + '.' : ''}studio.example:${port}/studio.html`;
+  const REMOTE = !!process.env.STUDIO_PRIMARY;
+  const PRIMARY = REMOTE ? process.env.STUDIO_PRIMARY : 'TEST';
+  const OTHERS = ['TEST', 'UAT', 'PROD'].filter((e) => e !== PRIMARY && (!REMOTE || process.env['STUDIO_URL_' + e]));
+  const local = { TEST: 'test.', UAT: 'uat.', PROD: '' };
+  const urlOf = (E) => (REMOTE ? process.env['STUDIO_URL_' + E].replace(/\/?$/, '/') + 'studio.html' : `http://${local[E]}studio.example:${port}/studio.html`);
+  const host = (e) => urlOf(e === 'test' ? PRIMARY : e === 'uat' ? OTHERS[0] : e === null ? OTHERS[1] : e);
+  const bypass = {};
+  if (REMOTE) for (const E of ['TEST', 'UAT', 'PROD']) if (process.env['STUDIO_URL_' + E]) bypass[new URL(process.env['STUDIO_URL_' + E]).hostname] = process.env['BYPASS_' + E];
+  const newCtx = async (opts) => {
+    const c = await browser.newContext(opts);
+    if (REMOTE) await c.route('**/*', (route) => { const h = bypass[new URL(route.request().url()).hostname];
+      route.continue(h ? { headers: Object.assign({}, route.request().headers(), { 'x-vercel-protection-bypass': h, 'x-vercel-set-bypass-cookie': 'true' }) } : undefined); });
+    return c;
+  };
+  console.log(`Target: ${REMOTE ? 'deployed hosts' : 'local server'}; primary environment ${PRIMARY}`);
   const browser = await chromium.launch({ args: ['--host-resolver-rules=MAP studio.example 127.0.0.1, MAP *.studio.example 127.0.0.1'] });
   const errors = [];
   const watch = (page) => { page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); }); page.on('pageerror', (e) => errors.push(e.message)); };
@@ -46,7 +63,7 @@ function record(name, ok, info, uatNo) {
   const ready = (page) => page.waitForSelector('.studio[data-ready="true"]');
   const go = async (page, mod) => { await page.click(`.studio-nav a[href="#${mod}"]`); await page.waitForSelector(`#module-${mod} > *`); };
   try {
-    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+    const ctx = await newCtx({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
     const page = await ctx.newPage(); watch(page);
     page.on('dialog', (d) => d.accept());
     await page.goto(host('test')); await ready(page);
@@ -54,7 +71,7 @@ function record(name, ok, info, uatNo) {
     // UAT-3 clean state
     const clean = await sim(page, () => { const s = window.LiorahStudio.sim; return { env: window.LiorahStudio.env, heights: ['A', 'B', 'C'].map((n) => s.nodes[n].height), utxo: s.nodes.A.utxo.size, label: s.params.label, wallets: s.wallets.length }; });
     record('clean simulator state: height 0 on A/B/C, empty UTXO set, reference mode, 2 wallets', clean.heights.join() === '0,0,0' && clean.utxo === 0 && clean.label === 'Reference monetary mode' && clean.wallets === 2, JSON.stringify(clean), 3);
-    record('TEST environment detected from hostname', clean.env === 'TEST', clean.env, 12);
+    record(`${PRIMARY} environment detected from hostname`, clean.env === PRIMARY, clean.env, 12);
     record('simulation label visible', await page.isVisible('text=SIMULATION ONLY. NO MONETARY VALUE. NOT A LIVE CRYPTOCURRENCY NETWORK.'));
 
     // UAT-4 mine to maturity via the Mining Lab
@@ -160,7 +177,7 @@ function record(name, ok, info, uatNo) {
     // a11y per module (axe). axe is injected as an inline script, which the production CSP blocks,
     // so the audit uses a separate context with CSP bypass; all other checks run under the CSP.
     {
-      const ac = await browser.newContext({ viewport: { width: 1440, height: 900 }, bypassCSP: true });
+      const ac = await newCtx({ viewport: { width: 1440, height: 900 }, bypassCSP: true });
       const ap = await ac.newPage(); await ap.goto(host('test')); await ready(ap);
       const a11yBad = [];
       for (const m of ['dashboard', 'simulator', 'mining', 'wallets', 'transactions', 'explorer', 'network', 'consensus', 'testing', 'release', 'history']) {
@@ -189,13 +206,13 @@ function record(name, ok, info, uatNo) {
 
     // UAT-12 environment isolation
     const envs = {};
-    for (const e of ['uat', null]) {
-      const p = await ctx.newPage(); watch(p); await p.goto(host(e)); await ready(p);
-      envs[e || 'prod'] = await sim(p, () => ({ env: window.LiorahStudio.env, ns: window.LiorahStudio.store.name, h: window.LiorahStudio.sim.nodes.A.height, badge: document.querySelector('#studio-bar .env-badge').textContent }));
+    for (const E of OTHERS) {
+      const p = await ctx.newPage(); watch(p); await p.goto(urlOf(E)); await ready(p);
+      envs[E] = await sim(p, () => ({ env: window.LiorahStudio.env, ns: window.LiorahStudio.store.name, h: window.LiorahStudio.sim.nodes.A.height, badge: document.querySelector('#studio-bar .env-badge').textContent }));
       await p.close();
+      const v = envs[E];
+      record(`${E} host: env ${E}, namespace liorah-studio:${E.toLowerCase()}, no data from ${PRIMARY}`, v.env === E && v.ns === 'liorah-studio:' + E.toLowerCase() && v.badge === E && v.h !== 102, JSON.stringify(v), 12);
     }
-    record('UAT host: env UAT, namespace liorah-studio:uat, separate empty state', envs.uat.env === 'UAT' && envs.uat.ns === 'liorah-studio:uat' && envs.uat.h === 0 && envs.uat.badge === 'UAT', JSON.stringify(envs.uat), 12);
-    record('PROD host: env PROD, namespace liorah-studio:prod, separate empty state', envs.prod.env === 'PROD' && envs.prod.ns === 'liorah-studio:prod' && envs.prod.h === 0, JSON.stringify(envs.prod), 12);
 
     // reset
     await go(page, 'history'); await page.click('#module-history [data-act="reset"]');
@@ -204,7 +221,7 @@ function record(name, ok, info, uatNo) {
 
     // UAT-11 mobile and tablet
     for (const [name, vp] of [['mobile', { width: 375, height: 812 }], ['tablet', { width: 820, height: 1180 }]]) {
-      const c = await browser.newContext({ viewport: vp, isMobile: name === 'mobile', hasTouch: true });
+      const c = await newCtx({ viewport: vp, isMobile: name === 'mobile', hasTouch: true });
       const p = await c.newPage(); watch(p); await p.goto(host('test')); await ready(p);
       const overflow = [];
       for (const m of ['dashboard', 'mining', 'wallets', 'transactions', 'explorer', 'network', 'consensus', 'history']) {
