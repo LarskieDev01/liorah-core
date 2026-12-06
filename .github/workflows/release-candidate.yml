@@ -1,0 +1,68 @@
+# Internal release-candidate build for LIORAH Core. Manual only. Produces PRIVATE
+# workflow artifacts (binaries, SHA256SUMS, SBOM, licence inventory). It never creates
+# a GitHub Release, never publishes, and never signs with project keys (signing
+# strategy: see doc/liorah/RELEASE_PROCESS.md).
+name: Release candidate (internal)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Internal version label, e.g. v0.1.0-rc1"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  rc:
+    name: Build ${{ inputs.version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+
+      - name: Gate — refuse to label an unchanged Bitcoin Core build
+        run: |
+          # The LIORAH research chain must exist in the source (LIO-013.04+).
+          if ! grep -q 'LIORAH_RESEARCH' src/util/chaintype.h; then
+            echo "::error::No LIORAH chain parameters in src/util/chaintype.h. A release candidate cannot be built from an unchanged upstream tree."
+            exit 1
+          fi
+          case "${{ inputs.version }}" in v0.1.0-rc[0-9]*) ;; *) echo "::error::Version must look like v0.1.0-rcN"; exit 1;; esac
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential cmake pkgconf libevent-dev libboost-dev libsqlite3-dev libzmq3-dev libcapnp-dev capnproto python3-zmq
+          python3 -m pip install --break-system-packages -q pycapnp==2.2.4
+          dpkg-query -W -f='${Package} ${Version}\n' cmake gcc libevent-dev libboost-dev libsqlite3-dev libzmq3-dev libcapnp-dev > build-deps.txt
+
+      - name: Build
+        run: |
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DWITH_ZMQ=ON
+          cmake --build build -j"$(nproc)"
+
+      - name: Tests (unit, upstream functional, LIORAH acceptance)
+        run: |
+          ctest --test-dir build -j"$(nproc)" --output-on-failure
+          python3 build/test/functional/test_runner.py -j"$(nproc)" --tmpdirprefix="$RUNNER_TEMP/ft"
+
+      - name: Package, checksums, SBOM, licences
+        run: |
+          D="dist/liorah-core-${{ inputs.version }}"
+          mkdir -p "$D/bin"
+          cp build/bin/* "$D/bin/"
+          cp COPYING LICENSE "$D/"
+          python3 scripts/release/sbom.py "$D" build-deps.txt
+          (cd "$D" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+          cat "$D/SHA256SUMS"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: liorah-core-${{ inputs.version }}-linux-x86_64
+          retention-days: 30
+          path: dist/

@@ -1,0 +1,116 @@
+# LIORAH Core node CI (C++). Separate from website CI. No secrets, no deployment,
+# no publication. Regtest only; nothing binds to a public interface beyond the
+# ephemeral runner VM (which accepts no inbound traffic).
+name: Core node
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "targeted = bind/ZMQ tests that cannot run in the agent container; full = all unit + functional tests; sanitizers = ASan+UBSan unit tests; fuzz = fuzz smoke run"
+        type: choice
+        options: [targeted, full, sanitizers, fuzz]
+        default: targeted
+  pull_request:
+    paths: ["src/**", "cmake/**", "CMakeLists.txt", "CMakePresets.json", "test/functional/**", "test/lint/**"]
+  push:
+    branches: [main]
+    paths: ["src/**", "cmake/**", "CMakeLists.txt", "CMakePresets.json", "test/functional/**", "test/lint/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: core-${{ github.ref }}-${{ inputs.suite || 'full' }}
+  cancel-in-progress: true
+
+env:
+  SUITE: ${{ inputs.suite || 'full' }}
+  # Authentic upstream unit-test asset (bitcoin-core/qa-assets), pinned by commit and hash.
+  QA_ASSETS_COMMIT: eb41c85cca75ac77eebf558bcd4ee0a63c68d4b6
+  SCRIPT_ASSETS_SHA256: cd789a58ec45916e1721cdd14e82ca4c93100959f1cef4e229b22e3bf539f095
+
+jobs:
+  core:
+    name: Build and test (${{ inputs.suite || 'full' }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 1
+
+      - name: Install build dependencies (Ubuntu packages)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq build-essential cmake pkgconf ccache clang llvm \
+            libevent-dev libboost-dev libsqlite3-dev libzmq3-dev libcapnp-dev capnproto python3-zmq
+          python3 -m pip install --break-system-packages -q pycapnp==2.2.4
+          dpkg-query -W -f='${Package} ${Version}\n' cmake gcc clang libevent-dev libboost-dev libsqlite3-dev libzmq3-dev libcapnp-dev | tee build-deps.txt
+
+      - uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ env.SUITE }}-${{ github.sha }}
+          restore-keys: ccache-${{ env.SUITE }}-
+
+      - name: Configure
+        run: |
+          export CCACHE_DIR=~/.cache/ccache
+          case "$SUITE" in
+            sanitizers) cmake -B build -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Debug -DSANITIZERS=address,undefined ;;
+            fuzz)       cmake -B build -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -DBUILD_FOR_FUZZING=ON -DSANITIZERS=fuzzer,address,undefined ;;
+            *)          cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_ZMQ=ON ;;
+          esac
+
+      - name: Build
+        run: |
+          export CCACHE_DIR=~/.cache/ccache
+          if [ "$SUITE" = targeted ]; then
+            cmake --build build -j"$(nproc)" --target bitcoind bitcoin-cli
+          else
+            cmake --build build -j"$(nproc)"
+          fi
+          ccache --show-stats || true
+
+      - name: Unit tests
+        if: env.SUITE == 'full' || env.SUITE == 'sanitizers'
+        run: |
+          mkdir -p qa/unit_test_data
+          curl -fsSL -o qa/unit_test_data/script_assets_test.json \
+            "https://raw.githubusercontent.com/bitcoin-core/qa-assets/${QA_ASSETS_COMMIT}/unit_test_data/script_assets_test.json"
+          echo "${SCRIPT_ASSETS_SHA256}  qa/unit_test_data/script_assets_test.json" | sha256sum -c -
+          DIR_UNIT_TEST_DATA="$PWD/qa/unit_test_data" ctest --test-dir build -j"$(nproc)" --output-on-failure
+
+      - name: Functional tests (targeted)
+        if: env.SUITE == 'targeted'
+        run: |
+          # Routable-address bind tests need an address on a non-loopback interface.
+          export BIND_TEST_ROUTABLE_IPV4="$(ip -4 -o addr show scope global | awk '{split($4,a,"/"); print a[1]; exit}')"
+          V6="$(ip -6 -o addr show scope global | awk '{split($4,a,"/"); print a[1]; exit}')"
+          [ -n "$V6" ] && export BIND_TEST_ROUTABLE_IPV6="$V6"
+          ls -l /proc/net/tcp6
+          python3 build/test/functional/test_runner.py -j"$(nproc)" --tmpdirprefix="$RUNNER_TEMP/ft" \
+            rpc_bind.py feature_bind_extra.py feature_bind_port_externalip.py feature_bind_port_discover.py interface_zmq.py \
+            2>&1 | tee functional.log
+
+      - name: Functional tests (full)
+        if: env.SUITE == 'full' || env.SUITE == 'sanitizers'
+        run: |
+          python3 build/test/functional/test_runner.py -j"$(nproc)" --tmpdirprefix="$RUNNER_TEMP/ft" 2>&1 | tee functional.log
+
+      - name: Fuzz smoke (empty corpora)
+        if: env.SUITE == 'fuzz'
+        run: python3 build/test/fuzz/test_runner.py -j"$(nproc)" --empty_min_time=10 "$RUNNER_TEMP/corpus" 2>&1 | tee fuzz.log
+
+      - name: Keep logs (private workflow artifact, 7 days)
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: core-${{ env.SUITE }}-logs
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            build-deps.txt
+            functional.log
+            fuzz.log
