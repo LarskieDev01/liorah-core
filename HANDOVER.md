@@ -58,7 +58,7 @@ Last results (v32.1, unmodified):
 - Unit tests: 376/376 PASS.
 - Functional tests, combined: 286 pass, 0 fail, 15 skip (optional or N/A). This combines 279 passes from the container run with 7/7 from CI targeted run 47641016363.
 - Website: all PASS.
-- Not executed: CI full, sanitizer and fuzz suites.
+- CI 2026-12-06: full PASS (unit 376/0/0, functional 285/0/17); sanitizers unit 376/0/0, functional 3 RPC timeouts (no sanitizer findings; timeout factor added, not re-run); fuzz smoke 237/237 PASS. See UPSTREAM_VERIFICATION.md.
 
 ## LIORAH Research Studio v1.0.0 (deployed privately, 2026-12-06)
 - PROD https://liorah-studio.vercel.app/ · UAT https://liorah-studio-uat.vercel.app/ · TEST https://liorah-studio-test.vercel.app/ (Vercel login required).

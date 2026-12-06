@@ -106,7 +106,9 @@ jobs:
       - name: Functional tests (full)
         if: env.SUITE == 'full' || env.SUITE == 'sanitizers'
         run: |
-          python3 build/test/functional/test_runner.py -j"$(nproc)" --tmpdirprefix="$RUNNER_TEMP/ft" 2>&1 | tee functional.log
+          # Sanitizer builds are several times slower; upstream CI scales RPC timeouts for them.
+          factor=$([ "$SUITE" = sanitizers ] && echo 4 || echo 1)
+          python3 build/test/functional/test_runner.py -j"$(nproc)" --timeout-factor="$factor" --tmpdirprefix="$RUNNER_TEMP/ft" 2>&1 | tee functional.log
 
       - name: Fuzz smoke (empty corpora)
         if: env.SUITE == 'fuzz'

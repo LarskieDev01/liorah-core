@@ -5,6 +5,8 @@
 - `website/studio.html` with dashboard, blockchain simulator, mining, wallet, transaction, explorer, network and consensus labs, testing/UAT, release status and session history; BigInt engine (`assets/js/sim/engine.js`), Web Worker mining, IndexedDB sessions per environment, versioned export/import.
 - Tests: `tests/sim/engine.test.js`, `tests/studio/studio-uat.js` (local and remote mode), `tests/studio/remote-smoke.js`; `studio-deploy.yml`; `scripts/studio/package.py`.
 - Private hosting on Vercel, three projects with All Deployments protection (ADR-017).
+### Upstream CI (unmodified v32.1)
+- full PASS (run 47667745945); fuzz smoke 237/237 PASS (47667750374); sanitizers: unit 376/0/0, functional 3 RPC timeouts, no sanitizer findings (47667748109); `core.yml` sanitizer timeout factor 4.
 ### Test results
 - 15/15 engine, 115/115 browser, 22/22 a11y, 40/40 studio UAT (local); remote UAT 39/39; smoke TEST/UAT/PROD 25/25 each; anonymous alias checks 27/27.
 - Release commit 77f43e7; PROD deployment dpl_E44gCXkqRbUSPF7ncHqUKTsiw58n. Tag not created (proxy refuses tag pushes).

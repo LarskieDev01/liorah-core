@@ -132,6 +132,16 @@ Upstream Python functional suite on the same unmodified build. Regtest only: iso
 | Skipped (16) | 5 USDT tracepoint tests (`interface_usdt_*`; build has no USDT); 5 previous-release tests (`wallet_backwards_compatibility`, `wallet_migration`, `mempool_compatibility`, `feature_unsupported_utxo_db`, `feature_coinstatsindex_compatibility`) need old release binaries; `interface_zmq` (ZMQ OFF, no python3-zmq); `tool_bench_sanity_check` (bench OFF); `tool_bitcoin_chainstate` (not built); `rpc_bind.py --ipv6` (no IPv6); `feature_bind_port_externalip` and `feature_bind_port_discover` (need routable 1.1.1.1/2.2.2.2 on a local interface) |
 | Limitations | No IPv6, no routable addresses, no previous-release binaries, no USDT/ZMQ/bench build options. Enabling them would need a different host or extra builds and downloads; not required for the baseline decision |
 
+## CI full, sanitizer and fuzz suites (2026-12-06, source f5d1319 = v32.1 tree, ubuntu-24.04 runner)
+| Suite | Run | Duration | Result |
+|---|---|---|---|
+| full (GCC Release) | 47667745945 | 61 min | PASS: unit 376/0/0; functional 285 passed, 0 failed, 17 skipped |
+| sanitizers (clang, ASan+UBSan, Debug) | 47667748109 | 85 min | Unit 376/0/0 PASS. Functional 280 passed, 3 failed, 18 skipped: `feature_fee_estimation`, `wallet_importdescriptors`, `wallet_taproot` hit the default 30 s RPC timeout (`generatetoaddress`, `sendall`); no ASan/UBSan/LSan report in the log. Classified as environment timeouts; `core.yml` now uses `--timeout-factor=4` for this suite (not re-run). |
+| fuzz (libFuzzer+ASan+UBSan) | 47667750374 | 68 min | PASS: 237/237 targets, empty-corpus smoke (`--empty_min_time=10`); no qa-assets fuzz corpus used |
+
+Limitations: GUI not built; fuzzing is a short smoke run, not a fuzzing campaign; these suites test unmodified
+Bitcoin Core v32.1 and are not LIORAH protocol verification.
+
 ## How to reproduce
 ```bash
 git init v && cd v && git remote add origin https://github.com/bitcoin/bitcoin
