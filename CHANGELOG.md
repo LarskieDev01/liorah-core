@@ -1,5 +1,14 @@
 # Changelog
 
+## [studio-v1.0.0 final] — 2026-12-06 (stabilization)
+### Added
+- Owner UAT checklist (12 checks with expected outcomes) in Testing & UAT; UAT suite checks wallet creation and the checklist (42 checks).
+- `core.yml`: optional functional-test selection for the sanitizer suite. `studio-deploy.yml`: promotion only from a successful studio-deploy run.
+### Results
+- Sanitizer targeted re-run (run 47692169191): feature_fee_estimation, wallet_importdescriptors, wallet_taproot PASS with timeout factor 4; no sanitizer findings.
+- Released commit c0dffc9 to TEST/UAT/PROD (dpl_C3CcxD67wSXEPuXKVJ7QawXhx3yJ, dpl_C1GYRkYJo8CJ96EEFzxRXtJM5LM7, dpl_4jbJ872U7EqRyWEJAfPdfqjqLBHG); smoke 25/25 each; remote UAT 42/42 on UAT and PROD; anonymous 60/60 blocked; rollback drill PASS on TEST.
+- studio-deploy CI test job PASS; deploy BLOCKED (GitHub environment secrets not configured).
+
 ## [studio-v1.0.0] — 2026-12-06 (LIORAH Research Studio, website application)
 ### Added
 - `website/studio.html` with dashboard, blockchain simulator, mining, wallet, transaction, explorer, network and consensus labs, testing/UAT, release status and session history; BigInt engine (`assets/js/sim/engine.js`), Web Worker mining, IndexedDB sessions per environment, versioned export/import.
