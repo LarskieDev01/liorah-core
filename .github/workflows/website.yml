@@ -1,16 +1,21 @@
 # LIORAH website quality pipeline.
 # Least privilege, SHA-pinned actions, no deployment, no publishing.
+# Deployment of the Research Studio is a separate, manual workflow (studio-deploy.yml).
 name: website
 
 on:
   push:
-    paths: ["website/**", "scripts/**", "tests/website/**", ".github/workflows/website.yml", ".htmlvalidate.json"]
+    paths: ["website/**", "scripts/**", "tests/website/**", "tests/sim/**", "tests/studio/**", ".github/workflows/website.yml", ".htmlvalidate.json"]
   pull_request:
-    paths: ["website/**", "scripts/**", "tests/website/**", ".github/workflows/website.yml", ".htmlvalidate.json"]
+    paths: ["website/**", "scripts/**", "tests/website/**", "tests/sim/**", "tests/studio/**", ".github/workflows/website.yml", ".htmlvalidate.json"]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+defaults:
+  run:
+    shell: bash
 
 concurrency:
   group: website-${{ github.ref }}
@@ -40,7 +45,9 @@ jobs:
       - name: HTML validation
         run: npx --yes html-validate@9.5.5 website/*.html
       - name: JavaScript syntax
-        run: for f in website/assets/js/*.js tests/website/*.js; do node --check "$f"; done
+        run: for f in website/assets/js/*.js website/assets/js/sim/*.js tests/website/*.js tests/studio/*.js tests/sim/*.js; do node --check "$f"; done
+      - name: Simulation engine and Consensus Lab unit tests
+        run: node --test tests/sim/engine.test.js
       - name: JSON data well-formed
         run: for f in website/assets/data/*.json; do python3 -m json.tool "$f" > /dev/null; done
 
@@ -64,3 +71,5 @@ jobs:
         run: node tests/website/browser-test.js
       - name: Accessibility audit (axe-core, WCAG 2.1 A/AA)
         run: node tests/website/a11y-test.js
+      - name: Research Studio UAT (scenarios 3-12, persistence, environments, layouts)
+        run: node tests/studio/studio-uat.js

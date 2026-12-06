@@ -15,7 +15,10 @@ const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascrip
 const PAGES = fs.readdirSync(SITE).filter(f => f.endsWith('.html')).sort();
 const VIEWPORTS = { mobile: { width: 375, height: 812 }, tablet: { width: 820, height: 1180 }, desktop: { width: 1440, height: 900 } };
 
+// Same response headers (CSP etc.) as Vercel applies from website/vercel.json.
+const HEADERS = JSON.parse(fs.readFileSync(path.join(SITE, 'vercel.json'), 'utf8')).headers[0].headers.map((h) => [h.key, h.value]);
 const server = http.createServer((req, res) => {
+  HEADERS.forEach(([k, v]) => res.setHeader(k, v));
   const url = decodeURIComponent(req.url.split('?')[0]);
   const file = path.join(SITE, url === '/' ? 'index.html' : url);
   if (!file.startsWith(SITE) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -73,7 +76,7 @@ function record(name, ok, info) { results.push({ name, ok, info }); console.log(
     const d = await (await browser.newContext({ viewport: VIEWPORTS.desktop })).newPage();
     await d.goto(base + 'index.html');
     const links = await d.$$eval('#site-nav a', as => as.map(a => a.getAttribute('href')));
-    record('desktop nav shows 9 items without toggle', links.length === 9 && !(await d.isVisible('.nav-toggle')), links.join(', '));
+    record('desktop nav shows 10 items without toggle', links.length === 10 && !(await d.isVisible('.nav-toggle')), links.join(', '));
     let navOk = true;
     for (const l of new Set(links.map(x => x.split('#')[0]))) { const r = await d.goto(base + l); if (!r || r.status() !== 200) navOk = false; }
     record('every navigation link returns 200', navOk);

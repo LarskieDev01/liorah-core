@@ -1,4 +1,4 @@
-# PROJECT STATUS — last verified 2026-12-06 (foundation complete on Bitcoin Core v32.1; release pipeline prepared)
+# PROJECT STATUS — last verified 2026-12-06 (foundation on Bitcoin Core v32.1; Research Studio v1.0.0 deployed privately)
 
 **Development model: cloud-first.** All LIORAH work runs in Claude's managed cloud development environment. The owner's personal computer is not used, inspected or required. No local installation of WSL2, Ubuntu, Docker, Python or Git is needed. (Supersedes the earlier requirement to inspect the owner's workstation.)
 
@@ -19,6 +19,14 @@
 | Website prototype | PASS | Recovery re-run: static checks PASS, html-validate PASS, browser 106/106 PASS, axe-core WCAG 2.1 A/AA 20/20 PASS, monetary recompute PASS (see CHANGELOG) |
 | Repository `LarskieDev01/liorah-core` | PASS | Created by the owner (private, verified via API). https://github.com/LarskieDev01/liorah-core. PR #1 merged (`main` = `aee0587`, Actions run 46987807967 success). `integration/bitcoin-core-baseline` pushed and verified with `git ls-remote`. Tag `v31.3` push BLOCKED (session git proxy HTTP 403) |
 | Website preview | Private | A private claude.ai Artifact preview (owner-only) and a Codespaces config (`.devcontainer/`, port 8080, private). No public deployment |
+
+## Separate release statuses
+| Product | Status |
+|---|---|
+| Research Studio website (informational pages) | PASS, deployed privately (TEST/UAT/PROD on Vercel) |
+| Research Studio simulation application v1.0.0 | PASS (automated); owner UAT sign-off pending |
+| LIORAH Core v0.1.0 Research Edition (native protocol) | NOT IMPLEMENTED; LIO-013.04 BLOCKED by legal gate LIO-009 |
+| Mainnet readiness | NOT APPLICABLE (no network authorized) |
 
 ## Outstanding documentation requirements
 1. Import the complete owner-approved manuscripts LIO-001 to LIO-013 into `doc/liorah/`. The current files are clearly labelled **summaries**.

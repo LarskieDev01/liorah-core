@@ -44,3 +44,9 @@ No public mining, mainnet or public testnet, ICO, coin sales, investment collect
 
 ## R-QA — Acceptance criteria
 See LIO-010 summary in `doc/liorah/LIO-010.md`.
+
+## R-STUDIO — LIORAH Research Studio v1.0.0
+Private (provider-managed authentication on every URL), non-monetary browser simulation of the approved monetary
+and UTXO design in BigInt; reference mode is the default and any accelerated mode is labelled; no real wallets,
+keys, deposits, exchange, RPC or network connection; TEST/UAT/PROD with separate metadata and storage; one
+artifact promoted; acceptance = UAT scenarios 1–12 plus owner sign-off. Status and evidence: `doc/liorah/RELEASE_PROCESS.md`.
