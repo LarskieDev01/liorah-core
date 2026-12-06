@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /* LIORAH Research Studio — post-deployment smoke and authentication check.
    Usage: node tests/studio/remote-smoke.js --url https://<host>/ --env TEST|UAT|PROD [--commit SHA] [--json out.json]
-   Anonymous checks need no secrets. Authorized checks use a Cloudflare Access service token from
-   the environment (CF_ACCESS_CLIENT_ID, CF_ACCESS_CLIENT_SECRET); they are NOT EXECUTED if absent.
+   Anonymous checks need no secrets. Authorized checks use the project's Vercel "Protection Bypass
+   for Automation" secret from the environment (VERCEL_AUTOMATION_BYPASS_SECRET); NOT EXECUTED if absent.
    Secrets are sent only as request headers to the target host and are never printed. */
 'use strict';
 const fs = require('fs');
@@ -10,18 +10,19 @@ const arg = (k) => { const i = process.argv.indexOf(k); return i > -1 ? process.
 const BASE = (arg('--url') || '').replace(/\/?$/, '/');
 const ENV = arg('--env'); const COMMIT = arg('--commit'); const OUT = arg('--json');
 if (!/^https:\/\//.test(BASE) || !ENV) { console.error('usage: --url https://host/ --env TEST|UAT|PROD'); process.exit(2); }
-const id = process.env.CF_ACCESS_CLIENT_ID, secret = process.env.CF_ACCESS_CLIENT_SECRET;
+const secret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
 const results = [];
 const rec = (name, status, info) => { results.push({ name, status, info: info || '' }); console.log(`${status.padEnd(12)} ${name}${info ? '  — ' + info : ''}`); };
-const accessBlocked = (r) => (r.status === 302 || r.status === 303) && /cloudflareaccess\.com/.test(r.headers.get('location') || '') || r.status === 401 || r.status === 403;
+// Vercel Authentication answers unauthenticated requests with 401 (login page) or a redirect to vercel.com/sso.
+const accessBlocked = (r) => r.status === 401 || r.status === 403 || ((r.status === 302 || r.status === 307) && /vercel\.com\/(sso|login)/.test(r.headers.get('location') || ''));
 
 (async () => {
   for (const p of ['', 'studio.html', 'assets/js/studio.js', 'assets/data/build-info.json', 'index.html']) {
     const r = await fetch(BASE + p, { redirect: 'manual' });
-    rec(`anonymous GET /${p} is blocked by Cloudflare Access`, accessBlocked(r) ? 'PASS' : 'FAIL', `HTTP ${r.status}`);
+    rec(`anonymous GET /${p} is blocked by Vercel Authentication`, accessBlocked(r) ? 'PASS' : 'FAIL', `HTTP ${r.status}`);
   }
-  if (!id || !secret) { rec('authorized checks', 'NOT EXECUTED', 'no service token in environment'); return; }
-  const H = { 'CF-Access-Client-Id': id, 'CF-Access-Client-Secret': secret };
+  if (!secret) { rec('authorized checks', 'NOT EXECUTED', 'no bypass secret in environment'); return; }
+  const H = { 'x-vercel-protection-bypass': secret };
   const get = (p) => fetch(BASE + p, { headers: H, redirect: 'manual' });
   for (const p of ['', 'studio.html', 'assets/js/sim/engine.js', 'assets/js/sim/worker.js', 'assets/js/studio.js', 'assets/css/studio.css', 'whitepaper.html', 'status.html']) {
     const r = await get(p); rec(`authorized GET /${p}`, r.status === 200 ? 'PASS' : 'FAIL', `HTTP ${r.status}`);
@@ -31,8 +32,8 @@ const accessBlocked = (r) => (r.status === 302 || r.status === 303) && /cloudfla
   const info = await (await get('assets/data/build-info.json')).json();
   rec('version 1.0.0', info.version === '1.0.0' ? 'PASS' : 'FAIL', info.version);
   if (COMMIT) rec('commit matches', info.commit === COMMIT ? 'PASS' : 'FAIL', info.commit);
-  const host = new URL(BASE).hostname.split('.');
-  const detected = host[0] === 'test' ? 'TEST' : host[0] === 'uat' ? 'UAT' : 'PROD';
+  const first = new URL(BASE).hostname.split('.')[0];
+  const detected = /^liorah-studio-test(-|$)/.test(first) ? 'TEST' : /^liorah-studio-uat(-|$)/.test(first) ? 'UAT' : 'PROD';
   rec(`hostname maps to ${ENV}`, detected === ENV ? 'PASS' : 'FAIL', detected);
   for (const p of ['.git/config', '.env', 'wallet.dat', '../CLAUDE.md', 'scripts/build-website.py']) {
     const r = await get(p); const t = r.status === 200 ? await r.text() : '';
@@ -40,7 +41,7 @@ const accessBlocked = (r) => (r.status === 302 || r.status === 303) && /cloudfla
   }
   let all = '';
   for (const p of ['assets/js/studio.js', 'assets/js/sim/engine.js', 'assets/js/sim/scenarios.js', 'studio.html']) all += await (await get(p)).text();
-  const leaks = [/gh[pousr]_[A-Za-z0-9]{30,}/, /CF-Access-Client-Secret\s*[:=]\s*['"][^'"]+/i, /-----BEGIN [A-Z ]*PRIVATE KEY/, /api[_-]?token\s*[:=]\s*['"][A-Za-z0-9_-]{20,}/i];
+  const leaks = [/gh[pousr]_[A-Za-z0-9]{30,}/, /x-vercel-protection-bypass\s*[:=]\s*['"][A-Za-z0-9]{16,}/i, /-----BEGIN [A-Z ]*PRIVATE KEY/, /api[_-]?token\s*[:=]\s*['"][A-Za-z0-9_-]{20,}/i];
   rec('no credentials in delivered assets', leaks.some((re) => re.test(all)) ? 'FAIL' : 'PASS');
   rec('no RPC, wallet-connect or payment features', /ethereum\.request|walletconnect|window\.ethereum|stripe|rpcuser|:2744[34]/i.test(all) ? 'FAIL' : 'PASS');
 })().catch((e) => rec('smoke harness', 'FAIL', e.message)).finally(() => {

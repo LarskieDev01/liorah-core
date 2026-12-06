@@ -16,9 +16,8 @@ const SITE = path.resolve(__dirname, '../../website');
 const jsonIdx = process.argv.indexOf('--json');
 const JSON_OUT = jsonIdx > -1 ? process.argv[jsonIdx + 1] : null;
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.json': 'application/json' };
-// Serve the same response headers (CSP etc.) that Cloudflare Pages applies from website/_headers.
-const HEADERS = fs.readFileSync(path.join(SITE, '_headers'), 'utf8').split('\n').filter((l) => /^  \S/.test(l))
-  .map((l) => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; });
+// Same response headers (CSP etc.) as Vercel applies from website/vercel.json.
+const HEADERS = JSON.parse(fs.readFileSync(path.join(SITE, 'vercel.json'), 'utf8')).headers[0].headers.map((h) => [h.key, h.value]);
 const server = http.createServer((req, res) => {
   HEADERS.forEach(([k, v]) => res.setHeader(k, v));
   const url = decodeURIComponent(req.url.split('?')[0]);

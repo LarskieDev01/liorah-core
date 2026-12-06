@@ -2,7 +2,7 @@
 """Package the LIORAH Research Studio artifact (website/) once, for promotion to TEST, UAT and PROD.
 
 Usage: python3 scripts/studio/package.py --out dist [--commit SHA] [--tests summary.json]
-       [--uat studio-uat.json] [--provider "Cloudflare Pages + Cloudflare Access"] [--release TEXT]
+       [--uat studio-uat.json] [--provider "Vercel ..."] [--release TEXT]
 
 Copies website/ to --out, computes a SHA-256 over the copied files (sorted path + content
 hash, excluding build-info.json) and writes assets/data/build-info.json into the copy only.

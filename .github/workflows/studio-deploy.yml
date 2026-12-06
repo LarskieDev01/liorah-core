@@ -1,15 +1,16 @@
 # LIORAH Research Studio deployment: build once, promote the same artifact TEST -> UAT -> PROD.
-# Manual only (workflow_dispatch); nothing deploys on push. Hosting: Cloudflare Pages behind
-# Cloudflare Access (owner-only). Secrets live in GitHub environments, never in the artifact:
-#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (deploy), CF_ACCESS_CLIENT_ID/_SECRET (smoke test).
-# The studio-prod environment should require the owner's approval (GitHub environment settings).
+# Manual only (workflow_dispatch); nothing deploys on push and the Vercel projects are not linked
+# to Git. Hosting: Vercel, one project per environment (liorah-studio-test, liorah-studio-uat,
+# liorah-studio), each with Deployment Protection "All Deployments" + Vercel Authentication.
+# Secrets live in GitHub environments, never in the artifact: VERCEL_TOKEN, VERCEL_ORG_ID (deploy),
+# VERCEL_AUTOMATION_BYPASS_SECRET (smoke test). studio-prod should require owner approval.
 name: studio-deploy
 
 on:
   workflow_dispatch:
     inputs:
       target:
-        description: "test = test and package; uat/prod = promote the artifact of a previous run; rollback = re-activate a production deployment"
+        description: "test = test and package; uat/prod = promote the artifact of a previous run; rollback = re-point PROD to an earlier deployment"
         type: choice
         options: [test, uat, prod, rollback]
         default: test
@@ -17,7 +18,7 @@ on:
         description: "uat/prod: run id of the studio-deploy run that built the artifact"
         required: false
       rollback_deployment_id:
-        description: "rollback: Cloudflare Pages deployment id to re-activate"
+        description: "rollback: Vercel deployment id (dpl_...) of liorah-studio to re-activate"
         required: false
 
 permissions:
@@ -32,9 +33,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT || 'liorah-studio' }}
-  WRANGLER_VERSION: "4.165.0"
-  WRANGLER_SEND_METRICS: "false"
+  VERCEL_CLI_VERSION: "66.5.0"
+  VERCEL_TELEMETRY_DISABLED: "1"
 
 jobs:
   build:
@@ -79,7 +79,7 @@ jobs:
           json.dump({"status": "PASS", "summary": "; ".join(s["summary"] for s in suites), "suites": suites}, open("tests-summary.json", "w"))
           PY
           python3 scripts/studio/package.py --out dist --commit "$GITHUB_SHA" --tests tests-summary.json --uat studio-uat.json \
-            --provider "Cloudflare Pages + Cloudflare Access" --release "studio-v1.0.0 (run $GITHUB_RUN_ID)" | tee package.json
+            --provider "Vercel (Deployment Protection: All Deployments, Vercel Authentication)" --release "studio-v1.0.0 (run $GITHUB_RUN_ID)" | tee package.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: studio-dist
@@ -120,27 +120,26 @@ jobs:
           assert h.hexdigest() == info["artifact"], "artifact hash mismatch"
           print("artifact", info["artifact"], "commit", info["commit"])
           PY
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Vercel (project per environment)
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           TARGET: ${{ inputs.target }}
         run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::Cloudflare secrets not configured for environment studio-$TARGET (BLOCKED)"; exit 1; fi
-          branch=$([ "$TARGET" = prod ] && echo main || echo "$TARGET")
-          commit=$(python3 -c 'import json;print(json.load(open("dist/assets/data/build-info.json"))["commit"])')
-          npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy dist --project-name "$PAGES_PROJECT" --branch "$branch" \
-            --commit-hash "$commit" --commit-message "studio-v1.0.0" --commit-dirty=false | tee deploy.log
+          if [ -z "$VERCEL_TOKEN" ] || [ -z "$VERCEL_ORG_ID" ]; then echo "::error::Vercel secrets not configured for environment studio-$TARGET (BLOCKED)"; exit 1; fi
+          project=$([ "$TARGET" = prod ] && echo liorah-studio || echo "liorah-studio-$TARGET")
+          prot=$(curl -fsS -H "Authorization: Bearer $VERCEL_TOKEN" "https://api.vercel.com/v9/projects/$project" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["id"], (d.get("ssoProtection") or {}).get("deploymentType"))')
+          read -r pid ptype <<< "$prot"
+          [ "$ptype" = all ] || { echo "::error::$project is not protected with All Deployments ($ptype); refusing to deploy"; exit 1; }
+          cd dist && VERCEL_PROJECT_ID="$pid" npx --yes "vercel@${VERCEL_CLI_VERSION}" deploy --prod --yes --token "$VERCEL_TOKEN" | tee ../deploy.log
       - name: Smoke test (anonymous blocked, authorized works)
         env:
-          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
-          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
           TARGET: ${{ inputs.target }}
         run: |
-          host=$([ "$TARGET" = prod ] && echo "$PAGES_PROJECT.pages.dev" || echo "$TARGET.$PAGES_PROJECT.pages.dev")
+          host=$([ "$TARGET" = prod ] && echo "liorah-studio.vercel.app" || echo "liorah-studio-$TARGET.vercel.app")
           env=$(echo "$TARGET" | tr a-z A-Z)
           commit=$(python3 -c 'import json;print(json.load(open("dist/assets/data/build-info.json"))["commit"])')
-          sleep 20
           node tests/studio/remote-smoke.js --url "https://$host/" --env "$env" --commit "$commit"
 
   rollback:
@@ -150,13 +149,12 @@ jobs:
     timeout-minutes: 5
     environment: studio-prod
     steps:
-      - name: Re-activate a previous production deployment
+      - name: Re-point the production alias to an earlier deployment
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
           DEPLOYMENT: ${{ inputs.rollback_deployment_id }}
         run: |
-          [[ "$DEPLOYMENT" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::rollback_deployment_id must be a deployment UUID"; exit 1; }
-          curl -fsS -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT/deployments/$DEPLOYMENT/rollback" \
-            | python3 -c 'import json,sys; r=json.load(sys.stdin); print("success", r["success"], r["result"]["id"])'
+          [[ "$DEPLOYMENT" =~ ^dpl_[A-Za-z0-9]+$ ]] || { echo "::error::rollback_deployment_id must be a Vercel deployment id (dpl_...)"; exit 1; }
+          curl -fsS -X POST -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" \
+            -d '{"alias":"liorah-studio.vercel.app"}' "https://api.vercel.com/v2/deployments/$DEPLOYMENT/aliases" \
+            | python3 -c 'import json,sys; r=json.load(sys.stdin); print("alias", r.get("alias"), "->", r.get("uid") or r.get("error"))'

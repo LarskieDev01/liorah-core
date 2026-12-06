@@ -18,10 +18,12 @@
   function detectEnv() {
     const h = location.hostname.toLowerCase();
     if (location.protocol === 'file:' || h === '' || h === 'localhost' || h === '127.0.0.1') return 'LOCAL';
-    const parts = h.split('.');
-    if (parts[0] === 'test') return 'TEST';
-    if (parts[0] === 'uat') return 'UAT';
-    if (h.endsWith('.pages.dev') && parts.length > 3) return 'PREVIEW';
+    // Hosting map (Vercel, one private project per environment):
+    //   liorah-studio-test.vercel.app -> TEST, liorah-studio-uat.vercel.app -> UAT, liorah-studio.vercel.app -> PROD.
+    // Generated deployment URLs keep the project prefix (liorah-studio-test-<hash>-<scope>.vercel.app).
+    const first = h.split('.')[0];
+    if (first === 'test' || /^liorah-studio-test(-|$)/.test(first)) return 'TEST';
+    if (first === 'uat' || /^liorah-studio-uat(-|$)/.test(first)) return 'UAT';
     return 'PROD';
   }
   const ENV = detectEnv();
