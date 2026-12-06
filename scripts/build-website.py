@@ -161,7 +161,7 @@ DOCS = [
 NAV = [
     ("index.html", "Home"), ("about.html", "About LIORAH"), ("technology.html", "Technology"),
     ("monetary.html", "Monetary Policy"), ("whitepaper.html", "Whitepaper"), ("roadmap.html", "Roadmap"),
-    ("documentation.html", "Documentation"), ("status.html", "Development Status"),
+    ("documentation.html", "Documentation"), ("status.html", "Development Status"), ("studio.html", "Studio"),
 ]
 
 DISCLAIMER = ("LIORAH is an independent, non-commercial blockchain research initiative. It does not conduct cryptocurrency sales, "
@@ -221,8 +221,9 @@ FOOTER = f"""<footer class="site-footer">
 </footer>"""
 
 
-def page(fname: str, title: str, desc: str, body: str, scripts=(), active=None) -> None:
+def page(fname: str, title: str, desc: str, body: str, scripts=(), active=None, styles=()) -> None:
     active = active or fname
+    css = "".join(f'\n  <link rel="stylesheet" href="assets/css/{c}">' for c in styles)
     js = "".join(f'\n  <script src="assets/js/{s}" defer></script>' for s in ("navigation.js", "main.js", *scripts))
     doc = f"""<!DOCTYPE html>
 <html lang="en" class="no-js">
@@ -241,7 +242,7 @@ def page(fname: str, title: str, desc: str, body: str, scripts=(), active=None) 
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
-  <link rel="stylesheet" href="assets/css/print.css">{js}
+  <link rel="stylesheet" href="assets/css/print.css">{css}{js}
 </head>
 <body>
 {header(active)}
@@ -914,6 +915,41 @@ def write_markdown_docs() -> None:
     (d / "README.md").write_text("\n".join(index) + "\n", encoding="utf-8")
 
 
+STUDIO_VERSION = "1.0.0"
+STUDIO_MODULES = [
+    ("dashboard", "Dashboard", "Environment, build, simulation, verification and release status at a glance."),
+    ("simulator", "Blockchain Simulator", "Deterministic initialisation, simulated genesis, chain view, supply tracking and full re-validation."),
+    ("mining", "Mining Lab", "Bounded SHA-256d proof-of-work search in a Web Worker: single block, batch, auto start, pause and stop."),
+    ("wallets", "Wallet Lab", "Simulated wallets with identifiers only: mature and immature rewards, UTXOs, history and export."),
+    ("transactions", "Transaction Lab", "Step-by-step validation of simulated transfers, pending state, confirmation and duplicate-spend attempts."),
+    ("explorer", "Block Explorer", "Search by height, block hash, transaction id or simulated wallet identifier."),
+    ("network", "Network Lab", "Nodes A, B and C with separate state: connect, disconnect, delay, outage, sync and most-work chain selection."),
+    ("consensus", "Consensus &amp; Security Lab", "Attack and boundary scenarios executed live against fresh simulated state."),
+    ("testing", "Testing &amp; UAT", "Automated results attached to this build and the twelve UAT scenarios with owner sign-off status."),
+    ("release", "Release &amp; Deployment", "Version, commit, artifact, environment, promotion and rollback."),
+    ("history", "Session History", "Research session log, snapshots, export, validated import and reset."),
+]
+SIM_LABEL = "SIMULATION ONLY. NO MONETARY VALUE. NOT A LIVE CRYPTOCURRENCY NETWORK."
+STUDIO = page_hero("LIORAH Research Studio v" + STUDIO_VERSION, "Independent Blockchain Research Platform",
+                   "The Light of Tomorrow. Born from a single idea. Built for generations. An in-browser simulation of "
+                   "Bitcoin-derived rules for research and education. It is not LIORAH Core and not a network.") + f"""
+<section class="section section--tight studio" data-ready="false">
+  <div class="container">
+    <div class="sim-banner" role="note"><strong>{SIM_LABEL}</strong> Simulated wallets, coins and blocks exist only in this browser. The simulated genesis is not the LIORAH Genesis Block, which has not been generated.</div>
+    <div id="studio-bar" class="studio-bar"><span class="pending">Loading simulation…</span></div>
+    <p id="studio-status" class="studio-status" role="status" aria-live="polite"></p>
+    <noscript><p class="notice">The Research Studio needs JavaScript. All other pages work without it.</p></noscript>
+    <div class="studio-layout">
+      <nav class="studio-nav" aria-label="Research Studio modules"><ul>""" + "".join(
+    f'<li><a href="#{mid}">{name}</a></li>' for mid, name, _ in STUDIO_MODULES) + """</ul></nav>
+      <div class="studio-modules">""" + "".join(
+    f'<section id="{mid}" aria-labelledby="h-{mid}"{" hidden" if i else ""}><h2 id="h-{mid}">{name}</h2><p class="muted">{d}</p><div id="module-{mid}" class="module-body"></div></section>'
+    for i, (mid, name, d) in enumerate(STUDIO_MODULES)) + """</div>
+    </div>
+  </div>
+</section>"""
+
+
 def main() -> None:
     DATA.mkdir(parents=True, exist_ok=True)
     page("index.html", "LIORAH — The Light of Tomorrow", SITE_DESC, INDEX, ("charts.js",))
@@ -925,12 +961,18 @@ def main() -> None:
     page("documentation.html", "Documentation — LIORAH", "Summaries of LIORAH architecture documents LIO-001 to LIO-013 and contribution guidelines.", DOCUMENTATION)
     page("status.html", "Development Status — LIORAH", "Manually verified development status of the LIORAH research project.", STATUS_PAGE, ("status.js",))
     page("legal.html", "Legal Disclaimer — LIORAH", "LIORAH research disclaimer, regulatory status and license.", LEGAL)
+    page("studio.html", "Research Studio — LIORAH", "LIORAH Research Studio: an in-browser blockchain simulation for research. Simulation only; no monetary value.",
+         STUDIO, ("sim/engine.js", "sim/scenarios.js", "studio.js"), styles=("studio.css",))
     page("404.html", "Page not found — LIORAH", "Page not found.", NOT_FOUND, active="")
 
     def dump(name, obj):
         (DATA / name).write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
     dump("project-status.json", STATUS)
+    # Placeholder metadata for source builds. The deployment pipeline overwrites this file in the
+    # artifact (commit, build time, artifact hash, CI results); the repository copy stays generic.
+    dump("build-info.json", {"product": "LIORAH Research Studio", "version": STUDIO_VERSION, "commit": None, "builtAt": None,
+                             "artifact": None, "provider": None, "release": "Source build (not deployed)", "tests": None, "uat": None})
     dump("monetary-policy.json", MONETARY)
     dump("roadmap.json", {
         "lastVerified": LAST_VERIFIED,

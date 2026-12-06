@@ -1,0 +1,162 @@
+# LIORAH Research Studio deployment: build once, promote the same artifact TEST -> UAT -> PROD.
+# Manual only (workflow_dispatch); nothing deploys on push. Hosting: Cloudflare Pages behind
+# Cloudflare Access (owner-only). Secrets live in GitHub environments, never in the artifact:
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID (deploy), CF_ACCESS_CLIENT_ID/_SECRET (smoke test).
+# The studio-prod environment should require the owner's approval (GitHub environment settings).
+name: studio-deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "test = test and package; uat/prod = promote the artifact of a previous run; rollback = re-activate a production deployment"
+        type: choice
+        options: [test, uat, prod, rollback]
+        default: test
+      artifact_run_id:
+        description: "uat/prod: run id of the studio-deploy run that built the artifact"
+        required: false
+      rollback_deployment_id:
+        description: "rollback: Cloudflare Pages deployment id to re-activate"
+        required: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: studio-deploy
+  cancel-in-progress: false
+
+env:
+  PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT || 'liorah-studio' }}
+  WRANGLER_VERSION: "4.165.0"
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  build:
+    name: Test and package (once)
+    if: inputs.target == 'test'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22"
+      - name: Generated site is up to date
+        run: python3 scripts/build-website.py && git diff --exit-code -- website WHITEPAPER.md doc/liorah
+      - name: Static checks
+        run: python3 scripts/check-website.py && npx --yes html-validate@9.5.5 website/*.html
+      - name: Unit, simulation and consensus tests
+        run: node --test tests/sim/engine.test.js 2>&1 | tee sim.log
+      - name: Browser, accessibility and UAT tests
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+          node tests/website/browser-test.js | tee browser.log
+          node tests/website/a11y-test.js | tee a11y.log
+          node tests/studio/studio-uat.js --json studio-uat.json | tee uat.log
+      - name: Package artifact with build metadata
+        run: |
+          python3 - <<'PY'
+          import json, re
+          def last(f, pat):
+              m = [re.search(pat, l) for l in open(f)]
+              m = [x for x in m if x]
+              return m[-1].group(0) if m else "not found"
+          suites = [
+              {"name": "Simulation engine + Consensus Lab (node:test)", "summary": last("sim.log", r"# pass \d+"), "status": "PASS"},
+              {"name": "Website browser QA", "summary": last("browser.log", r"\d+/\d+ checks passed"), "status": "PASS"},
+              {"name": "Accessibility (axe-core)", "summary": last("a11y.log", r"\d+/\d+ page audits clean"), "status": "PASS"},
+              {"name": "Research Studio UAT", "summary": last("uat.log", r"\d+/\d+ studio checks passed"), "status": "PASS"},
+          ]
+          json.dump({"status": "PASS", "summary": "; ".join(s["summary"] for s in suites), "suites": suites}, open("tests-summary.json", "w"))
+          PY
+          python3 scripts/studio/package.py --out dist --commit "$GITHUB_SHA" --tests tests-summary.json --uat studio-uat.json \
+            --provider "Cloudflare Pages + Cloudflare Access" --release "studio-v1.0.0 (run $GITHUB_RUN_ID)" | tee package.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: studio-dist
+          path: dist
+          retention-days: 30
+          include-hidden-files: false
+
+  deploy:
+    name: Deploy to ${{ inputs.target }}
+    needs: [build]
+    if: always() && inputs.target != 'rollback' && (needs.build.result == 'success' || (needs.build.result == 'skipped' && inputs.artifact_run_id != ''))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: studio-${{ inputs.target }}
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: studio-dist
+          path: dist
+          run-id: ${{ inputs.artifact_run_id || github.run_id }}
+          github-token: ${{ github.token }}
+      - name: Verify artifact integrity
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          d = pathlib.Path("dist"); info = json.loads((d / "assets/data/build-info.json").read_text())
+          h = hashlib.sha256()
+          for p in sorted(x for x in d.rglob("*") if x.is_file()):
+              rel = p.relative_to(d).as_posix()
+              if rel == "assets/data/build-info.json": continue
+              h.update(rel.encode() + b"\0" + hashlib.sha256(p.read_bytes()).hexdigest().encode() + b"\n")
+          assert h.hexdigest() == info["artifact"], "artifact hash mismatch"
+          print("artifact", info["artifact"], "commit", info["commit"])
+          PY
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "::error::Cloudflare secrets not configured for environment studio-$TARGET (BLOCKED)"; exit 1; fi
+          branch=$([ "$TARGET" = prod ] && echo main || echo "$TARGET")
+          commit=$(python3 -c 'import json;print(json.load(open("dist/assets/data/build-info.json"))["commit"])')
+          npx --yes "wrangler@${WRANGLER_VERSION}" pages deploy dist --project-name "$PAGES_PROJECT" --branch "$branch" \
+            --commit-hash "$commit" --commit-message "studio-v1.0.0" --commit-dirty=false | tee deploy.log
+      - name: Smoke test (anonymous blocked, authorized works)
+        env:
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+          TARGET: ${{ inputs.target }}
+        run: |
+          host=$([ "$TARGET" = prod ] && echo "$PAGES_PROJECT.pages.dev" || echo "$TARGET.$PAGES_PROJECT.pages.dev")
+          env=$(echo "$TARGET" | tr a-z A-Z)
+          commit=$(python3 -c 'import json;print(json.load(open("dist/assets/data/build-info.json"))["commit"])')
+          sleep 20
+          node tests/studio/remote-smoke.js --url "https://$host/" --env "$env" --commit "$commit"
+
+  rollback:
+    name: Roll back production
+    if: inputs.target == 'rollback'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: studio-prod
+    steps:
+      - name: Re-activate a previous production deployment
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          DEPLOYMENT: ${{ inputs.rollback_deployment_id }}
+        run: |
+          [[ "$DEPLOYMENT" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::rollback_deployment_id must be a deployment UUID"; exit 1; }
+          curl -fsS -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PAGES_PROJECT/deployments/$DEPLOYMENT/rollback" \
+            | python3 -c 'import json,sys; r=json.load(sys.stdin); print("success", r["success"], r["result"]["id"])'

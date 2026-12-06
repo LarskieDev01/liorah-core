@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research Studio — LIORAH</title>
+  <meta name="description" content="LIORAH Research Studio: an in-browser blockchain simulation for research. Simulation only; no monetary value.">
+  <meta name="theme-color" content="#080E18">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Research Studio — LIORAH">
+  <meta property="og:description" content="LIORAH Research Studio: an in-browser blockchain simulation for research. Simulation only; no monetary value.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/print.css">
+  <link rel="stylesheet" href="assets/css/studio.css">
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/sim/engine.js" defer></script>
+  <script src="assets/js/sim/scenarios.js" defer></script>
+  <script src="assets/js/studio.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="LIORAH home"><img src="assets/images/liorah-logo.svg" alt="" width="32" height="32">LIORAH</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle__bar"></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About LIORAH</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="monetary.html">Monetary Policy</a></li>
+        <li><a href="whitepaper.html">Whitepaper</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="documentation.html">Documentation</a></li>
+        <li><a href="status.html">Development Status</a></li>
+        <li><a href="studio.html" aria-current="page">Studio</a></li>
+        <li><a class="nav-github" href="status.html#repository">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container"><span class="eyebrow">LIORAH Research Studio v1.0.0</span><h1>Independent Blockchain Research Platform</h1><p class="lead">The Light of Tomorrow. Born from a single idea. Built for generations. An in-browser simulation of Bitcoin-derived rules for research and education. It is not LIORAH Core and not a network.</p></div></section>
+<section class="section section--tight studio" data-ready="false">
+  <div class="container">
+    <div class="sim-banner" role="note"><strong>SIMULATION ONLY. NO MONETARY VALUE. NOT A LIVE CRYPTOCURRENCY NETWORK.</strong> Simulated wallets, coins and blocks exist only in this browser. The simulated genesis is not the LIORAH Genesis Block, which has not been generated.</div>
+    <div id="studio-bar" class="studio-bar"><span class="pending">Loading simulation…</span></div>
+    <p id="studio-status" class="studio-status" role="status" aria-live="polite"></p>
+    <noscript><p class="notice">The Research Studio needs JavaScript. All other pages work without it.</p></noscript>
+    <div class="studio-layout">
+      <nav class="studio-nav" aria-label="Research Studio modules"><ul><li><a href="#dashboard">Dashboard</a></li><li><a href="#simulator">Blockchain Simulator</a></li><li><a href="#mining">Mining Lab</a></li><li><a href="#wallets">Wallet Lab</a></li><li><a href="#transactions">Transaction Lab</a></li><li><a href="#explorer">Block Explorer</a></li><li><a href="#network">Network Lab</a></li><li><a href="#consensus">Consensus &amp; Security Lab</a></li><li><a href="#testing">Testing &amp; UAT</a></li><li><a href="#release">Release &amp; Deployment</a></li><li><a href="#history">Session History</a></li></ul></nav>
+      <div class="studio-modules"><section id="dashboard" aria-labelledby="h-dashboard"><h2 id="h-dashboard">Dashboard</h2><p class="muted">Environment, build, simulation, verification and release status at a glance.</p><div id="module-dashboard" class="module-body"></div></section><section id="simulator" aria-labelledby="h-simulator" hidden><h2 id="h-simulator">Blockchain Simulator</h2><p class="muted">Deterministic initialisation, simulated genesis, chain view, supply tracking and full re-validation.</p><div id="module-simulator" class="module-body"></div></section><section id="mining" aria-labelledby="h-mining" hidden><h2 id="h-mining">Mining Lab</h2><p class="muted">Bounded SHA-256d proof-of-work search in a Web Worker: single block, batch, auto start, pause and stop.</p><div id="module-mining" class="module-body"></div></section><section id="wallets" aria-labelledby="h-wallets" hidden><h2 id="h-wallets">Wallet Lab</h2><p class="muted">Simulated wallets with identifiers only: mature and immature rewards, UTXOs, history and export.</p><div id="module-wallets" class="module-body"></div></section><section id="transactions" aria-labelledby="h-transactions" hidden><h2 id="h-transactions">Transaction Lab</h2><p class="muted">Step-by-step validation of simulated transfers, pending state, confirmation and duplicate-spend attempts.</p><div id="module-transactions" class="module-body"></div></section><section id="explorer" aria-labelledby="h-explorer" hidden><h2 id="h-explorer">Block Explorer</h2><p class="muted">Search by height, block hash, transaction id or simulated wallet identifier.</p><div id="module-explorer" class="module-body"></div></section><section id="network" aria-labelledby="h-network" hidden><h2 id="h-network">Network Lab</h2><p class="muted">Nodes A, B and C with separate state: connect, disconnect, delay, outage, sync and most-work chain selection.</p><div id="module-network" class="module-body"></div></section><section id="consensus" aria-labelledby="h-consensus" hidden><h2 id="h-consensus">Consensus &amp; Security Lab</h2><p class="muted">Attack and boundary scenarios executed live against fresh simulated state.</p><div id="module-consensus" class="module-body"></div></section><section id="testing" aria-labelledby="h-testing" hidden><h2 id="h-testing">Testing &amp; UAT</h2><p class="muted">Automated results attached to this build and the twelve UAT scenarios with owner sign-off status.</p><div id="module-testing" class="module-body"></div></section><section id="release" aria-labelledby="h-release" hidden><h2 id="h-release">Release &amp; Deployment</h2><p class="muted">Version, commit, artifact, environment, promotion and rollback.</p><div id="module-release" class="module-body"></div></section><section id="history" aria-labelledby="h-history" hidden><h2 id="h-history">Session History</h2><p class="muted">Research session log, snapshots, export, validated import and reset.</p><div id="module-history" class="module-body"></div></section></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/images/liorah-logo.svg" alt="" width="32" height="32">LIORAH</a>
+        <p class="footer__tag">The Light of Tomorrow.</p>
+        <p class="muted">Born from a single idea. Built for generations.</p>
+      </div>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul><li><a href="about.html">About</a></li><li><a href="technology.html">Technology</a></li><li><a href="monetary.html">Monetary policy</a></li><li><a href="roadmap.html">Roadmap</a></li></ul>
+      </nav>
+      <nav aria-label="Research">
+        <h2>Research</h2>
+        <ul><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="status.html">Development status</a></li><li><a href="status.html#repository">GitHub</a></li></ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <ul><li><a href="legal.html">Research disclaimer</a></li><li><a href="legal.html#license">MIT license</a></li><li><a href="documentation.html#security-disclosure">Security disclosure</a></li></ul>
+      </nav>
+    </div>
+    <div class="footer__legal">
+      <p>LIORAH is an independent, non-commercial blockchain research initiative. It does not conduct cryptocurrency sales, investment offerings, fundraising, exchange operations or real-money transactions. Experimental coins, if ever created, are solely for technical testing and are not redeemable for money.</p>
+      <p>Software license: MIT, subject to applicable upstream and third-party licenses. Name, symbol and logo are provisional and not registered trademarks. No government endorsement.</p>
+      <p>Copyright © 2026 LIORAH Research Project · Non-commercial research project</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

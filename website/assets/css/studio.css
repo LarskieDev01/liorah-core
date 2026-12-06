@@ -1,0 +1,57 @@
+/* LIORAH Research Studio — module layout. Builds on main.css and components.css tokens. */
+.sim-banner { border: 1px solid var(--gold-600); background: var(--gold-100); border-radius: var(--radius-m); padding: .85rem 1rem; margin-bottom: 1rem; }
+.sim-banner strong { color: var(--gold-500); display: block; letter-spacing: .02em; }
+.studio-bar { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; font-size: .9rem; color: var(--text-300); margin-bottom: .5rem; }
+.studio-status { min-height: 1.5em; font-size: .9rem; color: var(--text-300); margin: 0 0 1rem; }
+.env-badge { display: inline-block; font-weight: 700; font-size: .78rem; letter-spacing: .08em; padding: .15rem .6rem; border-radius: 999px; border: 1px solid currentColor; }
+.env-prod { color: var(--gold-500); }
+.env-uat { color: #8FC1FF; }
+.env-test { color: var(--ok); }
+.env-local, .env-preview { color: var(--text-300); }
+.studio-layout { display: grid; gap: 1.5rem; grid-template-columns: minmax(0, 1fr); }
+.studio-nav { min-width: 0; }
+.studio-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .4rem; overflow-x: auto; padding-bottom: .4rem; }
+.studio-nav a { display: block; white-space: nowrap; padding: .5rem .8rem; border: 1px solid var(--navy-700); border-radius: var(--radius-s); color: var(--text-300); text-decoration: none; font-size: .92rem; }
+.studio-nav a:hover { color: var(--text-100); border-color: var(--navy-600); }
+.studio-nav a[aria-current="page"] { color: var(--navy-950); background: var(--gold-500); border-color: var(--gold-500); }
+.studio-modules { min-width: 0; }
+.studio-modules > section > h2 { margin-top: 0; }
+.module-body { display: grid; gap: 1.25rem; }
+.module-body .card { min-width: 0; }
+.module-body .card h3 { margin-top: 0; }
+.module-body label { display: block; font-size: .9rem; color: var(--text-300); margin: .75rem 0 .3rem; }
+.module-body .btn-row label { margin: 0; }
+.module-body input[type="text"], .module-body input[type="number"], .module-body input[type="search"], .module-body select {
+  width: 100%; max-width: 100%; padding: .55rem .7rem; background: var(--navy-950); color: var(--text-100);
+  border: 1px solid var(--navy-600); border-radius: var(--radius-s); font: inherit; }
+.module-body h3 select { width: auto; display: inline-block; margin-left: .4rem; font-size: .9rem; }
+.module-body p select { width: auto; display: inline-block; }
+.module-body .btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; align-items: center; }
+.module-body .btn-row input, .module-body .btn-row select { flex: 1 1 12rem; width: auto; }
+.module-body button:disabled { opacity: .5; cursor: not-allowed; }
+.btn--small { padding: .25rem .6rem; font-size: .82rem; }
+input.delay { width: 5rem !important; display: inline-block; }
+.badge--fail { color: var(--bad); border-color: var(--bad); }
+.warn { color: var(--warn); }
+.small { font-size: .85rem; }
+.mono, code { font-family: var(--font-mono); }
+.break { word-break: break-all; }
+.linkish { background: none; border: 0; padding: 0; color: var(--gold-500); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font-size: inherit; }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem; font-size: .9rem; }
+.checks li { padding: .4rem .6rem; border-left: 3px solid var(--ok); background: var(--navy-900); }
+.checks li.bad { border-left-color: var(--bad); }
+.checks strong { margin-right: .4rem; }
+.checks li.ok strong { color: var(--ok); }
+.checks li.bad strong { color: var(--bad); }
+.log { font-family: var(--font-mono); font-size: .82rem; max-height: 22rem; overflow-y: auto; padding-left: 1.5rem; margin: 0; }
+.log li { padding: .15rem 0; border-bottom: 1px solid var(--navy-800); }
+.wallet .kv { grid-template-columns: minmax(120px, 45%) 1fr; }
+details summary { cursor: pointer; margin: .75rem 0 .5rem; color: var(--text-300); }
+@media (min-width: 960px) {
+  .studio-layout { grid-template-columns: 220px minmax(0, 1fr); align-items: start; }
+  .studio-nav { position: sticky; top: calc(var(--header-h) + 16px); }
+  .studio-nav ul { flex-direction: column; overflow: visible; }
+}
+.module-body .table-wrap, .module-body .btn-row { position: relative; }
+.module-body .kv dd { font-family: var(--font-sans); word-break: normal; overflow-wrap: anywhere; }
+.module-body .kv dd code { word-break: break-all; }
