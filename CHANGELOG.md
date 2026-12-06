@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] — 2026-12-06 (release readiness)
+### Added
+- `core.yml` (native CI: targeted, full, sanitizers, fuzz), `release-candidate.yml` (internal RC, private artifacts), `scripts/release/sbom.py`, `doc/liorah/RELEASE_PROCESS.md`.
+- Network identity values decided (NETWORK_IDENTITY_SPEC §7, ADR-016), with `contrib/liorah/derive-identity.py`.
+- Classification of the skipped and failed upstream tests; partial second-channel signer-key check; one-page summary for counsel.
+### Fixed
+- `core.yml`: `pipefail` was missing (a failing test was masked in run 47639052360). Routable-address bind tests now use upstream's setup on a dummy interface.
+### Test results
+- CI targeted run 47641016363: 7/7 PASS (rpc_bind ×3, feature_bind_extra, feature_bind_port_externalip, feature_bind_port_discover, interface_zmq).
+- Combined v32.1 functional: 286 passed, 0 failed, 15 skipped.
+
 ## [Unreleased] — 2026-12-03 (Bitcoin Core v32.1 foundation)
 ### Changed
 - PR #2 merged: Bitcoin Core v31.3 baseline with complete history on `main` (b9510b9).

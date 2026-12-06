@@ -1,5 +1,5 @@
 {
-  "lastVerified": "2026-12-03",
+  "lastVerified": "2026-12-06",
   "note": "Manually maintained. No live telemetry. Values change only with supporting evidence.",
   "items": [
     {
@@ -32,7 +32,7 @@
       "value": "Website + upstream baseline",
       "badge": "pass",
       "badgeText": "Pass",
-      "detail": "Website suites pass in GitHub Actions. Unmodified Bitcoin Core v32.1: 376/376 unit tests; 279 functional tests passed, 19 skipped, 3 failed only for lack of IPv6 in the cloud container. No LIORAH blockchain tests exist yet."
+      "detail": "Website suites pass in GitHub Actions. Unmodified Bitcoin Core v32.1: 376/376 unit tests; functional tests 286 passed, 0 failed, 15 skipped (optional components), including bind tests run in GitHub Actions. No LIORAH blockchain tests exist yet."
     },
     {
       "key": "repository",
@@ -69,10 +69,10 @@
     {
       "key": "ci",
       "label": "Continuous integration",
-      "value": "GitHub Actions website workflow",
+      "value": "Website and core node workflows",
       "badge": "pass",
       "badgeText": "Passing",
-      "detail": "Static checks and Browser QA succeeded on main (aee0587, run 46987807967). The upstream Bitcoin Core CI matrix is deliberately disabled in this private repository (ADR-014)."
+      "detail": "Website QA passes on main. The core node workflow builds Bitcoin Core v32.1 and passed its targeted bind and ZMQ tests (run 47641016363). The upstream CI matrix stays disabled (ADR-014)."
     },
     {
       "key": "website",

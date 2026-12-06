@@ -23,7 +23,7 @@ DATA = SITE / "assets" / "data"
 # ---------------------------------------------------------------------------
 # Verified facts (update only with evidence)
 # ---------------------------------------------------------------------------
-LAST_VERIFIED = "2026-12-03"
+LAST_VERIFIED = "2026-12-06"
 LUMI_PER_LIO = 100_000_000
 INITIAL_SUBSIDY = 50 * LUMI_PER_LIO
 HALVING_INTERVAL = 210_000
@@ -126,7 +126,7 @@ STATUS = {
         {"key": "implementation", "label": "Implementation", "value": "No LIORAH blockchain code written", "badge": "not-executed", "badgeText": "Not executed",
          "detail": "Verified, unmodified Bitcoin Core v32.1 is the foundation on main; no Bitcoin Core file is modified. Upstream verification is not LIORAH implementation."},
         {"key": "tests", "label": "Test execution", "value": "Website + upstream baseline", "badge": "pass", "badgeText": "Pass",
-         "detail": "Website suites pass in GitHub Actions. Unmodified Bitcoin Core v32.1: 376/376 unit tests; 279 functional tests passed, 19 skipped, 3 failed only for lack of IPv6 in the cloud container. No LIORAH blockchain tests exist yet."},
+         "detail": "Website suites pass in GitHub Actions. Unmodified Bitcoin Core v32.1: 376/376 unit tests; functional tests 286 passed, 0 failed, 15 skipped (optional components), including bind tests run in GitHub Actions. No LIORAH blockchain tests exist yet."},
         {"key": "repository", "label": "Repository", "value": "LarskieDev01/liorah-core (private)", "badge": "pass", "badgeText": "Pushed",
          "detail": "Website and upstream-history pull requests merged after green CI. main holds the website, documentation and verified Bitcoin Core v32.1 history."},
         {"key": "network", "label": "Experimental network", "value": "None", "badge": "not-executed", "badgeText": "Not executed",
@@ -135,8 +135,8 @@ STATUS = {
          "detail": "Experimental blockchain work is conditional on legal scope clarification; a request for counsel is drafted."},
         {"key": "release", "label": "Research release", "value": "None", "badge": "not-executed", "badgeText": "Not executed",
          "detail": "No software is distributed. Public release requires separate approval."},
-        {"key": "ci", "label": "Continuous integration", "value": "GitHub Actions website workflow", "badge": "pass", "badgeText": "Passing",
-         "detail": "Static checks and Browser QA succeeded on main (aee0587, run 46987807967). The upstream Bitcoin Core CI matrix is deliberately disabled in this private repository (ADR-014)."},
+        {"key": "ci", "label": "Continuous integration", "value": "Website and core node workflows", "badge": "pass", "badgeText": "Passing",
+         "detail": "Website QA passes on main. The core node workflow builds Bitcoin Core v32.1 and passed its targeted bind and ZMQ tests (run 47641016363). The upstream CI matrix stays disabled (ADR-014)."},
         {"key": "website", "label": "Website", "value": "Cloud prototype, private preview only", "badge": "progress", "badgeText": "Prototype",
          "detail": "Private preview only; not deployed publicly. Public hosting requires publication and legal clearance."},
     ],
