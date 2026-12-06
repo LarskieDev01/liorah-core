@@ -42,46 +42,75 @@ LIORAH design. SIMULATION ONLY. NO MONETARY VALUE. NOT A LIVE CRYPTOCURRENCY NET
 independent of LIORAH Core v0.1.0 Research Edition, which is not implemented (legal gate LIO-009 open).
 
 ### Hosting (ADR-017)
-| Environment | Vercel project | URL (owner login required) | Deployment (2026-12-06) |
+| Environment | Vercel project | URL (owner login required) | Current deployment (2026-12-06) |
 |---|---|---|---|
-| TEST | `liorah-studio-test` | https://liorah-studio-test.vercel.app/ | `dpl_H5126CakFS6c1m2wW4awBM8WiEBw` |
-| UAT | `liorah-studio-uat` | https://liorah-studio-uat.vercel.app/ | `dpl_9NU5AKQdabMpoHrbKDZhpXNkp8Zi` |
-| PROD | `liorah-studio` | https://liorah-studio.vercel.app/ | `dpl_E44gCXkqRbUSPF7ncHqUKTsiw58n` |
+| TEST | `liorah-studio-test` | https://liorah-studio-test.vercel.app/ | `dpl_C3CcxD67wSXEPuXKVJ7QawXhx3yJ` |
+| UAT | `liorah-studio-uat` | https://liorah-studio-uat.vercel.app/ | `dpl_C1GYRkYJo8CJ96EEFzxRXtJM5LM7` |
+| PROD | `liorah-studio` | https://liorah-studio.vercel.app/ | `dpl_4jbJ872U7EqRyWEJAfPdfqjqLBHG` |
+
+Previous release-candidate deployments (commit `77f43e7`, kept for rollback): TEST `dpl_H5126CakFS6c1m2wW4awBM8WiEBw`,
+UAT `dpl_9NU5AKQdabMpoHrbKDZhpXNkp8Zi`, PROD `dpl_E44gCXkqRbUSPF7ncHqUKTsiw58n`.
 
 - Provider: Vercel (Hobby plan, no paid features). Each project: Deployment Protection **All Deployments** with
   **Vercel Authentication** (only members of the owner's Vercel account can open any URL, including generated
   `*-<hash>-*.vercel.app` URLs and `*-jmendz01s-projects.vercel.app` aliases). Projects are **not** linked to Git:
-  nothing deploys on push.
-- One artifact for all environments: source commit `77f43e7fdf2c86ae59bc58ccf5d8661f2e52ef4c`, artifact sha256 `0edf4f69cf9924f1a68120ef8095b290bc463d861ae3a6c06d5d96a8f23c4b8c`
+  nothing deploys on push. No Cloudflare deployment is used for LIORAH.
+- Released artifact (all environments): source commit `c0dffc93aae251d8243e99eb081ad69390a878da`, artifact sha256 `1d4e055a1dc05bbe21d4d7cfcbef3fb9ca37348642b68dd669d086c2808727ef`
   (hash over all files except `assets/data/build-info.json` and `assets/data/environment.json`).
   `environment.json` (TEST/UAT/PROD) is the only per-environment file; storage namespaces are `liorah-studio:test|uat|prod`.
-- Automated checks use per-project "Protection Bypass for Automation" secrets (sent as a request header, never in
-  the artifact, never in the repository).
+- Automated checks use per-project "Protection Bypass for Automation" secrets, sent only as a request header to their
+  own project; never in the artifact or the repository.
 
-### Pipeline
-`website.yml` (every website change): build, links/secret/claims scan, html-validate, engine tests, browser QA,
-a11y, studio UAT. `studio-deploy.yml` (manual only): `test` = test + package; `uat`/`prod` = promote the artifact
-of a previous run (refuses a project without All Deployments protection), then `tests/studio/remote-smoke.js`;
-`rollback` = re-point the PROD alias. It needs GitHub environment secrets `VERCEL_TOKEN`, `VERCEL_ORG_ID`,
-`VERCEL_AUTOMATION_BYPASS_SECRET` (environments `studio-test|uat|prod`); until the owner adds them, deployment
-is done from the agent session with the same scripts.
+### Pipeline (`studio-deploy.yml`, manual only)
+| Target | What it does | Gate |
+|---|---|---|
+| `test` | Static checks, html-validate, engine, browser, a11y and studio UAT tests; packages `studio-dist` once; deploys to TEST; smoke test | All tests pass |
+| `uat` / `prod` | Downloads `studio-dist` from `artifact_run_id`, verifies the artifact hash, deploys, smoke test | Source run must be a successful `studio-deploy` run; project must have All Deployments protection; `studio-prod` should require owner approval |
+| `rollback` | Re-points `liorah-studio.vercel.app` to `rollback_deployment_id` | `studio-prod` environment |
+
+CI status (2026-12-06, run 47692341002 on `c0dffc9`): build, tests and packaging **PASS**; deploy step **BLOCKED**:
+the GitHub environments have no Vercel secrets (the agent proxy cannot write GitHub secrets or environments). Until the
+owner adds them, deployments are made from the agent session with the same artifact, script and smoke test.
+
+Owner setup (GitHub → repository Settings → Environments → create `studio-test`, `studio-uat`, `studio-prod`;
+for `studio-prod` add yourself as required reviewer; add the secrets below to each environment):
+
+| Secret | Value from | Environments |
+|---|---|---|
+| `VERCEL_TOKEN` | vercel.com → Account Settings → Tokens → Create (scope: your account, set an expiry) | all three |
+| `VERCEL_ORG_ID` | vercel.com → Account Settings → General → "Vercel ID" | all three |
+| `VERCEL_AUTOMATION_BYPASS_SECRET` | Vercel → project → Settings → Deployment Protection → Protection Bypass for Automation (copy the secret of `liorah-studio-test`, `liorah-studio-uat`, `liorah-studio` respectively) | one per environment, each its own project's secret |
 
 ### Rollback
 Re-point the production alias to an earlier READY deployment of project `liorah-studio`:
 `POST https://api.vercel.com/v2/deployments/<dpl_id>/aliases {"alias":"liorah-studio.vercel.app"}`
 (or `studio-deploy.yml` with target `rollback`, or the Vercel dashboard "Instant Rollback"). Then rerun the smoke test.
+Drill (2026-12-06, TEST): alias moved to `dpl_H5126…` → smoke PASS against commit `77f43e7`; moved back to `dpl_C3CcxD67wSXEPuXKVJ7QawXhx3yJ` →
+smoke PASS against `c0dffc9`. Edge caches converge within seconds; 10/10 sampled requests per environment then served
+`c0dffc9`.
 
-### Verification evidence (2026-12-06, commit `77f43e7`)
-- Local: engine/consensus 15/15, website browser QA 115/115, a11y 22/22, studio UAT 40/40, html-validate PASS, scan PASS.
-- Remote smoke (anonymous blocked + authorized routes, version, commit, environment, no sensitive files/credentials/RPC):
-  TEST 25/25, UAT 25/25, PROD 25/25.
-- Remote UAT suite against the deployed UAT host (TEST as isolation peer): 39/39.
-- Anonymous GET of `/`, `/studio.html`, `/assets/data/build-info.json` on all 9 production aliases and generated
-  URLs: 302 to Vercel login (27/27).
-- Owner UAT sign-off: NOT EXECUTED (pending the owner; automated evidence is not human sign-off).
+### Credential rotation
+- Vercel token: create a new token, update `VERCEL_TOKEN` in the three GitHub environments and the agent environment's
+  network secret for `api.vercel.com` (claude.ai environment settings), then delete the old token in Vercel.
+- Bypass secrets: Vercel → project → Deployment Protection → Protection Bypass for Automation → regenerate/revoke,
+  then update `VERCEL_AUTOMATION_BYPASS_SECRET` in that project's GitHub environment. A bypass secret gives read
+  access to one project only; revoke it immediately if exposed.
+- Rotate at least on every personnel or device change and after any suspected exposure.
+
+### Verification evidence (2026-12-06, commit `c0dffc9`)
+- Local: engine/consensus 15/15, website browser QA 115/115, a11y 22/22, studio UAT 42/42, html-validate PASS, scan PASS.
+- CI `website.yml` run 47692342622: PASS; `studio-deploy` test job (run 47692341002): PASS.
+- Remote smoke (anonymous blocked, authorized routes, version 1.0.0, commit, environment metadata, no sensitive
+  files, no credentials in assets, no RPC/wallet-connect/payment features): TEST 25/25, UAT 25/25, PROD 25/25.
+- Remote UAT suite on the deployed hosts: UAT 42/42 (peers TEST, PROD), PROD 42/42 (peers TEST, UAT).
+- Anonymous GET of 5 paths on 12 hosts (3 main, 3 team aliases, 6 generated deployment URLs): 60/60 redirected to
+  Vercel login.
+- Owner UAT checklist: Studio → Testing & UAT → "Owner UAT checklist" (12 checks with expected outcomes).
+  Owner sign-off: NOT EXECUTED (only the owner can record it in PROJECT_STATUS.md).
 
 ### Limitations and cost
 - Sessions live in the browser (IndexedDB) and do not sync between devices; export/import moves them.
 - The three nodes are logical models in one browser tab; they prove nothing about real P2P behaviour or decentralization.
 - Mining is bounded demonstration hashing at an educational target in a Web Worker; it is not a hashrate.
+- After a deployment or rollback, the edge may serve the previous version for a few seconds.
 - Cost: Vercel Hobby, $0; static files only (no functions). Hobby is for non-commercial use, which matches this project.

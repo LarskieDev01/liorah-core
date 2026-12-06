@@ -136,7 +136,8 @@ Upstream Python functional suite on the same unmodified build. Regtest only: iso
 | Suite | Run | Duration | Result |
 |---|---|---|---|
 | full (GCC Release) | 47667745945 | 61 min | PASS: unit 376/0/0; functional 285 passed, 0 failed, 17 skipped |
-| sanitizers (clang, ASan+UBSan, Debug) | 47667748109 | 85 min | Unit 376/0/0 PASS. Functional 280 passed, 3 failed, 18 skipped: `feature_fee_estimation`, `wallet_importdescriptors`, `wallet_taproot` hit the default 30 s RPC timeout (`generatetoaddress`, `sendall`); no ASan/UBSan/LSan report in the log. Classified as environment timeouts; `core.yml` now uses `--timeout-factor=4` for this suite (not re-run). |
+| sanitizers (clang, ASan+UBSan, Debug) | 47667748109 | 85 min | Unit 376/0/0 PASS. Functional 280 passed, 3 failed, 18 skipped: `feature_fee_estimation`, `wallet_importdescriptors`, `wallet_taproot` hit the default 30 s RPC timeout (`generatetoaddress`, `sendall`); no ASan/UBSan/LSan report in the log. Classified as environment timeouts; `core.yml` now uses `--timeout-factor=4` for this suite. |
+| sanitizers, targeted re-run of the 3 tests (timeout factor 4) | 47692169191 (source `3be1369`, tree = v32.1 + CI change only) | 32 min | **PASS** 3/3: feature_fee_estimation 724 s, wallet_importdescriptors 247 s, wallet_taproot 492 s; no ASan/UBSan/LSan report |
 | fuzz (libFuzzer+ASan+UBSan) | 47667750374 | 68 min | PASS: 237/237 targets, empty-corpus smoke (`--empty_min_time=10`); no qa-assets fuzz corpus used |
 
 Limitations: GUI not built; fuzzing is a short smoke run, not a fuzzing campaign; these suites test unmodified

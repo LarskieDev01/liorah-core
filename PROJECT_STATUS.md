@@ -24,9 +24,15 @@
 | Product | Status |
 |---|---|
 | Research Studio website (informational pages) | PASS, deployed privately (TEST/UAT/PROD on Vercel) |
-| Research Studio simulation application v1.0.0 | PASS (automated); owner UAT sign-off pending |
+| Research Studio simulation application v1.0.0 | PASS (automated: local 42/42, remote UAT 42/42 on UAT and PROD, smoke 25/25 ×3, anonymous 60/60); owner UAT sign-off: NOT EXECUTED |
+| Research Studio GitHub deploy automation | build/test PASS in CI; deploy BLOCKED until owner adds GitHub environment secrets |
 | LIORAH Core v0.1.0 Research Edition (native protocol) | NOT IMPLEMENTED; LIO-013.04 BLOCKED by legal gate LIO-009 |
 | Mainnet readiness | NOT APPLICABLE (no network authorized) |
+
+## Owner UAT sign-off (to be filled in by the owner only)
+| Check | Result | Date |
+|---|---|---|
+| Owner UAT checklist (Studio → Testing & UAT), 12 checks | NOT EXECUTED | — |
 
 ## Outstanding documentation requirements
 1. Import the complete owner-approved manuscripts LIO-001 to LIO-013 into `doc/liorah/`. The current files are clearly labelled **summaries**.
