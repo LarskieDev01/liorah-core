@@ -60,11 +60,16 @@ Last results (v32.1, unmodified):
 - Website: all PASS.
 - Not executed: CI full, sanitizer and fuzz suites.
 
+## LIORAH Research Studio v1.0.0 (deployed privately, 2026-12-06)
+- PROD https://liorah-studio.vercel.app/ · UAT https://liorah-studio-uat.vercel.app/ · TEST https://liorah-studio-test.vercel.app/ (Vercel login required).
+- Release commit `77f43e7`, PROD deployment `dpl_E44gCXkqRbUSPF7ncHqUKTsiw58n`. Configuration, rollback, evidence: `doc/liorah/RELEASE_PROCESS.md` (Research Studio section), ADR-017.
+- Redeploy from a session: build, `python3 scripts/studio/package.py --out dist --commit <sha> ...`, write `assets/data/environment.json`, `vercel deploy --prod` with the project id; then `tests/studio/remote-smoke.js`.
+
 ## Known defects and limitations
 - The agent container has no IPv6, so bind tests must run in CI (they pass there).
 - 15 functional tests skipped by design (USDT, previous Bitcoin releases, bench, chainstate, GUI).
 - The IANA port registry was unreachable, so the port check is NOT EXECUTED.
-- A Cloudflare Workers & Pages GitHub app is attached to the repository (queued check suites, no runs). It must not deploy anything; the owner should confirm or remove it.
+- A Cloudflare Workers & Pages GitHub app is attached to the repository (check suites stay `queued`, never run, so no Cloudflare build exists). LIORAH does not use it (ADR-017); the owner can remove its access to `liorah-core` in GitHub Settings → Applications without affecting the portfolio.
 - CVE-2026-117346 remains unfixed upstream for 32-bit systems and FAT32 block storage.
 - Signer keys: partial second-channel check only (keyserver + trusted-keys, 7/8 good with keyserver copies); no full out-of-band certification.
 - LIO-001..013 manuscripts are not imported; the whitepaper is a generated draft awaiting the approved LIO-011.

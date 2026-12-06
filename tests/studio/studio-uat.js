@@ -172,7 +172,7 @@ function record(name, ok, info, uatNo) {
     await go(page, 'history');
     const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="export"]')]);
     const exported = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
-    record('export: versioned session file with label and no credentials', exported.format === 'liorah-studio-session' && exported.version === 1 && exported.environment === 'TEST' && !/password|secret|token|privkey|mnemonic/i.test(JSON.stringify(exported)));
+    record('export: versioned session file with label and no credentials', exported.format === 'liorah-studio-session' && exported.version === 1 && exported.environment === PRIMARY && !/password|secret|token|privkey|mnemonic/i.test(JSON.stringify(exported)));
 
     // a11y per module (axe). axe is injected as an inline script, which the production CSP blocks,
     // so the audit uses a separate context with CSP bypass; all other checks run under the CSP.

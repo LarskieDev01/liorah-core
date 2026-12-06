@@ -92,3 +92,10 @@ The values for the research network, research regtest and the production placeho
 - The earlier 19444/19443 proposal is withdrawn (Litecoin regtest). This closes ADR-006.
 - Monetary parameters are unchanged on every LIORAH chain. Only the research regtest uses accelerated PoW, and it is documented as test-only.
 - Implementation remains gated on LIO-009.
+
+## ADR-017 Research Studio hosting on Vercel, project per environment (2026-12-06, agent; owner preferred Vercel)
+Vercel documentation (checked 2026-12-06) states that Deployment Protection for All Deployments, Vercel
+Authentication and Protection Bypass for Automation are available on all plans. Cloudflare Pages + Access protects
+preview URLs by default but needs separate configuration for the production `pages.dev` domain, and would sit next
+to the owner's Cloudflare portfolio. Decision: three private Vercel projects (TEST, UAT, PROD), not Git-linked,
+deployed from one verified artifact; the Cloudflare Workers & Pages GitHub app is not used for LIORAH.

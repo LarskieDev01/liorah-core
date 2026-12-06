@@ -38,11 +38,19 @@ Keep port 8080 **Private**: never set it to Public. Stop the codespace when you'
 
 The `website/` folder is plain static HTML. It also works from any static file server, with no build step.
 
+## LIORAH Research Studio v1.0.0 (private)
+Interactive, non-monetary simulation (simulator, mining, wallet, transaction, explorer, network and consensus labs),
+hosted privately on Vercel; owner login required: PROD https://liorah-studio.vercel.app/ (TEST and UAT in
+`doc/liorah/RELEASE_PROCESS.md`). SIMULATION ONLY. NO MONETARY VALUE. NOT A LIVE CRYPTOCURRENCY NETWORK.
+Open `studio.html`; sessions are kept per browser and environment (export/import to move them).
+
 ## Run the checks
 
 ```bash
 python3 scripts/build-website.py     # regenerate pages + JSON (deterministic)
-python3 scripts/check-website.py     # links, anchors, assets, metadata, secrets, claims
+python3 scripts/check-website.py
+node --test tests/sim/engine.test.js
+node tests/studio/studio-uat.js     # links, anchors, assets, metadata, secrets, claims
 npm install --no-save playwright@1.63.0 && npx playwright install chromium
 node tests/website/browser-test.js   # 3 viewports × 10 pages + behaviour checks
 ```

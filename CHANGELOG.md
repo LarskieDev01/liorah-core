@@ -1,5 +1,14 @@
 # Changelog
 
+## [studio-v1.0.0] — 2026-12-06 (LIORAH Research Studio, website application)
+### Added
+- `website/studio.html` with dashboard, blockchain simulator, mining, wallet, transaction, explorer, network and consensus labs, testing/UAT, release status and session history; BigInt engine (`assets/js/sim/engine.js`), Web Worker mining, IndexedDB sessions per environment, versioned export/import.
+- Tests: `tests/sim/engine.test.js`, `tests/studio/studio-uat.js` (local and remote mode), `tests/studio/remote-smoke.js`; `studio-deploy.yml`; `scripts/studio/package.py`.
+- Private hosting on Vercel, three projects with All Deployments protection (ADR-017).
+### Test results
+- 15/15 engine, 115/115 browser, 22/22 a11y, 40/40 studio UAT (local); remote UAT 39/39; smoke TEST/UAT/PROD 25/25 each; anonymous alias checks 27/27.
+- Release commit 77f43e7; PROD deployment dpl_E44gCXkqRbUSPF7ncHqUKTsiw58n. Tag not created (proxy refuses tag pushes).
+
 ## [Unreleased] — 2026-12-06 (release readiness)
 ### Added
 - `core.yml` (native CI: targeted, full, sanitizers, fuzz), `release-candidate.yml` (internal RC, private artifacts), `scripts/release/sbom.py`, `doc/liorah/RELEASE_PROCESS.md`.
