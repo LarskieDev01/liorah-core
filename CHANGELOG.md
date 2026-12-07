@@ -1,5 +1,14 @@
 # Changelog
 
+## [lab-v1.1.0] — 2026-12-07 (permanent identity)
+### Changed
+- Research Studio renamed **Liorah Lab** (`lab.html`, v1.1.0); website title "LIORAH — Peer-to-Peer Digital Currency Research"; primary navigation simplified (ADR-018).
+### Added
+- Download page (no native release exists) and Source Code page; `scripts/studio/deploy.sh` (fail-closed promotion, skip unchanged artifacts, bounded retries and propagation wait).
+- Domain availability and price check; preliminary naming-conflict notes (ADR-018).
+### Results
+- Local 15/15, 142/142, 28/28, 42/42; deployed dpl_GBrSHK4xyw8F3ve2MHicPyYBPciK, dpl_2QCRiYby5EPEWE9XBQiVrCEwss5p, dpl_HeqHwhzUpvf5tgNrdnfza7Z3vUMD; smoke 28/28 ×3; remote UAT PROD 42/42; anonymous 30/30.
+
 ## [studio-v1.0.0 final] — 2026-12-06 (stabilization)
 ### Added
 - Owner UAT checklist (12 checks with expected outcomes) in Testing & UAT; UAT suite checks wallet creation and the checklist (42 checks).

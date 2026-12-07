@@ -1,4 +1,4 @@
-# LIORAH — The Light of Tomorrow
+# LIORAH — Peer-to-Peer Digital Currency Research
 
 > Born from a single idea. Built for generations.
 
@@ -38,11 +38,11 @@ Keep port 8080 **Private**: never set it to Public. Stop the codespace when you'
 
 The `website/` folder is plain static HTML. It also works from any static file server, with no build step.
 
-## LIORAH Research Studio v1.0.0 (private)
-Interactive, non-monetary simulation (simulator, mining, wallet, transaction, explorer, network and consensus labs),
-hosted privately on Vercel; owner login required: PROD https://liorah-studio.vercel.app/ (TEST and UAT in
-`doc/liorah/RELEASE_PROCESS.md`). SIMULATION ONLY. NO MONETARY VALUE. NOT A LIVE CRYPTOCURRENCY NETWORK.
-Open `studio.html`; sessions are kept per browser and environment (export/import to move them).
+## Liorah Lab (private)
+Liorah Lab (`website/lab.html`, v1.1.0; formerly LIORAH Research Studio) is a non-monetary browser simulation of the
+proposed rules: simulator, mining, wallet, transaction, explorer, network and consensus labs. Private on Vercel,
+owner login required: PROD https://liorah-studio.vercel.app/ (TEST and UAT in `doc/liorah/RELEASE_PROCESS.md`).
+SIMULATION ONLY. NO MONETARY VALUE. NOT A LIVE CRYPTOCURRENCY NETWORK. Native Liorah Core is not released.
 
 ## Run the checks
 

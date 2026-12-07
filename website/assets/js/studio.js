@@ -1,4 +1,4 @@
-/* LIORAH Research Studio v1.0.0 — user interface.
+/* Liorah Lab (formerly LIORAH Research Studio) — user interface.
    SIMULATION ONLY. NO MONETARY VALUE. NOT A LIVE CRYPTOCURRENCY NETWORK.
    No network calls other than reading same-origin JSON metadata. No wallets, keys,
    seed phrases, payments, exchange or external wallet connections. */
@@ -29,7 +29,7 @@
   // Deployment metadata (assets/data/environment.json, written per environment at deploy time) takes
   // precedence; the hostname is the fallback for local runs and aliases.
   let ENV = detectEnv();
-  let build = { version: '1.0.0', commit: null, builtAt: null, artifact: null, tests: null, uat: null, provider: null };
+  let build = { version: '1.1.0', commit: null, builtAt: null, artifact: null, tests: null, uat: null, provider: null };
 
   // ------------------------------------------------------------ persistence (IndexedDB, per environment)
   const Store = {
@@ -155,11 +155,11 @@
     const tests = build.tests ? `${esc(build.tests.summary)} ${badge(build.tests.status)}` : `${badge('NOT EXECUTED')} <span class="muted">no CI results attached to this build</span>`;
     return `<div class="grid grid--2">
       <article class="card"><h3>Environment</h3>${kv([['Environment', `<span class="env-badge env-${ENV.toLowerCase()}">${ENV}</span>`], ['Storage namespace', `<code>${esc(Store.name)}</code>`], ['Hosting', esc(build.provider || 'Not recorded in this build')]])}</article>
-      <article class="card"><h3>Build</h3>${kv([['Studio version', 'v' + esc(build.version)], ['Commit', build.commit ? `<code>${esc(build.commit.slice(0, 12))}</code>` : '<span class="pending">Not generated (source build)</span>'], ['Deployed / built', build.builtAt ? esc(build.builtAt) : '<span class="pending">Not generated</span>'], ['Engine', 'v' + S.ENGINE_VERSION]])}</article>
+      <article class="card"><h3>Build</h3>${kv([['Lab version', 'v' + esc(build.version)], ['Commit', build.commit ? `<code>${esc(build.commit.slice(0, 12))}</code>` : '<span class="pending">Not generated (source build)</span>'], ['Deployed / built', build.builtAt ? esc(build.builtAt) : '<span class="pending">Not generated</span>'], ['Engine', 'v' + S.ENGINE_VERSION]])}</article>
       <article class="card"><h3>Simulation</h3>${kv([['Mode', esc(sim.params.label)], ['Height (node A)', String(n.height)], ['Transactions', String(s.txCount)], ['Spendable issued', lio(s.utxoTotal)], ['Scheduled to height', lio(s.scheduledSpendable) + ' <span class="muted">+ 50 LIO unspendable simulated genesis</span>'], ['Conservation', badge(s.conserved && s.withinSchedule ? 'PASS' : 'FAIL')]])}</article>
       <article class="card"><h3>Nodes</h3>${table(['Node', 'Status', 'Height', 'Tip', 'Mempool'], NODES.map((x) => { const d = sim.nodes[x]; return [x, d.online ? 'online' : '<span class="warn">outage</span>', String(d.height), `<code>${short(d.tip)}</code>`, String(d.mempool.size)]; }), '')}<p>${sim.network.converged() ? badge('PASS') + ' online nodes agree on the tip' : '<span class="warn">Nodes disagree on the tip — sync or deliver messages</span>'}</p></article>
       <article class="card"><h3>Verification</h3>${kv([['Consensus &amp; Security Lab', lab], ['Automated tests (CI)', tests], ['Owner UAT sign-off', badge('NOT RECORDED')]])}</article>
-      <article class="card"><h3>Release</h3>${kv([['Product', 'LIORAH Research Studio v' + esc(build.version)], ['Separate from', 'LIORAH Core v0.1.0 Research Edition (not released)'], ['Release status', esc(build.release || 'Not recorded in this build')]])}</article>
+      <article class="card"><h3>Release</h3>${kv([['Product', 'Liorah Lab v' + esc(build.version)], ['Separate from', 'LIORAH Core v0.1.0 Research Edition (not released)'], ['Release status', esc(build.release || 'Not recorded in this build')]])}</article>
     </div>`;
   };
 
@@ -282,7 +282,7 @@
     'Refresh keeps the session', 'Mobile works', 'TEST/UAT/PROD metadata and storage are separated'];
   // Owner UAT checklist: steps and expected outcomes match the automated suite (tests/studio/studio-uat.js).
   const OWNER_UAT = [
-    ['Owner login', 'Open the PROD URL in a signed-out browser, then sign in with your Vercel account.', 'Signed out: Vercel login page, no LIORAH content. Signed in: Research Studio loads with the PROD badge.'],
+    ['Owner login', 'Open the PROD URL in a signed-out browser, then sign in with your Vercel account.', 'Signed out: Vercel login page, no LIORAH content. Signed in: Liorah Lab loads with the PROD badge.'],
     ['Dashboard', 'Open Dashboard.', 'Version 1.0.0, environment PROD, source commit and build time shown; simulated height 0 on a clean session; the simulation label is visible.'],
     ['Block generation', 'Mining Lab: set batch to 100, choose "Mine batch".', 'Height 100 on nodes A, B and C; each block shows previous hash, Merkle root, nonce and target.'],
     ['Coinbase maturity', 'Wallet Lab after 100 blocks.', 'Wallet A: spendable 50.00000000 LIO, immature 4950.00000000 LIO (a reward matures after 100 blocks).'],
@@ -305,7 +305,7 @@
       <p class="muted small">Every expected outcome is also checked automatically. Record your own result (PASS or FAIL per check, with date) in PROJECT_STATUS.md; this page cannot record approval.</p></article>`;
   };
 
-  R.release = () => `<div class="grid grid--2"><article class="card"><h3>LIORAH Research Studio</h3>${kv([['Version', 'v' + esc(build.version)], ['Environment', `<span class="env-badge env-${ENV.toLowerCase()}">${ENV}</span>`], ['Commit', build.commit ? `<code>${esc(build.commit)}</code>` : '<span class="pending">Not generated</span>'], ['Artifact SHA-256', build.artifact ? `<code class="break">${esc(build.artifact)}</code>` : '<span class="pending">Not generated</span>'], ['Built', esc(build.builtAt || 'Not generated')], ['Hosting', esc(build.provider || 'Not recorded')], ['Release status', esc(build.release || 'Not recorded')]])}</article>
+  R.release = () => `<div class="grid grid--2"><article class="card"><h3>Liorah Lab</h3>${kv([['Version', 'v' + esc(build.version)], ['Environment', `<span class="env-badge env-${ENV.toLowerCase()}">${ENV}</span>`], ['Commit', build.commit ? `<code>${esc(build.commit)}</code>` : '<span class="pending">Not generated</span>'], ['Artifact SHA-256', build.artifact ? `<code class="break">${esc(build.artifact)}</code>` : '<span class="pending">Not generated</span>'], ['Built', esc(build.builtAt || 'Not generated')], ['Hosting', esc(build.provider || 'Not recorded')], ['Release status', esc(build.release || 'Not recorded')]])}</article>
     <article class="card"><h3>Promotion and rollback</h3><ol><li>One artifact is built and tested once.</li><li>The same artifact is deployed to TEST, then UAT, then promoted to PROD.</li><li>Rollback re-activates the previous production deployment (see doc/liorah/RELEASE_PROCESS.md).</li></ol>
     <p>LIORAH Core v0.1.0 Research Edition is a separate product and is <strong>not released</strong>; its native protocol work is gated (LIO-009).</p></article></div>`;
 
@@ -381,7 +381,7 @@
       case 'save': persist(); return;
       case 'snapshot': await Store.addSnapshot({ savedAt: new Date().toISOString(), height: sim.nodes.A.height, session: S.exportSession(sim, ENV) }); sim.record('snapshot', 'Snapshot saved'); return changed('Snapshot saved.');
       case 'export': return download(`liorah-studio-session-${ENV.toLowerCase()}.json`, S.exportSession(sim, ENV));
-      case 'wipe': if (!confirm('Delete all Research Studio data stored in this browser for ' + ENV + '?')) return; await Store.clearAll(); newSim({}); return changed('Stored data deleted; a clean simulation was started.');
+      case 'wipe': if (!confirm('Delete all Liorah Lab data stored in this browser for ' + ENV + '?')) return; await Store.clearAll(); newSim({}); return changed('Stored data deleted; a clean simulation was started.');
     }
   });
   document.addEventListener('submit', (ev) => {

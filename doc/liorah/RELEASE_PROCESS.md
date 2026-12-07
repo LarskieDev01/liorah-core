@@ -35,19 +35,21 @@ Not claimed. Reproducibility is demonstrated only when at least two independent 
 - No key exists yet. Creating keys is an owner action.
 
 
-## LIORAH Research Studio v1.0.0 (website application; separate from LIORAH Core)
+## Liorah Lab (website application; v1.0.0 released as "LIORAH Research Studio"; separate from Liorah Core)
 
 The Research Studio (`website/studio.html`) is a private, browser-only, non-monetary simulation of the approved
 LIORAH design. SIMULATION ONLY. NO MONETARY VALUE. NOT A LIVE CRYPTOCURRENCY NETWORK. Its release status is
 independent of LIORAH Core v0.1.0 Research Edition, which is not implemented (legal gate LIO-009 open).
 
 ### Hosting (ADR-017)
-| Environment | Vercel project | URL (owner login required) | Current deployment (2026-12-06) |
+| Environment | Vercel project | URL (owner login required) | Current deployment (2026-12-07, Liorah Lab v1.1.0) |
 |---|---|---|---|
-| TEST | `liorah-studio-test` | https://liorah-studio-test.vercel.app/ | `dpl_C3CcxD67wSXEPuXKVJ7QawXhx3yJ` |
-| UAT | `liorah-studio-uat` | https://liorah-studio-uat.vercel.app/ | `dpl_C1GYRkYJo8CJ96EEFzxRXtJM5LM7` |
-| PROD | `liorah-studio` | https://liorah-studio.vercel.app/ | `dpl_4jbJ872U7EqRyWEJAfPdfqjqLBHG` |
+| TEST | `liorah-studio-test` | https://liorah-studio-test.vercel.app/ | `dpl_GBrSHK4xyw8F3ve2MHicPyYBPciK` |
+| UAT | `liorah-studio-uat` | https://liorah-studio-uat.vercel.app/ | `dpl_2QCRiYby5EPEWE9XBQiVrCEwss5p` |
+| PROD | `liorah-studio` | https://liorah-studio.vercel.app/ | `dpl_HeqHwhzUpvf5tgNrdnfza7Z3vUMD` |
 
+Released artifact v1.1.0: commit `3083a66e6ee48f300a485de5f00c07f9fd717265`, sha256 `f21d8f838e6a961b959c258e596718c71f3b038573409c20ab2e48cfa4b6a08a`. Rollback targets: v1.0.0 (`c0dffc9`) TEST
+`dpl_C3CcxD67wSXEPuXKVJ7QawXhx3yJ`, UAT `dpl_C1GYRkYJo8CJ96EEFzxRXtJM5LM7`, PROD `dpl_4jbJ872U7EqRyWEJAfPdfqjqLBHG`.
 Previous release-candidate deployments (commit `77f43e7`, kept for rollback): TEST `dpl_H5126CakFS6c1m2wW4awBM8WiEBw`,
 UAT `dpl_9NU5AKQdabMpoHrbKDZhpXNkp8Zi`, PROD `dpl_E44gCXkqRbUSPF7ncHqUKTsiw58n`.
 
@@ -60,6 +62,13 @@ UAT `dpl_9NU5AKQdabMpoHrbKDZhpXNkp8Zi`, PROD `dpl_E44gCXkqRbUSPF7ncHqUKTsiw58n`.
   `environment.json` (TEST/UAT/PROD) is the only per-environment file; storage namespaces are `liorah-studio:test|uat|prod`.
 - Automated checks use per-project "Protection Bypass for Automation" secrets, sent only as a request header to their
   own project; never in the artifact or the repository.
+
+### Deployment script (`scripts/studio/deploy.sh`, used by CI and agent sessions)
+Fails closed: recomputes the artifact hash, refuses a project without All Deployments protection, skips the upload
+when the environment already serves the same artifact, retries the upload at most 3 times, then runs the smoke test,
+which waits up to 180 s for the new commit and retries each route at most 3 times (edge propagation). Any failure
+exits non-zero and stops promotion (TEST → UAT → PROD). 2026-12-07: the PROD smoke caught a propagation 404 and
+stopped; after the retry change, all three environments pass 28/28.
 
 ### Pipeline (`studio-deploy.yml`, manual only)
 | Target | What it does | Gate |
@@ -96,6 +105,13 @@ smoke PASS against `c0dffc9`. Edge caches converge within seconds; 10/10 sampled
   then update `VERCEL_AUTOMATION_BYPASS_SECRET` in that project's GitHub environment. A bypass secret gives read
   access to one project only; revoke it immediately if exposed.
 - Rotate at least on every personnel or device change and after any suspected exposure.
+
+### Verification evidence (2026-12-07, Liorah Lab v1.1.0, commit `3083a66`)
+- Local: engine 15/15, website browser QA 142/142, a11y 28/28, Liorah Lab UAT 42/42, html-validate PASS, scan PASS.
+- Smoke 28/28 on TEST, UAT and PROD; remote UAT on PROD 42/42; anonymous 30/30 blocked (5 paths × main and team
+  aliases). Generated URLs of the new deployments were not probed directly (network allowlist); protection is the
+  project-level All Deployments setting, verified on 6 earlier generated URLs.
+- Owner UAT sign-off: NOT EXECUTED.
 
 ### Verification evidence (2026-12-06, commit `c0dffc9`)
 - Local: engine/consensus 15/15, website browser QA 115/115, a11y 22/22, studio UAT 42/42, html-validate PASS, scan PASS.

@@ -45,7 +45,7 @@ function record(name, ok, info, uatNo) {
   const PRIMARY = REMOTE ? process.env.STUDIO_PRIMARY : 'TEST';
   const OTHERS = ['TEST', 'UAT', 'PROD'].filter((e) => e !== PRIMARY && (!REMOTE || process.env['STUDIO_URL_' + e]));
   const local = { TEST: 'test.', UAT: 'uat.', PROD: '' };
-  const urlOf = (E) => (REMOTE ? process.env['STUDIO_URL_' + E].replace(/\/?$/, '/') + 'studio.html' : `http://${local[E]}studio.example:${port}/studio.html`);
+  const urlOf = (E) => (REMOTE ? process.env['STUDIO_URL_' + E].replace(/\/?$/, '/') + 'lab.html' : `http://${local[E]}studio.example:${port}/lab.html`);
   const host = (e) => urlOf(e === 'test' ? PRIMARY : e === 'uat' ? OTHERS[0] : e === null ? OTHERS[1] : e);
   const bypass = {};
   if (REMOTE) for (const E of ['TEST', 'UAT', 'PROD']) if (process.env['STUDIO_URL_' + E]) bypass[new URL(process.env['STUDIO_URL_' + E]).hostname] = process.env['BYPASS_' + E];

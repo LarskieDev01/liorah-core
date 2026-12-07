@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Source Code — LIORAH</title>
+  <meta name="description" content="Liorah Core source code: repository, upstream foundation, licenses and build instructions.">
+  <meta name="theme-color" content="#080E18">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Source Code — LIORAH">
+  <meta property="og:description" content="Liorah Core source code: repository, upstream foundation, licenses and build instructions.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/print.css">
+  <script src="assets/js/navigation.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="index.html" aria-label="LIORAH home"><img src="assets/images/liorah-logo.svg" alt="" width="32" height="32">LIORAH</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span class="nav-toggle__bar"></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="whitepaper.html">Whitepaper</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="download.html">Download</a></li>
+        <li><a href="source.html" aria-current="page">Source Code</a></li>
+        <li><a href="documentation.html">Documentation</a></li>
+        <li><a href="lab.html">Liorah Lab</a></li>
+        <li><a href="status.html">Development Status</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero"><div class="container"><span class="eyebrow">Source Code</span><h1>Liorah Core: Bitcoin Core, changed as little as necessary.</h1><p class="lead">LIORAH is built on a verified Bitcoin Core release. Every change is reviewed and recorded; upstream copyright and licenses are kept.</p></div></section>
+<section class="section"><div class="container narrow">
+  <dl class="kv">
+    <dt>Repository</dt><dd><code>LarskieDev01/liorah-core</code> on GitHub (private until publication is approved)</dd>
+    <dt>Upstream foundation</dt><dd>Bitcoin Core v32.1, tag signature, SHA256SUMS and Guix attestations verified; full history preserved</dd>
+    <dt>LIORAH changes to consensus code</dt><dd>None yet (LIO-013.04 onward is gated by LIO-009)</dd>
+    <dt>Upstream tests</dt><dd>Unit, functional, sanitizer and fuzz smoke suites pass on the unmodified v32.1 tree (details in <a href="status.html">Development Status</a>)</dd>
+    <dt>License</dt><dd>MIT, with upstream and third-party notices (<a href="legal.html#license">details</a>)</dd>
+  </dl>
+  <h2>Build from source</h2>
+  <pre tabindex="0"><code>cmake -B build
+cmake --build build -j"$(nproc)"
+ctest --test-dir build
+build/test/functional/test_runner.py</code></pre>
+  <p class="muted">These commands build and test the current tree, which is Bitcoin Core v32.1 plus LIORAH documentation and tooling. The resulting programs are Bitcoin Core, not Liorah Core.</p>
+  <h2>Attribution</h2>
+  <p class="muted">Bitcoin was introduced by Satoshi Nakamoto in 2008. Bitcoin Core is developed by the Bitcoin Core contributors. LIORAH does not claim their work as its own.</p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/images/liorah-logo.svg" alt="" width="32" height="32">LIORAH</a>
+        <p class="footer__tag">The Light of Tomorrow.</p>
+        <p class="muted">Born from a single idea. Built for generations.</p>
+      </div>
+      <nav aria-label="Project">
+        <h2>Project</h2>
+        <ul><li><a href="about.html">About</a></li><li><a href="technology.html">Technology</a></li><li><a href="monetary.html">Monetary policy</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="lab.html">Liorah Lab</a></li></ul>
+      </nav>
+      <nav aria-label="Research">
+        <h2>Research</h2>
+        <ul><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="download.html">Download</a></li><li><a href="source.html">Source code</a></li><li><a href="status.html">Development status</a></li></ul>
+      </nav>
+      <nav aria-label="Legal">
+        <h2>Legal</h2>
+        <ul><li><a href="legal.html">Research disclaimer</a></li><li><a href="legal.html#license">MIT license</a></li><li><a href="documentation.html#security-disclosure">Security disclosure</a></li></ul>
+      </nav>
+    </div>
+    <div class="footer__legal">
+      <p>LIORAH is an independent, non-commercial blockchain research initiative. It does not conduct cryptocurrency sales, investment offerings, fundraising, exchange operations or real-money transactions. Experimental coins, if ever created, are solely for technical testing and are not redeemable for money.</p>
+      <p>Software license: MIT, subject to applicable upstream and third-party licenses. Name, symbol and logo are provisional and not registered trademarks. No government endorsement.</p>
+      <p>Copyright © 2026 LIORAH Research Project · Non-commercial research project</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
