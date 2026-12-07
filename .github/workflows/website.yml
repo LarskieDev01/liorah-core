@@ -48,6 +48,8 @@ jobs:
         run: for f in website/assets/js/*.js website/assets/js/sim/*.js tests/website/*.js tests/studio/*.js tests/sim/*.js; do node --check "$f"; done
       - name: Simulation engine and Consensus Lab unit tests
         run: node --test tests/sim/engine.test.js
+      - name: Deployment gate regression tests (failed verification blocks promotion)
+        run: node --test tests/studio/deploy-gate.test.js
       - name: JSON data well-formed
         run: for f in website/assets/data/*.json; do python3 -m json.tool "$f" > /dev/null; done
 

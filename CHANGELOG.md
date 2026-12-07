@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased] — 2026-12-07 (identity decisions, deployment gates, LIO-013.04 preparation)
+### Added
+- `scripts/studio/promote.sh` (TEST → UAT → PROD, validates the request first, stops at the first failure) and `tests/studio/deploy-gate.test.js` (7 regression tests: failed UAT/TEST stops promotion, out-of-order refused, tampered artifact refused, missing secret BLOCKED, smoke test fails on an unprotected site); run in `website.yml` and `studio-deploy.yml`.
+- NETWORK_IDENTITY_SPEC §8: line references re-verified, IANA ports unassigned (PASS), ticker impact (display only), exact LIO-013.04 change list.
+- ADR-019 provisional ticker LIRH (pending approval); ADR-018 domain reconfirmed.
+### Fixed
+- Root cause of the earlier "continued after failed smoke test": an ad-hoc session loop piped the deploy output into `grep`, so the loop saw grep's exit status. Promotion now runs only through `promote.sh`, which checks each exit status directly.
+### Verification
+- Anonymous access: latest generated deployment URLs 15/15 blocked (plus main and team aliases 30/30 on 2026-12-07).
+
 ## [lab-v1.1.0] — 2026-12-07 (permanent identity)
 ### Changed
 - Research Studio renamed **Liorah Lab** (`lab.html`, v1.1.0); website title "LIORAH — Peer-to-Peer Digital Currency Research"; primary navigation simplified (ADR-018).

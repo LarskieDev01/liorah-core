@@ -54,7 +54,9 @@ jobs:
       - name: Static checks
         run: python3 scripts/check-website.py && npx --yes html-validate@9.5.5 website/*.html
       - name: Unit, simulation and consensus tests
-        run: node --test tests/sim/engine.test.js 2>&1 | tee sim.log
+        run: |
+          node --test tests/sim/engine.test.js 2>&1 | tee sim.log
+          node --test tests/studio/deploy-gate.test.js
       - name: Browser, accessibility and UAT tests
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.3

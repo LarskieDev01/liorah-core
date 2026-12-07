@@ -99,3 +99,32 @@ Derivations are reproducible with `python3 contrib/liorah/derive-identity.py`. C
 - Verification: AT-GEN-01/02.
 
 **Replay assessment.** See §3. Histories are disjoint; the signed-message magic and network magic differ; the BIP324 salt includes the magic. AT-NET-05 confirms rejection by test.
+
+## 8. Pre-implementation review (2026-12-07; no source changed)
+**Line references.** Every `file:line` in §2 was re-checked against `main` (v32.1 tree). Short `chainparams.cpp`
+references mean `src/kernel/chainparams.cpp` (mainnet class): magic 149-152, port 153, genesis 158, DNS seeds 168-174,
+Base58/extended keys 176-180, HRP 182, AssumeUTXO 189, chain data 222. All match.
+
+**IANA ports.** `service-names-port-numbers.csv` retrieved from www.iana.org on 2026-12-07: 27443 and 27444 lie in the
+unassigned range 27443-27503; 27543 and 27544 in the unassigned range 27505-27781. Status: PASS (was NOT EXECUTED).
+
+**Ticker decision impact (ADR-019).** The ticker is display text only. In code it is `CURRENCY_UNIT` (`"BTC"`,
+`src/policy/feerate.h:19`), used in RPC help and fee-rate strings; `CURRENCY_ATOM` (`"sat"`, line 20) becomes `"lumi"`.
+Neither is serialized or hashed. Network magic (derived from `LIORAH|<chain>|network-magic|n`), Bech32 HRPs
+(`tlio`/`rlio`/reserved `lio`, from the project name), Base58 and extended-key versions do not depend on the ticker,
+so a ticker change causes no address-format, serialization or consensus change. The HRPs stay as decided.
+
+**Exact source changes for LIO-013.04 (to apply only after the LIO-009 gate is recorded).**
+| File | Change |
+|---|---|
+| `src/util/chaintype.h`, `src/util/chaintype.cpp` | Add `ChainType::LIORAH_RESEARCH`, `ChainType::LIORAH_REGTEST`; names `liorahresearch`, `liorahregtest` |
+| `src/kernel/chainparams.cpp` / `.h` | New `CLiorahResearchParams`, `CLiorahRegTestParams` with §7 values (magic, ports, prefixes, HRP, no seeds, zero chainwork/assume-valid, no AssumeUTXO/checkpoints, soft forks from height 1); genesis fields left to LIO-013.05 |
+| `src/chainparams.cpp`, `src/chainparamsbase.cpp` | Factory cases; RPC ports 27443/27543; data directories `research`/`regtest` |
+| `src/common/args.cpp` (35, 865-886) | `liorah.conf`; `-chain=liorahresearch|liorahregtest` selection |
+| `src/clientversion.cpp:22`, `CMakeLists.txt` (29, 66), `src/CMakeLists.txt` | Client name `Liorah Core`, UA `/LiorahCore:0.1.0/`, executables `liorahd`, `liorah-cli`, `liorah-wallet`, `liorah-tx` |
+| `src/common/signmessage.cpp` | `"Liorah Signed Message:\n"` |
+| `src/policy/feerate.h:19-20` | Display unit = approved ticker; atom `lumi` |
+| `test/functional/test_framework/` | Chain selection and ports for `liorahregtest`; new tests per `ACCEPTANCE_TESTS.md` AT-NET-*, AT-REP-* and AT-MON-* |
+
+Upstream `main`/`testnet`/`signet`/`regtest` remain compiled but are rejected at start-up for LIORAH binaries
+(replay safety, §3). Monetary constants are untouched (consensus regression tests must keep 2,099,999,997,690,000 Lumi).

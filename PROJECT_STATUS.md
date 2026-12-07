@@ -1,4 +1,4 @@
-# PROJECT STATUS — last verified 2026-12-07 (foundation on Bitcoin Core v32.1; Liorah Lab v1.1.0 deployed privately)
+# PROJECT STATUS — last verified 2026-12-07 (foundation on Bitcoin Core v32.1; Liorah Lab v1.1.0 deployed privately; LIO-013.04 prepared, gated)
 
 **Development model: cloud-first.** All LIORAH work runs in Claude's managed cloud development environment. The owner's personal computer is not used, inspected or required. No local installation of WSL2, Ubuntu, Docker, Python or Git is needed. (Supersedes the earlier requirement to inspect the owner's workstation.)
 
@@ -26,7 +26,7 @@
 | LIORAH website (informational pages, new navigation) | PASS, deployed privately (TEST/UAT/PROD on Vercel); custom domain not registered (awaiting owner approval, ADR-018) |
 | Liorah Lab v1.1.0 (formerly Research Studio v1.0.0) | PASS (automated 2026-12-07: local 42/42, remote UAT on PROD 42/42, smoke 28/28 ×3, anonymous 30/30); owner UAT sign-off: NOT EXECUTED |
 | Liorah Lab GitHub deploy automation (`deploy.sh`) | build/test PASS in CI; deploy BLOCKED until owner adds GitHub environment secrets |
-| LIORAH Core v0.1.0 Research Edition (native protocol) | NOT IMPLEMENTED; LIO-013.04 BLOCKED by legal gate LIO-009 |
+| LIORAH Core v0.1.0 Research Edition (native protocol) | NOT IMPLEMENTED; LIO-013.04 preparation complete (NETWORK_IDENTITY_SPEC §8: IANA ports PASS, exact change list), implementation BLOCKED by legal gate LIO-009 |
 | Mainnet readiness | NOT APPLICABLE (no network authorized) |
 
 ## Owner UAT sign-off (to be filled in by the owner only)
@@ -40,7 +40,8 @@
 | LIO-009 legal scope clarification (written) | NOT RECORDED: native work LIO-013.04+ stays BLOCKED |
 | Owner authorization for native implementation within that scope | NOT RECORDED |
 | Approved LIO-011 whitepaper manuscript | NOT IN REPOSITORY: website shows the generated draft |
-| Domain purchase (recommended liorahprotocol.org) | NOT APPROVED |
+| Domain purchase (liorahprotocol.org, USD 9.99 + any checkout tax; renewal USD 10.99) | NOT APPROVED |
+| Ticker replacement (recommended LIRH, ADR-019) | NOT APPROVED |
 
 ## Outstanding documentation requirements
 1. Import the complete owner-approved manuscripts LIO-001 to LIO-013 into `doc/liorah/`. The current files are clearly labelled **summaries**.
