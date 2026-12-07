@@ -62,7 +62,7 @@ Last results (v32.1, unmodified):
 
 ## Liorah Lab v1.1.0 (formerly Research Studio v1.0.0; deployed privately, 2026-12-07)
 - PROD https://liorah-studio.vercel.app/ · UAT https://liorah-studio-uat.vercel.app/ · TEST https://liorah-studio-test.vercel.app/ (Vercel login required).
-- Release commit `3083a66` (artifact `f21d8f83…`), deployments TEST `dpl_GBrSHK4xyw8F3ve2MHicPyYBPciK`, UAT `dpl_2QCRiYby5EPEWE9XBQiVrCEwss5p`, PROD `dpl_HeqHwhzUpvf5tgNrdnfza7Z3vUMD`. Promote with `scripts/studio/deploy.sh <dist> TEST|UAT|PROD` (fails closed). Automated: local 42/42, PROD remote UAT 42/42, smoke 28/28 ×3, anonymous 30/30. Owner UAT sign-off pending. GitHub deploy automation BLOCKED until the owner adds environment secrets (RELEASE_PROCESS). Domain: ADR-018 (recommended liorahprotocol.org, not purchased).
+- Release commit `3083a66` (artifact `f21d8f83…`), deployments TEST `dpl_GBrSHK4xyw8F3ve2MHicPyYBPciK`, UAT `dpl_2QCRiYby5EPEWE9XBQiVrCEwss5p`, PROD `dpl_HeqHwhzUpvf5tgNrdnfza7Z3vUMD`. Promote with `BYPASS_TEST=… BYPASS_UAT=… BYPASS_PROD=… scripts/studio/promote.sh <dist>` (stops at the first failure; regression-tested). Automated: local 42/42, PROD remote UAT 42/42, smoke 28/28 ×3, anonymous 30/30. Owner UAT sign-off pending. GitHub deploy automation BLOCKED until the owner adds environment secrets (RELEASE_PROCESS). Domain: ADR-018 (recommended liorahprotocol.org, not purchased).
 - Redeploy from a session: build, `python3 scripts/studio/package.py --out dist --commit <sha> ...`, write `assets/data/environment.json`, `vercel deploy --prod` with the project id; then `tests/studio/remote-smoke.js`.
 
 ## Known defects and limitations
@@ -80,7 +80,10 @@ Last results (v32.1, unmodified):
 3. Release signing keys do not exist yet (owner action, `RELEASE_PROCESS.md`).
 
 ## Exact next engineering task
-When the legal answer is recorded and permits it: branch `feature/network-identity` from `main` and implement the §7 values per `doc/liorah/NETWORK_IDENTITY_SPEC.md` §6, with tests AT-NET-01..06 from `ACCEPTANCE_TESTS.md`; `core.yml` then runs automatically on the `src/` changes. Until then: only non-operational preparation (specs, test plans, build infrastructure).
+LIO-013.04 on `feature/network-identity`: apply the change list in `NETWORK_IDENTITY_SPEC.md` §8 (chain types
+`liorahresearch`/`liorahregtest`, §7 values, executables and names), add the AT-NET/AT-REP/AT-MON tests, build and run
+unit + functional tests. Starts only when the written LIO-009 scope and owner authorization are recorded in
+PROJECT_STATUS.md. Ticker display value follows ADR-019 once approved.
 
 ## Recovery
 - The repository is the source of truth: `git clone https://github.com/LarskieDev01/liorah-core` (private; the session needs repo access).

@@ -109,5 +109,20 @@ deployed from one verified artifact; the Cloudflare Workers & Pages GitHub app i
   2026-08-02, registrar DomainRegistry.com LLC; not in the owner's Vercel account). Available via Vercel Registrar:
   `liorah.network` $7.99 first year / $32.50 renewal; `liorahprotocol.org` $9.99 / $10.99; `liorah.io` $14.99 / $66.70.
   Recommendation: **liorahprotocol.org** (lowest multi-year cost, .org as preferred). Not purchased.
+  Reconfirmed 2026-12-07: available (Vercel Registrar and registry RDAP 404), USD 9.99 first year, USD 10.99 renewal,
+  USD 17.99 transfer; the API reports no taxes, so the payable total is the amount Vercel's checkout shows.
+  No existing "Liorah Protocol" project or mark was found in a web search (not legal clearance).
 - Preliminary name conflicts (web search, not legal clearance): ticker `LIO` is used by at least two existing tokens;
   a token named "Liora" (LIORA) exists on Tron; the third-party holding of liorah.org/.net. For counsel (LIO-009 table).
+
+## ADR-019 Provisional ticker LIRH (2026-12-07, agent recommendation; owner approval pending)
+`LIO` is used by existing tokens and "Liora" (LIORA) exists, so a replacement was screened (web search, GitHub,
+crypto directories via search results; trademark databases NOT EXECUTED, counsel required):
+- **LIRH**: no token or project with this exact ticker found; nearest is LetItRide (LIR, reported defunct).
+  GitHub: 35 repositories match the string, all personal or unrelated (e.g. names/initials), none crypto.
+- LIOH: no exact token found, but it is close to the existing LIO tokens; LiOH is also the chemical formula of
+  lithium hydroxide (high search noise, 119 GitHub matches).
+- LRAH: no exact token found; 37 unrelated GitHub matches; weaker link to the name.
+Recommendation: **LIRH** (distinctive, follows L-I-oR-aH). Provisional until the owner approves and counsel clears it;
+no worldwide uniqueness or trademark clearance is claimed. Code impact: display only (NETWORK_IDENTITY_SPEC §8);
+supply, consensus, address formats and HRPs are unchanged. "LIO" stays in existing documents until approval.

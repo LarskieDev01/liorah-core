@@ -63,7 +63,10 @@ UAT `dpl_9NU5AKQdabMpoHrbKDZhpXNkp8Zi`, PROD `dpl_E44gCXkqRbUSPF7ncHqUKTsiw58n`.
 - Automated checks use per-project "Protection Bypass for Automation" secrets, sent only as a request header to their
   own project; never in the artifact or the repository.
 
-### Deployment script (`scripts/studio/deploy.sh`, used by CI and agent sessions)
+### Deployment scripts (`scripts/studio/promote.sh` → `deploy.sh`, used by CI and agent sessions)
+`promote.sh` validates the requested order, then runs `deploy.sh` per environment and stops at the first non-zero
+exit; `tests/studio/deploy-gate.test.js` proves that failed verification prevents promotion.
+
 Fails closed: recomputes the artifact hash, refuses a project without All Deployments protection, skips the upload
 when the environment already serves the same artifact, retries the upload at most 3 times, then runs the smoke test,
 which waits up to 180 s for the new commit and retries each route at most 3 times (edge propagation). Any failure

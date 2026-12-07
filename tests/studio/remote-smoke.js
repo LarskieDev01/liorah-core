@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* LIORAH Research Studio — post-deployment smoke and authentication check.
+/* Liorah Lab — post-deployment smoke and authentication check.
    Usage: node tests/studio/remote-smoke.js --url https://<host>/ --env TEST|UAT|PROD [--commit SHA] [--json out.json]
    Anonymous checks need no secrets. Authorized checks use the project's Vercel "Protection Bypass
    for Automation" secret from the environment (VERCEL_AUTOMATION_BYPASS_SECRET); NOT EXECUTED if absent.
@@ -13,7 +13,9 @@ const VERSION = arg('--version') || '1.1.0';
 // After a deployment or alias change the edge can serve the previous build for a few seconds:
 // wait (bounded) until the expected commit is served before running the checks.
 const WAIT_S = Number(arg('--wait') || 120);
-if (!/^https:\/\//.test(BASE) || !ENV) { console.error('usage: --url https://host/ --env TEST|UAT|PROD'); process.exit(2); }
+// http://127.0.0.1 is accepted only for the deployment-gate regression tests (LIORAH_SMOKE_ALLOW_LOCAL=1).
+const localOk = process.env.LIORAH_SMOKE_ALLOW_LOCAL === '1' && /^http:\/\/127\.0\.0\.1:\d+\//.test(BASE);
+if (!(/^https:\/\//.test(BASE) || localOk) || !ENV) { console.error('usage: --url https://host/ --env TEST|UAT|PROD'); process.exit(2); }
 const secret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
 const results = [];
 const rec = (name, status, info) => { results.push({ name, status, info: info || '' }); console.log(`${status.padEnd(12)} ${name}${info ? '  — ' + info : ''}`); };
