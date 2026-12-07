@@ -68,15 +68,16 @@ function record(name, ok, info) { results.push({ name, ok, info }); console.log(
     const closed = !(await m.isVisible('#site-nav'));
     record('mobile menu: hidden, opens, aria-expanded, closes on Escape', navHidden && navShown && expanded === 'true' && closed);
     await m.click('.nav-toggle');
-    await m.click('#site-nav a[href="roadmap.html"]');
-    await m.waitForURL(/roadmap\.html/);
+    await m.click('#site-nav a[href="documentation.html"]');
+    await m.waitForURL(/documentation\.html/);
     record('mobile menu link navigates', true);
 
     // Desktop navigation visible + all nav links resolve
     const d = await (await browser.newContext({ viewport: VIEWPORTS.desktop })).newPage();
     await d.goto(base + 'index.html');
     const links = await d.$$eval('#site-nav a', as => as.map(a => a.getAttribute('href')));
-    record('desktop nav shows 10 items without toggle', links.length === 10 && !(await d.isVisible('.nav-toggle')), links.join(', '));
+    const EXPECTED_NAV = 'index.html,whitepaper.html,technology.html,download.html,source.html,documentation.html,lab.html,status.html';
+    record('desktop nav shows the 8 primary items in order without toggle', links.join() === EXPECTED_NAV && !(await d.isVisible('.nav-toggle')), links.join(', '));
     let navOk = true;
     for (const l of new Set(links.map(x => x.split('#')[0]))) { const r = await d.goto(base + l); if (!r || r.status() !== 200) navOk = false; }
     record('every navigation link returns 200', navOk);
@@ -138,7 +139,7 @@ function record(name, ok, info) { results.push({ name, ok, info }); console.log(
     // No-JS fallback
     const nj = await (await browser.newContext({ viewport: VIEWPORTS.mobile, javaScriptEnabled: false })).newPage();
     await nj.goto(base + 'index.html');
-    record('no-JS: navigation and content remain visible', await nj.isVisible('#site-nav a[href="about.html"]') && await nj.isVisible('#principles h2'));
+    record('no-JS: navigation and content remain visible', await nj.isVisible('#site-nav a[href="whitepaper.html"]') && await nj.isVisible('#principles h2'));
   } finally {
     await browser.close();
     server.close();

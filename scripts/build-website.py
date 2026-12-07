@@ -159,9 +159,9 @@ DOCS = [
 ]
 
 NAV = [
-    ("index.html", "Home"), ("about.html", "About LIORAH"), ("technology.html", "Technology"),
-    ("monetary.html", "Monetary Policy"), ("whitepaper.html", "Whitepaper"), ("roadmap.html", "Roadmap"),
-    ("documentation.html", "Documentation"), ("status.html", "Development Status"), ("studio.html", "Studio"),
+    ("index.html", "Home"), ("whitepaper.html", "Whitepaper"), ("technology.html", "Technology"),
+    ("download.html", "Download"), ("source.html", "Source Code"), ("documentation.html", "Documentation"),
+    ("lab.html", "Liorah Lab"), ("status.html", "Development Status"),
 ]
 
 DISCLAIMER = ("LIORAH is an independent, non-commercial blockchain research initiative. It does not conduct cryptocurrency sales, "
@@ -176,7 +176,6 @@ def header(active: str) -> str:
     for href, label in NAV:
         cur = ' aria-current="page"' if href == active else ""
         items.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
-    items.append('<li><a class="nav-github" href="status.html#repository">GitHub</a></li>')
     return f"""<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="container site-header__inner">
@@ -201,11 +200,11 @@ FOOTER = f"""<footer class="site-footer">
       </div>
       <nav aria-label="Project">
         <h2>Project</h2>
-        <ul><li><a href="about.html">About</a></li><li><a href="technology.html">Technology</a></li><li><a href="monetary.html">Monetary policy</a></li><li><a href="roadmap.html">Roadmap</a></li></ul>
+        <ul><li><a href="about.html">About</a></li><li><a href="technology.html">Technology</a></li><li><a href="monetary.html">Monetary policy</a></li><li><a href="roadmap.html">Roadmap</a></li><li><a href="lab.html">Liorah Lab</a></li></ul>
       </nav>
       <nav aria-label="Research">
         <h2>Research</h2>
-        <ul><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="status.html">Development status</a></li><li><a href="status.html#repository">GitHub</a></li></ul>
+        <ul><li><a href="whitepaper.html">Whitepaper</a></li><li><a href="documentation.html">Documentation</a></li><li><a href="download.html">Download</a></li><li><a href="source.html">Source code</a></li><li><a href="status.html">Development status</a></li></ul>
       </nav>
       <nav aria-label="Legal">
         <h2>Legal</h2>
@@ -373,14 +372,14 @@ INDEX = f"""
 <section class="hero">
   <div class="container hero__grid">
     <div>
-      <span class="eyebrow">Independent open-source blockchain research</span>
+      <span class="eyebrow">Peer-to-peer digital currency research</span>
       <h1>LIORAH — <span>The Light of Tomorrow.</span></h1>
       <p class="hero__sub">An Independent Peer-to-Peer Digital Currency Research Project.</p>
       <p class="lead">LIORAH explores a decentralized monetary architecture founded on cryptographic verification, Proof-of-Work consensus, predictable monetary issuance and independent network participation.</p>
       <div class="btn-row">
         <a class="btn btn--primary" href="whitepaper.html">Read Whitepaper</a>
         <a class="btn btn--ghost" href="technology.html">Explore Technology</a>
-        <a class="btn btn--ghost" href="status.html#repository">View Source Code</a>
+        <a class="btn btn--ghost" href="source.html">View Source Code</a>
       </div>
     </div>
     <div class="hero__art">{HERO_ART}</div>
@@ -915,7 +914,7 @@ def write_markdown_docs() -> None:
     (d / "README.md").write_text("\n".join(index) + "\n", encoding="utf-8")
 
 
-STUDIO_VERSION = "1.0.0"
+STUDIO_VERSION = "1.1.0"  # Liorah Lab; v1.0.0 was released as "LIORAH Research Studio" (renamed 2026-12-07)
 STUDIO_MODULES = [
     ("dashboard", "Dashboard", "Environment, build, simulation, verification and release status at a glance."),
     ("simulator", "Blockchain Simulator", "Deterministic initialisation, simulated genesis, chain view, supply tracking and full re-validation."),
@@ -930,17 +929,17 @@ STUDIO_MODULES = [
     ("history", "Session History", "Research session log, snapshots, export, validated import and reset."),
 ]
 SIM_LABEL = "SIMULATION ONLY. NO MONETARY VALUE. NOT A LIVE CRYPTOCURRENCY NETWORK."
-STUDIO = page_hero("LIORAH Research Studio v" + STUDIO_VERSION, "Independent Blockchain Research Platform",
-                   "The Light of Tomorrow. Born from a single idea. Built for generations. An in-browser simulation of "
-                   "Bitcoin-derived rules for research and education. It is not LIORAH Core and not a network.") + f"""
+STUDIO = page_hero("Liorah Lab v" + STUDIO_VERSION, "A simulation of the LIORAH design, in your browser.",
+                   "Liorah Lab runs Bitcoin-derived rules with the proposed LIORAH parameters for research and education. "
+                   "It is not Liorah Core, holds no real coins and connects to no network.") + f"""
 <section class="section section--tight studio" data-ready="false">
   <div class="container">
     <div class="sim-banner" role="note"><strong>{SIM_LABEL}</strong> Simulated wallets, coins and blocks exist only in this browser. The simulated genesis is not the LIORAH Genesis Block, which has not been generated.</div>
     <div id="studio-bar" class="studio-bar"><span class="pending">Loading simulation…</span></div>
     <p id="studio-status" class="studio-status" role="status" aria-live="polite"></p>
-    <noscript><p class="notice">The Research Studio needs JavaScript. All other pages work without it.</p></noscript>
+    <noscript><p class="notice">Liorah Lab needs JavaScript. All other pages work without it.</p></noscript>
     <div class="studio-layout">
-      <nav class="studio-nav" aria-label="Research Studio modules"><ul>""" + "".join(
+      <nav class="studio-nav" aria-label="Liorah Lab modules"><ul>""" + "".join(
     f'<li><a href="#{mid}">{name}</a></li>' for mid, name, _ in STUDIO_MODULES) + """</ul></nav>
       <div class="studio-modules">""" + "".join(
     f'<section id="{mid}" aria-labelledby="h-{mid}"{" hidden" if i else ""}><h2 id="h-{mid}">{name}</h2><p class="muted">{d}</p><div id="module-{mid}" class="module-body"></div></section>'
@@ -950,9 +949,46 @@ STUDIO = page_hero("LIORAH Research Studio v" + STUDIO_VERSION, "Independent Blo
 </section>"""
 
 
+DOWNLOAD = page_hero("Download", "Liorah Core is not available yet.",
+                     "There is no native Liorah Core release. Nothing on this page can be downloaded until a genuine, verified release exists.") + """
+<section class="section"><div class="container narrow">
+  <h2>Current state</h2>
+  <dl class="kv"><dt>Liorah Core v0.1.0</dt><dd><span class="badge badge--pending">Not released</span> The LIORAH-specific protocol changes (LIO-013.04 onward) are not implemented; they wait for legal scope clarification (LIO-009).</dd>
+  <dt>Binaries</dt><dd>None. Unmodified Bitcoin Core builds are never offered under the LIORAH name.</dd>
+  <dt>Checksums and signatures</dt><dd>None yet. Release signing keys have not been created.</dd></dl>
+  <h2>What a release will contain</h2>
+  <ul class="muted"><li><code>liorahd</code>, <code>liorah-cli</code> and related executables built from the published source.</li><li>SHA256SUMS signed with the maintainers' offline keys, and the exact source commit.</li><li>Licenses (MIT, with upstream and third-party notices), an SBOM, the test evidence and known limitations.</li><li>Independent technical review results, as required by the release criteria.</li></ul>
+  <p class="muted">Until then, the design can be explored in <a href="lab.html">Liorah Lab</a> (a browser simulation, no monetary value) and the progress followed on <a href="status.html">Development Status</a>.</p>
+</div></section>"""
+
+SOURCE = page_hero("Source Code", "Liorah Core: Bitcoin Core, changed as little as necessary.",
+                   "LIORAH is built on a verified Bitcoin Core release. Every change is reviewed and recorded; upstream copyright and licenses are kept.") + f"""
+<section class="section"><div class="container narrow">
+  <dl class="kv">
+    <dt>Repository</dt><dd><code>LarskieDev01/liorah-core</code> on GitHub (private until publication is approved)</dd>
+    <dt>Upstream foundation</dt><dd>Bitcoin Core v32.1, tag signature, SHA256SUMS and Guix attestations verified; full history preserved</dd>
+    <dt>LIORAH changes to consensus code</dt><dd>None yet (LIO-013.04 onward is gated by LIO-009)</dd>
+    <dt>Upstream tests</dt><dd>Unit, functional, sanitizer and fuzz smoke suites pass on the unmodified v32.1 tree (details in <a href="status.html">Development Status</a>)</dd>
+    <dt>License</dt><dd>MIT, with upstream and third-party notices (<a href="legal.html#license">details</a>)</dd>
+  </dl>
+  <h2>Build from source</h2>
+  <pre><code>cmake -B build
+cmake --build build -j"$(nproc)"
+ctest --test-dir build
+build/test/functional/test_runner.py</code></pre>
+  <p class="muted">These commands build and test the current tree, which is Bitcoin Core v32.1 plus LIORAH documentation and tooling. The resulting programs are Bitcoin Core, not Liorah Core.</p>
+  <h2>Attribution</h2>
+  <p class="muted">Bitcoin was introduced by Satoshi Nakamoto in 2008. Bitcoin Core is developed by the Bitcoin Core contributors. LIORAH does not claim their work as its own.</p>
+</div></section>"""
+
+MOVED = page_hero("Liorah Lab", "The Research Studio is now Liorah Lab.", "Same simulation, new name.") + """
+<section class="section"><div class="container narrow"><p><a class="btn btn--primary" href="lab.html">Open Liorah Lab</a></p>
+<p class="muted">Sessions saved in this browser are kept.</p></div></section>"""
+
+
 def main() -> None:
     DATA.mkdir(parents=True, exist_ok=True)
-    page("index.html", "LIORAH — The Light of Tomorrow", SITE_DESC, INDEX, ("charts.js",))
+    page("index.html", "LIORAH — Peer-to-Peer Digital Currency Research", SITE_DESC, INDEX, ("charts.js",))
     page("about.html", "About LIORAH", "Origin, vision, mission and founding principles of the LIORAH research project.", ABOUT)
     page("technology.html", "Technology — LIORAH", "LIORAH node architecture, transaction lifecycle, consensus and network identity.", TECH)
     page("monetary.html", "Monetary Policy — LIORAH", "Proposed LIORAH issuance schedule: 21 million nominal supply, 50 LIO subsidy, halving every 210,000 blocks.", MONETARY_PAGE, ("charts.js",))
@@ -961,8 +997,11 @@ def main() -> None:
     page("documentation.html", "Documentation — LIORAH", "Summaries of LIORAH architecture documents LIO-001 to LIO-013 and contribution guidelines.", DOCUMENTATION)
     page("status.html", "Development Status — LIORAH", "Manually verified development status of the LIORAH research project.", STATUS_PAGE, ("status.js",))
     page("legal.html", "Legal Disclaimer — LIORAH", "LIORAH research disclaimer, regulatory status and license.", LEGAL)
-    page("studio.html", "Research Studio — LIORAH", "LIORAH Research Studio: an in-browser blockchain simulation for research. Simulation only; no monetary value.",
+    page("lab.html", "Liorah Lab — LIORAH", "Liorah Lab: an in-browser simulation of the proposed LIORAH rules for research. Simulation only; no monetary value.",
          STUDIO, ("sim/engine.js", "sim/scenarios.js", "studio.js"), styles=("studio.css",))
+    page("download.html", "Download — LIORAH", "Liorah Core downloads: no native release exists yet.", DOWNLOAD)
+    page("source.html", "Source Code — LIORAH", "Liorah Core source code: repository, upstream foundation, licenses and build instructions.", SOURCE)
+    page("studio.html", "Liorah Lab has moved — LIORAH", "The Research Studio is now Liorah Lab.", MOVED, active="lab.html")
     page("404.html", "Page not found — LIORAH", "Page not found.", NOT_FOUND, active="")
 
     def dump(name, obj):
@@ -973,7 +1012,7 @@ def main() -> None:
     # artifact (commit, build time, artifact hash, CI results); the repository copy stays generic.
     # Per-environment deployment metadata; the deploy step overwrites it (TEST/UAT/PROD). Excluded from the artifact hash.
     dump("environment.json", {"environment": None})
-    dump("build-info.json", {"product": "LIORAH Research Studio", "version": STUDIO_VERSION, "commit": None, "builtAt": None,
+    dump("build-info.json", {"product": "Liorah Lab", "version": STUDIO_VERSION, "commit": None, "builtAt": None,
                              "artifact": None, "provider": None, "release": "Source build (not deployed)", "tests": None, "uat": None})
     dump("monetary-policy.json", MONETARY)
     dump("roadmap.json", {

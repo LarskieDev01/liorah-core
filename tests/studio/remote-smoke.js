@@ -9,6 +9,10 @@ const fs = require('fs');
 const arg = (k) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : null; };
 const BASE = (arg('--url') || '').replace(/\/?$/, '/');
 const ENV = arg('--env'); const COMMIT = arg('--commit'); const OUT = arg('--json');
+const VERSION = arg('--version') || '1.1.0';
+// After a deployment or alias change the edge can serve the previous build for a few seconds:
+// wait (bounded) until the expected commit is served before running the checks.
+const WAIT_S = Number(arg('--wait') || 120);
 if (!/^https:\/\//.test(BASE) || !ENV) { console.error('usage: --url https://host/ --env TEST|UAT|PROD'); process.exit(2); }
 const secret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
 const results = [];
@@ -17,20 +21,29 @@ const rec = (name, status, info) => { results.push({ name, status, info: info ||
 const accessBlocked = (r) => r.status === 401 || r.status === 403 || ((r.status === 302 || r.status === 307) && /vercel\.com\/(sso|login)/.test(r.headers.get('location') || ''));
 
 (async () => {
-  for (const p of ['', 'studio.html', 'assets/js/studio.js', 'assets/data/build-info.json', 'index.html']) {
+  for (const p of ['', 'lab.html', 'assets/js/studio.js', 'assets/data/build-info.json', 'index.html']) {
     const r = await fetch(BASE + p, { redirect: 'manual' });
     rec(`anonymous GET /${p} is blocked by Vercel Authentication`, accessBlocked(r) ? 'PASS' : 'FAIL', `HTTP ${r.status}`);
   }
   if (!secret) { rec('authorized checks', 'NOT EXECUTED', 'no bypass secret in environment'); return; }
   const H = { 'x-vercel-protection-bypass': secret };
   const get = (p) => fetch(BASE + p, { headers: H, redirect: 'manual' });
-  for (const p of ['', 'studio.html', 'assets/js/sim/engine.js', 'assets/js/sim/worker.js', 'assets/js/studio.js', 'assets/css/studio.css', 'whitepaper.html', 'status.html']) {
+  if (COMMIT) {
+    const until = Date.now() + WAIT_S * 1000; let seen = null;
+    while (Date.now() < until) {
+      try { const r = await fetch(BASE + 'assets/data/build-info.json?wait=' + Date.now(), { headers: H, redirect: 'manual' }); if (r.ok) seen = (await r.json()).commit; } catch (e) { seen = String(e); }
+      if (seen === COMMIT) break;
+      await new Promise((r) => setTimeout(r, 5000));
+    }
+    rec(`expected commit served within ${WAIT_S} s`, seen === COMMIT ? 'PASS' : 'FAIL', String(seen));
+  }
+  for (const p of ['', 'lab.html', 'assets/js/sim/engine.js', 'assets/js/sim/worker.js', 'assets/js/studio.js', 'assets/css/studio.css', 'whitepaper.html', 'status.html']) {
     const r = await get(p); rec(`authorized GET /${p}`, r.status === 200 ? 'PASS' : 'FAIL', `HTTP ${r.status}`);
   }
-  const studio = await (await get('studio.html')).text();
+  const studio = await (await get('lab.html')).text();
   rec('simulation label present', studio.includes('SIMULATION ONLY. NO MONETARY VALUE. NOT A LIVE CRYPTOCURRENCY NETWORK.') ? 'PASS' : 'FAIL');
   const info = await (await get('assets/data/build-info.json')).json();
-  rec('version 1.0.0', info.version === '1.0.0' ? 'PASS' : 'FAIL', info.version);
+  rec(`version ${VERSION}`, info.version === VERSION ? 'PASS' : 'FAIL', info.version);
   if (COMMIT) rec('commit matches', info.commit === COMMIT ? 'PASS' : 'FAIL', info.commit);
   const first = new URL(BASE).hostname.split('.')[0];
   const detected = /^liorah-studio-test(-|$)/.test(first) ? 'TEST' : /^liorah-studio-uat(-|$)/.test(first) ? 'UAT' : 'PROD';
@@ -42,7 +55,7 @@ const accessBlocked = (r) => r.status === 401 || r.status === 403 || ((r.status 
     rec(`no sensitive file /${p}`, r.status !== 200 || /<!DOCTYPE html>/i.test(t) ? 'PASS' : 'FAIL', `HTTP ${r.status}`);
   }
   let all = '';
-  for (const p of ['assets/js/studio.js', 'assets/js/sim/engine.js', 'assets/js/sim/scenarios.js', 'studio.html']) all += await (await get(p)).text();
+  for (const p of ['assets/js/studio.js', 'assets/js/sim/engine.js', 'assets/js/sim/scenarios.js', 'lab.html']) all += await (await get(p)).text();
   const leaks = [/gh[pousr]_[A-Za-z0-9]{30,}/, /x-vercel-protection-bypass\s*[:=]\s*['"][A-Za-z0-9]{16,}/i, /-----BEGIN [A-Z ]*PRIVATE KEY/, /api[_-]?token\s*[:=]\s*['"][A-Za-z0-9_-]{20,}/i];
   rec('no credentials in delivered assets', leaks.some((re) => re.test(all)) ? 'FAIL' : 'PASS');
   rec('no RPC, wallet-connect or payment features', /ethereum\.request|walletconnect|window\.ethereum|stripe|rpcuser|:2744[34]/i.test(all) ? 'FAIL' : 'PASS');

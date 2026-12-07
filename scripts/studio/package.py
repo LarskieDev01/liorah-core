@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Package the LIORAH Research Studio artifact (website/) once, for promotion to TEST, UAT and PROD.
+"""Package the Liorah Lab website artifact (website/) once, for promotion to TEST, UAT and PROD.
 
 Usage: python3 scripts/studio/package.py --out dist [--commit SHA] [--tests summary.json]
        [--uat studio-uat.json] [--provider "Vercel ..."] [--release TEXT]
