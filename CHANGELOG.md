@@ -1,6 +1,18 @@
 # Changelog
 
-## [Unreleased] — 2026-12-07 (identity decisions, deployment gates, LIO-013.04 preparation)
+## [lab-v1.2.0] — 2026-12-07 (zero-cost directive)
+### Changed
+- Provisional identity approved (ADR-020): Liorah Protocol, currency Liorah, ticker **LIRH**, unit Lumi, Liorah Core, Liorah Lab, "The Light of Tomorrow." Ticker LIO → LIRH across the website and Lab (v1.2.0).
+- Primary URLs are the free project domains liorahprotocol(-test|-uat).vercel.app; old liorah-studio URLs kept. Domain purchase withdrawn (ADR-020 supersedes ADR-018). Rollback re-points both PROD aliases.
+- Zero-cost policy recorded in CLAUDE.md (hard rule 0), DECISIONS.md, PROJECT_STATUS.md and HANDOVER.md.
+### Added
+- Free official Saudi sources listed for counsel in LEGAL_CLARIFICATION_REQUEST.md (no conclusion drawn).
+### Fixed
+- `deploy.sh`: in proxied sessions, export `NODE_USE_ENV_PROXY=1` so the smoke test's Node fetch uses the proxy.
+### Results
+- Local 22/22, 142/142, 28/28, 42/42; deployments TEST dpl_8PTGYUKGArhqA379a71ti7oMnqKD, UAT dpl_5QfE3C2at4ifVEafjRUYkqCAPaPu, PROD dpl_HX2iyd8irF59TT7XPSqL4pTmN5E5; smoke 28/28 ×3; remote UAT PROD 42/42; anonymous 60/60. No expensive CI dispatched (Actions allowance not verifiable from the session). Expenditure USD 0.00.
+
+## [Unreleased → lab-v1.2.0] — 2026-12-07 (identity decisions, deployment gates, LIO-013.04 preparation)
 ### Added
 - `scripts/studio/promote.sh` (TEST → UAT → PROD, validates the request first, stops at the first failure) and `tests/studio/deploy-gate.test.js` (7 regression tests: failed UAT/TEST stops promotion, out-of-order refused, tampered artifact refused, missing secret BLOCKED, smoke test fails on an unprotected site); run in `website.yml` and `studio-deploy.yml`.
 - NETWORK_IDENTITY_SPEC §8: line references re-verified, IANA ports unassigned (PASS), ticker impact (display only), exact LIO-013.04 change list.

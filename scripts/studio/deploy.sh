@@ -54,4 +54,6 @@ else
 fi
 
 # 4. Smoke test (waits, bounded, until the new commit is served); its exit code is the result.
+# Node's built-in fetch ignores HTTPS_PROXY unless asked (proxied agent sessions); no effect without a proxy.
+[ -n "${HTTPS_PROXY:-}" ] && export NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1
 node "$repo/tests/studio/remote-smoke.js" --url "https://$host/" --env "$ENV" --commit "$commit" --version "$version" --wait 180

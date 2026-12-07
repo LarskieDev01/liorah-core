@@ -42,13 +42,15 @@ LIORAH design. SIMULATION ONLY. NO MONETARY VALUE. NOT A LIVE CRYPTOCURRENCY NET
 independent of LIORAH Core v0.1.0 Research Edition, which is not implemented (legal gate LIO-009 open).
 
 ### Hosting (ADR-017)
-| Environment | Vercel project | URL (owner login required) | Current deployment (2026-12-07, Liorah Lab v1.1.0) |
+| Environment | Vercel project | URL (owner login required; old alias still served) | Current deployment (2026-12-07, Liorah Lab v1.2.0) |
 |---|---|---|---|
-| TEST | `liorah-studio-test` | https://liorah-studio-test.vercel.app/ | `dpl_GBrSHK4xyw8F3ve2MHicPyYBPciK` |
-| UAT | `liorah-studio-uat` | https://liorah-studio-uat.vercel.app/ | `dpl_2QCRiYby5EPEWE9XBQiVrCEwss5p` |
-| PROD | `liorah-studio` | https://liorah-studio.vercel.app/ | `dpl_HeqHwhzUpvf5tgNrdnfza7Z3vUMD` |
+| TEST | `liorah-studio-test` | https://liorahprotocol-test.vercel.app/ (old: liorah-studio-test.vercel.app) | `dpl_8PTGYUKGArhqA379a71ti7oMnqKD` |
+| UAT | `liorah-studio-uat` | https://liorahprotocol-uat.vercel.app/ (old: liorah-studio-uat.vercel.app) | `dpl_5QfE3C2at4ifVEafjRUYkqCAPaPu` |
+| PROD | `liorah-studio` | https://liorahprotocol.vercel.app/ (old: liorah-studio.vercel.app) | `dpl_HX2iyd8irF59TT7XPSqL4pTmN5E5` |
 
-Released artifact v1.1.0: commit `3083a66e6ee48f300a485de5f00c07f9fd717265`, sha256 `f21d8f838e6a961b959c258e596718c71f3b038573409c20ab2e48cfa4b6a08a`. Rollback targets: v1.0.0 (`c0dffc9`) TEST
+The `liorahprotocol*` names are free project domains on `vercel.app` (ADR-020); no domain is purchased.
+
+Released artifact v1.2.0: commit `5049298202e0da3db7f41630c9cedd75f8cc5c95`, sha256 `0c01322be62d2e027a6e8c99d8378268f1c6eeefee37dd36f6d1151f32268c87`. Rollback targets: v1.1.0 (`3083a66`) TEST `dpl_GBrSHK4xyw8F3ve2MHicPyYBPciK`, UAT `dpl_2QCRiYby5EPEWE9XBQiVrCEwss5p`, PROD `dpl_HeqHwhzUpvf5tgNrdnfza7Z3vUMD`; v1.0.0 (`c0dffc9`) TEST
 `dpl_C3CcxD67wSXEPuXKVJ7QawXhx3yJ`, UAT `dpl_C1GYRkYJo8CJ96EEFzxRXtJM5LM7`, PROD `dpl_4jbJ872U7EqRyWEJAfPdfqjqLBHG`.
 Previous release-candidate deployments (commit `77f43e7`, kept for rollback): TEST `dpl_H5126CakFS6c1m2wW4awBM8WiEBw`,
 UAT `dpl_9NU5AKQdabMpoHrbKDZhpXNkp8Zi`, PROD `dpl_E44gCXkqRbUSPF7ncHqUKTsiw58n`.
@@ -78,7 +80,7 @@ stopped; after the retry change, all three environments pass 28/28.
 |---|---|---|
 | `test` | Static checks, html-validate, engine, browser, a11y and studio UAT tests; packages `studio-dist` once; deploys to TEST; smoke test | All tests pass |
 | `uat` / `prod` | Downloads `studio-dist` from `artifact_run_id`, verifies the artifact hash, deploys, smoke test | Source run must be a successful `studio-deploy` run; project must have All Deployments protection; `studio-prod` should require owner approval |
-| `rollback` | Re-points `liorah-studio.vercel.app` to `rollback_deployment_id` | `studio-prod` environment |
+| `rollback` | Re-points `liorahprotocol.vercel.app` and `liorah-studio.vercel.app` to `rollback_deployment_id` | `studio-prod` environment |
 
 CI status (2026-12-06, run 47692341002 on `c0dffc9`): build, tests and packaging **PASS**; deploy step **BLOCKED**:
 the GitHub environments have no Vercel secrets (the agent proxy cannot write GitHub secrets or environments). Until the
@@ -95,7 +97,7 @@ for `studio-prod` add yourself as required reviewer; add the secrets below to ea
 
 ### Rollback
 Re-point the production alias to an earlier READY deployment of project `liorah-studio`:
-`POST https://api.vercel.com/v2/deployments/<dpl_id>/aliases {"alias":"liorah-studio.vercel.app"}`
+`POST https://api.vercel.com/v2/deployments/<dpl_id>/aliases {"alias":"liorahprotocol.vercel.app"}` (repeat with `liorah-studio.vercel.app`)
 (or `studio-deploy.yml` with target `rollback`, or the Vercel dashboard "Instant Rollback"). Then rerun the smoke test.
 Drill (2026-12-06, TEST): alias moved to `dpl_H5126…` → smoke PASS against commit `77f43e7`; moved back to `dpl_C3CcxD67wSXEPuXKVJ7QawXhx3yJ` →
 smoke PASS against `c0dffc9`. Edge caches converge within seconds; 10/10 sampled requests per environment then served
@@ -108,6 +110,15 @@ smoke PASS against `c0dffc9`. Edge caches converge within seconds; 10/10 sampled
   then update `VERCEL_AUTOMATION_BYPASS_SECRET` in that project's GitHub environment. A bypass secret gives read
   access to one project only; revoke it immediately if exposed.
 - Rotate at least on every personnel or device change and after any suspected exposure.
+
+### Verification evidence (2026-12-07, Liorah Lab v1.2.0, commit `5049298`)
+- Local: engine + deploy-gate 22/22, website browser QA 142/142, a11y 28/28, Liorah Lab UAT 42/42, html-validate PASS, scan PASS.
+- `promote.sh` exit 0: TEST (already serving the artifact, upload skipped), UAT, PROD; smoke 28/28 each against the new
+  `liorahprotocol*` hosts. First attempts failed closed (new hosts not yet allowed, then Node fetch bypassing the session
+  proxy, fixed by `NODE_USE_ENV_PROXY=1` in `deploy.sh`); nothing was promoted past a failure.
+- Remote UAT on PROD via https://liorahprotocol.vercel.app/ (peers TEST, UAT on the new hosts): 42/42.
+- Anonymous GET of 5 paths on 12 hosts (3 new, 3 old, 3 team aliases, 3 newest generated deployment URLs): 60/60 redirected to Vercel login.
+- Owner UAT sign-off: NOT EXECUTED.
 
 ### Verification evidence (2026-12-07, Liorah Lab v1.1.0, commit `3083a66`)
 - Local: engine 15/15, website browser QA 142/142, a11y 28/28, Liorah Lab UAT 42/42, html-validate PASS, scan PASS.
@@ -132,4 +143,4 @@ smoke PASS against `c0dffc9`. Edge caches converge within seconds; 10/10 sampled
 - The three nodes are logical models in one browser tab; they prove nothing about real P2P behaviour or decentralization.
 - Mining is bounded demonstration hashing at an educational target in a Web Worker; it is not a hashrate.
 - After a deployment or rollback, the edge may serve the previous version for a few seconds.
-- Cost: Vercel Hobby, $0; static files only (no functions). Hobby is for non-commercial use, which matches this project.
+- Cost: Vercel Hobby, $0 (ADR-020: no upgrade; if equivalent protection ever requires payment, keep the existing protected deployment); static files only (no functions). Hobby is for non-commercial use, which matches this project.
