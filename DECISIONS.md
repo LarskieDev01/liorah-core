@@ -99,3 +99,15 @@ Authentication and Protection Bypass for Automation are available on all plans. 
 preview URLs by default but needs separate configuration for the production `pages.dev` domain, and would sit next
 to the owner's Cloudflare portfolio. Decision: three private Vercel projects (TEST, UAT, PROD), not Git-linked,
 deployed from one verified artifact; the Cloudflare Workers & Pages GitHub app is not used for LIORAH.
+
+## ADR-018 Permanent identity, Liorah Lab and domain (2026-12-07, owner directive; domain purchase awaits owner approval)
+- Website title "LIORAH — Peer-to-Peer Digital Currency Research"; primary navigation Home, Whitepaper, Technology,
+  Download, Source Code, Documentation, Liorah Lab, Development Status (About, Monetary Policy, Roadmap, Legal in the footer).
+- "LIORAH Research Studio v1.0.0" is renamed **Liorah Lab** (v1.1.0, `lab.html`); Vercel project names and browser
+  storage namespaces (`liorah-studio:*`) are unchanged so URLs and saved sessions survive.
+- Domains (2026-12-07): `liorah.org` and `liorah.net` are registered by a third party (registry RDAP: active, created
+  2026-08-02, registrar DomainRegistry.com LLC; not in the owner's Vercel account). Available via Vercel Registrar:
+  `liorah.network` $7.99 first year / $32.50 renewal; `liorahprotocol.org` $9.99 / $10.99; `liorah.io` $14.99 / $66.70.
+  Recommendation: **liorahprotocol.org** (lowest multi-year cost, .org as preferred). Not purchased.
+- Preliminary name conflicts (web search, not legal clearance): ticker `LIO` is used by at least two existing tokens;
+  a token named "Liora" (LIORA) exists on Tron; the third-party holding of liorah.org/.net. For counsel (LIO-009 table).

@@ -60,9 +60,9 @@ Last results (v32.1, unmodified):
 - Website: all PASS.
 - CI 2026-12-06: full PASS (unit 376/0/0, functional 285/0/17); sanitizers unit 376/0/0, functional 3 RPC timeouts resolved with timeout factor 4 (targeted re-run 47692169191: 3/3 PASS, no sanitizer findings); fuzz smoke 237/237 PASS. See UPSTREAM_VERIFICATION.md.
 
-## LIORAH Research Studio v1.0.0 (deployed privately, 2026-12-06)
+## Liorah Lab v1.1.0 (formerly Research Studio v1.0.0; deployed privately, 2026-12-07)
 - PROD https://liorah-studio.vercel.app/ · UAT https://liorah-studio-uat.vercel.app/ · TEST https://liorah-studio-test.vercel.app/ (Vercel login required).
-- Release commit `c0dffc9` (artifact `1d4e055a…`), deployments TEST `dpl_C3CcxD67wSXEPuXKVJ7QawXhx3yJ`, UAT `dpl_C1GYRkYJo8CJ96EEFzxRXtJM5LM7`, PROD `dpl_4jbJ872U7EqRyWEJAfPdfqjqLBHG`. Automated: local 42/42, remote UAT 42/42 on UAT and PROD, smoke 25/25 ×3, anonymous 60/60. Owner UAT sign-off pending (checklist in Studio → Testing & UAT). GitHub deploy automation BLOCKED until the owner adds environment secrets (table in RELEASE_PROCESS). Configuration, rollback, evidence: `doc/liorah/RELEASE_PROCESS.md` (Research Studio section), ADR-017.
+- Release commit `3083a66` (artifact `f21d8f83…`), deployments TEST `dpl_GBrSHK4xyw8F3ve2MHicPyYBPciK`, UAT `dpl_2QCRiYby5EPEWE9XBQiVrCEwss5p`, PROD `dpl_HeqHwhzUpvf5tgNrdnfza7Z3vUMD`. Promote with `scripts/studio/deploy.sh <dist> TEST|UAT|PROD` (fails closed). Automated: local 42/42, PROD remote UAT 42/42, smoke 28/28 ×3, anonymous 30/30. Owner UAT sign-off pending. GitHub deploy automation BLOCKED until the owner adds environment secrets (RELEASE_PROCESS). Domain: ADR-018 (recommended liorahprotocol.org, not purchased).
 - Redeploy from a session: build, `python3 scripts/studio/package.py --out dist --commit <sha> ...`, write `assets/data/environment.json`, `vercel deploy --prod` with the project id; then `tests/studio/remote-smoke.js`.
 
 ## Known defects and limitations

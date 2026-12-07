@@ -1,4 +1,4 @@
-# PROJECT STATUS — last verified 2026-12-06 (foundation on Bitcoin Core v32.1; Research Studio v1.0.0 deployed privately)
+# PROJECT STATUS — last verified 2026-12-07 (foundation on Bitcoin Core v32.1; Liorah Lab v1.1.0 deployed privately)
 
 **Development model: cloud-first.** All LIORAH work runs in Claude's managed cloud development environment. The owner's personal computer is not used, inspected or required. No local installation of WSL2, Ubuntu, Docker, Python or Git is needed. (Supersedes the earlier requirement to inspect the owner's workstation.)
 
@@ -23,16 +23,24 @@
 ## Separate release statuses
 | Product | Status |
 |---|---|
-| Research Studio website (informational pages) | PASS, deployed privately (TEST/UAT/PROD on Vercel) |
-| Research Studio simulation application v1.0.0 | PASS (automated: local 42/42, remote UAT 42/42 on UAT and PROD, smoke 25/25 ×3, anonymous 60/60); owner UAT sign-off: NOT EXECUTED |
-| Research Studio GitHub deploy automation | build/test PASS in CI; deploy BLOCKED until owner adds GitHub environment secrets |
+| LIORAH website (informational pages, new navigation) | PASS, deployed privately (TEST/UAT/PROD on Vercel); custom domain not registered (awaiting owner approval, ADR-018) |
+| Liorah Lab v1.1.0 (formerly Research Studio v1.0.0) | PASS (automated 2026-12-07: local 42/42, remote UAT on PROD 42/42, smoke 28/28 ×3, anonymous 30/30); owner UAT sign-off: NOT EXECUTED |
+| Liorah Lab GitHub deploy automation (`deploy.sh`) | build/test PASS in CI; deploy BLOCKED until owner adds GitHub environment secrets |
 | LIORAH Core v0.1.0 Research Edition (native protocol) | NOT IMPLEMENTED; LIO-013.04 BLOCKED by legal gate LIO-009 |
 | Mainnet readiness | NOT APPLICABLE (no network authorized) |
 
 ## Owner UAT sign-off (to be filled in by the owner only)
 | Check | Result | Date |
 |---|---|---|
-| Owner UAT checklist (Studio → Testing & UAT), 12 checks | NOT EXECUTED | — |
+| Owner UAT checklist (Liorah Lab → Testing & UAT), 12 checks | NOT EXECUTED | — |
+
+## Owner gates (record evidence here; none recorded as of 2026-12-07)
+| Gate | Status |
+|---|---|
+| LIO-009 legal scope clarification (written) | NOT RECORDED: native work LIO-013.04+ stays BLOCKED |
+| Owner authorization for native implementation within that scope | NOT RECORDED |
+| Approved LIO-011 whitepaper manuscript | NOT IN REPOSITORY: website shows the generated draft |
+| Domain purchase (recommended liorahprotocol.org) | NOT APPROVED |
 
 ## Outstanding documentation requirements
 1. Import the complete owner-approved manuscripts LIO-001 to LIO-013 into `doc/liorah/`. The current files are clearly labelled **summaries**.

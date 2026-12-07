@@ -37,8 +37,11 @@ const accessBlocked = (r) => r.status === 401 || r.status === 403 || ((r.status 
     }
     rec(`expected commit served within ${WAIT_S} s`, seen === COMMIT ? 'PASS' : 'FAIL', String(seen));
   }
-  for (const p of ['', 'lab.html', 'assets/js/sim/engine.js', 'assets/js/sim/worker.js', 'assets/js/studio.js', 'assets/css/studio.css', 'whitepaper.html', 'status.html']) {
-    const r = await get(p); rec(`authorized GET /${p}`, r.status === 200 ? 'PASS' : 'FAIL', `HTTP ${r.status}`);
+  for (const p of ['', 'lab.html', 'download.html', 'source.html', 'assets/js/sim/engine.js', 'assets/js/sim/worker.js', 'assets/js/studio.js', 'assets/css/studio.css', 'whitepaper.html', 'status.html']) {
+    // Bounded tolerance for edge propagation of new paths: up to 3 attempts, 5 s apart; a persistent error still fails.
+    let r, tries = 0;
+    do { if (tries) await new Promise((res) => setTimeout(res, 5000)); r = await get(p); tries++; } while (r.status !== 200 && tries < 3);
+    rec(`authorized GET /${p}`, r.status === 200 ? 'PASS' : 'FAIL', `HTTP ${r.status}${tries > 1 ? ` after ${tries} attempts` : ''}`);
   }
   const studio = await (await get('lab.html')).text();
   rec('simulation label present', studio.includes('SIMULATION ONLY. NO MONETARY VALUE. NOT A LIVE CRYPTOCURRENCY NETWORK.') ? 'PASS' : 'FAIL');

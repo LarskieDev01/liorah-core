@@ -50,7 +50,7 @@ else
     echo "deploy attempt $attempt failed: $(grep -iE 'error' "$work.log" | head -2)" >&2; sleep $((attempt * 10))
   done
   [ "$ok" = 1 ] || { echo "FAIL: deployment to $ENV failed after 3 attempts" >&2; exit 1; }
-  echo "deployed $(tail -1 "$work.url")"
+  echo "deployed $(grep -oE "https://[a-z0-9.-]+\.vercel\.app" "$work.url" "$work.log" | head -1 | cut -d: -f2-)"
 fi
 
 # 4. Smoke test (waits, bounded, until the new commit is served); its exit code is the result.
