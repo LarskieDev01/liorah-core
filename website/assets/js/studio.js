@@ -9,7 +9,7 @@
   const $ = (sel, root) => (root || document).querySelector(sel);
   const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
   const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const lio = (v) => S.formatLio(v) + ' LIO';
+  const lio = (v) => S.formatLio(v) + ' LIRH';
   const short = (h, n = 12) => (h ? h.slice(0, n) + '…' : '—');
   const NODES = ['A', 'B', 'C'];
   const MODULES = ['dashboard', 'simulator', 'mining', 'wallets', 'transactions', 'explorer', 'network', 'consensus', 'testing', 'release', 'history'];
@@ -22,14 +22,14 @@
     //   liorah-studio-test.vercel.app -> TEST, liorah-studio-uat.vercel.app -> UAT, liorah-studio.vercel.app -> PROD.
     // Generated deployment URLs keep the project prefix (liorah-studio-test-<hash>-<scope>.vercel.app).
     const first = h.split('.')[0];
-    if (first === 'test' || /^liorah-studio-test(-|$)/.test(first)) return 'TEST';
-    if (first === 'uat' || /^liorah-studio-uat(-|$)/.test(first)) return 'UAT';
+    if (first === 'test' || /^(liorah-studio|liorahprotocol)-test(-|$)/.test(first)) return 'TEST';
+    if (first === 'uat' || /^(liorah-studio|liorahprotocol)-uat(-|$)/.test(first)) return 'UAT';
     return 'PROD';
   }
   // Deployment metadata (assets/data/environment.json, written per environment at deploy time) takes
   // precedence; the hostname is the fallback for local runs and aliases.
   let ENV = detectEnv();
-  let build = { version: '1.1.0', commit: null, builtAt: null, artifact: null, tests: null, uat: null, provider: null };
+  let build = { version: '1.2.0', commit: null, builtAt: null, artifact: null, tests: null, uat: null, provider: null };
 
   // ------------------------------------------------------------ persistence (IndexedDB, per environment)
   const Store = {
@@ -156,7 +156,7 @@
     return `<div class="grid grid--2">
       <article class="card"><h3>Environment</h3>${kv([['Environment', `<span class="env-badge env-${ENV.toLowerCase()}">${ENV}</span>`], ['Storage namespace', `<code>${esc(Store.name)}</code>`], ['Hosting', esc(build.provider || 'Not recorded in this build')]])}</article>
       <article class="card"><h3>Build</h3>${kv([['Lab version', 'v' + esc(build.version)], ['Commit', build.commit ? `<code>${esc(build.commit.slice(0, 12))}</code>` : '<span class="pending">Not generated (source build)</span>'], ['Deployed / built', build.builtAt ? esc(build.builtAt) : '<span class="pending">Not generated</span>'], ['Engine', 'v' + S.ENGINE_VERSION]])}</article>
-      <article class="card"><h3>Simulation</h3>${kv([['Mode', esc(sim.params.label)], ['Height (node A)', String(n.height)], ['Transactions', String(s.txCount)], ['Spendable issued', lio(s.utxoTotal)], ['Scheduled to height', lio(s.scheduledSpendable) + ' <span class="muted">+ 50 LIO unspendable simulated genesis</span>'], ['Conservation', badge(s.conserved && s.withinSchedule ? 'PASS' : 'FAIL')]])}</article>
+      <article class="card"><h3>Simulation</h3>${kv([['Mode', esc(sim.params.label)], ['Height (node A)', String(n.height)], ['Transactions', String(s.txCount)], ['Spendable issued', lio(s.utxoTotal)], ['Scheduled to height', lio(s.scheduledSpendable) + ' <span class="muted">+ 50 LIRH unspendable simulated genesis</span>'], ['Conservation', badge(s.conserved && s.withinSchedule ? 'PASS' : 'FAIL')]])}</article>
       <article class="card"><h3>Nodes</h3>${table(['Node', 'Status', 'Height', 'Tip', 'Mempool'], NODES.map((x) => { const d = sim.nodes[x]; return [x, d.online ? 'online' : '<span class="warn">outage</span>', String(d.height), `<code>${short(d.tip)}</code>`, String(d.mempool.size)]; }), '')}<p>${sim.network.converged() ? badge('PASS') + ' online nodes agree on the tip' : '<span class="warn">Nodes disagree on the tip — sync or deliver messages</span>'}</p></article>
       <article class="card"><h3>Verification</h3>${kv([['Consensus &amp; Security Lab', lab], ['Automated tests (CI)', tests], ['Owner UAT sign-off', badge('NOT RECORDED')]])}</article>
       <article class="card"><h3>Release</h3>${kv([['Product', 'Liorah Lab v' + esc(build.version)], ['Separate from', 'LIORAH Core v0.1.0 Research Edition (not released)'], ['Release status', esc(build.release || 'Not recorded in this build')]])}</article>
@@ -173,7 +173,7 @@
         <label for="init-seed">Deterministic seed</label><input id="init-seed" type="text" maxlength="64" value="liorah-research-studio" required>
         <button class="btn btn--primary" type="submit">Initialise new simulation</button>
         <p class="muted small">Same seed and parameters give the same simulated genesis and wallet identifiers. Replaces the current session after confirmation.</p></form>
-      <article class="card"><h3>Supply tracking (node ${ui.node})</h3>${kv([['Mode', esc(sim.params.label)], ['Height', String(s.height)], ['Subsidy at next block', lio(S.subsidy(s.height + 1, sim.params))], ['Simulated genesis output', '50 LIO, OP_RETURN, not in UTXO set'], ['UTXO total', lio(s.utxoTotal)], ['Coinbase outputs', lio(s.coinbaseOut)], ['Fees paid', lio(s.fees)], ['Scheduled (spendable) to height', lio(s.scheduledSpendable)], ['Conservation (UTXO = coinbase − fees)', badge(s.conserved ? 'PASS' : 'FAIL')], ['Within schedule', badge(s.withinSchedule ? 'PASS' : 'FAIL')]])}
+      <article class="card"><h3>Supply tracking (node ${ui.node})</h3>${kv([['Mode', esc(sim.params.label)], ['Height', String(s.height)], ['Subsidy at next block', lio(S.subsidy(s.height + 1, sim.params))], ['Simulated genesis output', '50 LIRH, OP_RETURN, not in UTXO set'], ['UTXO total', lio(s.utxoTotal)], ['Coinbase outputs', lio(s.coinbaseOut)], ['Fees paid', lio(s.fees)], ['Scheduled (spendable) to height', lio(s.scheduledSpendable)], ['Conservation (UTXO = coinbase − fees)', badge(s.conserved ? 'PASS' : 'FAIL')], ['Within schedule', badge(s.withinSchedule ? 'PASS' : 'FAIL')]])}
         <div class="btn-row"><button type="button" class="btn" data-act="validate">Validate all chains</button></div><div id="validate-out" aria-live="polite">${ui.validate || ''}</div></article>
     </div>
     <article class="card"><h3>Chain of node <select id="sim-node" aria-label="Node">${nodeOptions(ui.node)}</select></h3>${table(['Height', 'Hash', 'Previous', 'Txs', 'Bits', 'Nonce', 'Simulated time (UTC)'], chain, 'No blocks')}
@@ -225,8 +225,8 @@
       <label for="tx-from">From</label><select id="tx-from">${walletOptions(sim.wallets[0].address)}</select>
       <label for="tx-to">To (wallet or simulated identifier)</label><input id="tx-to" type="text" list="tx-to-list" value="${sim.wallets[1].address}" autocomplete="off" spellcheck="false">
       <datalist id="tx-to-list">${sim.wallets.map((w) => `<option value="${w.address}">${esc(w.name)}</option>`).join('')}</datalist>
-      <label for="tx-amount">Amount (LIO, up to 8 decimals)</label><input id="tx-amount" type="text" inputmode="decimal" value="10" autocomplete="off">
-      <label for="tx-fee">Fee (LIO)</label><input id="tx-fee" type="text" inputmode="decimal" value="0.0001" autocomplete="off">
+      <label for="tx-amount">Amount (LIRH, up to 8 decimals)</label><input id="tx-amount" type="text" inputmode="decimal" value="10" autocomplete="off">
+      <label for="tx-fee">Fee (LIRH)</label><input id="tx-fee" type="text" inputmode="decimal" value="0.0001" autocomplete="off">
       <div class="btn-row"><button class="btn btn--primary" type="submit">Validate and submit</button><button class="btn" type="button" data-act="double-spend"${lastTx ? '' : ' disabled'}>Attempt duplicate spend of last tx</button><button class="btn" type="button" data-act="confirm">Confirm: mine 1 block</button></div></form>
       <div class="card" id="tx-result" aria-live="polite"><h3>Validation</h3>${r ? `<p>${r.ok ? badge('PASS') + ' Pending in mempool: ' + txLink(r.txid) : badge('FAIL') + ' Rejected: <code>' + esc(r.error) + '</code>'}</p>${checksList(r.checks)}${r.ok ? kv([['Amount', lio(r.amount)], ['Fee', lio(r.fee)], ['Change', lio(r.change)]]) : ''}` : '<p class="muted">Submit a transfer to see each validation step.</p>'}</div></div>
       <article class="card"><h3>Pending on node ${ui.node} (${n.mempool.size})</h3>${table(['Txid', 'From', 'Outputs total', 'State'], pendingRows, 'No pending transactions')}</article>`;
@@ -236,7 +236,7 @@
     const tx = info.tx;
     const ins = tx.coinbase ? [[`coinbase (height ${tx.coinbase.height})`, esc(tx.coinbase.tag), '']] : tx.inputs.map((i) => [`<code>${short(i.txid)}:${i.vout}</code>`, esc(sim.walletName(i.owner) || i.owner), '']);
     const outs = tx.outputs.map((o, k) => [String(k), o.script ? 'OP_RETURN (unspendable)' : esc(sim.walletName(o.address) || o.address), S.formatLio(o.value)]);
-    return `<h3>Transaction</h3>${kv([['Txid', `<code class="break">${id}</code>`], ['Status', info.confirmations ? `${info.confirmations} confirmation(s), block ${blockLink(info.block, String(info.height))}` : 'pending (mempool)']])}${table(['Input', 'Owner / tag', ''], ins, '')}${table(['#', 'Recipient', 'Value (LIO)'], outs, '')}`;
+    return `<h3>Transaction</h3>${kv([['Txid', `<code class="break">${id}</code>`], ['Status', info.confirmations ? `${info.confirmations} confirmation(s), block ${blockLink(info.block, String(info.height))}` : 'pending (mempool)']])}${table(['Input', 'Owner / tag', ''], ins, '')}${table(['#', 'Recipient', 'Value (LIRH)'], outs, '')}`;
   }
   R.explorer = () => {
     const n = sim.nodes[ui.node]; const res = sim.search(ui.node, ui.search); let out = '';
@@ -246,11 +246,11 @@
     else if (res.kind === 'block') {
       const e = res.entry, h = e.block.header; const active = n.chain().includes(e.hash);
       out = `<h3>Block ${e.height}${active ? '' : ' (not on active chain)'}</h3>${kv([['Hash', `<code class="break">${e.hash}</code>`], ['Previous', h.prev === '0'.repeat(64) ? 'none (simulated genesis)' : blockLink(h.prev)], ['Merkle root', `<code class="break">${h.merkle}</code>`], ['Bits / nonce', `${h.bits} / ${h.nonce}`], ['Confirmations', active ? String(n.height - e.height + 1) : '0'], ['Fees', lio(e.fees)]])}
-        ${table(['Txid', 'Kind', 'Outputs (LIO)'], e.block.txs.map((t) => [txLink(S.txid(t)), t.coinbase ? (e.height === 0 ? 'simulated genesis coinbase' : 'coinbase') : 'transfer', S.formatLio(t.outputs.reduce((a, o) => a + o.value, 0n))]), '')}`;
+        ${table(['Txid', 'Kind', 'Outputs (LIRH)'], e.block.txs.map((t) => [txLink(S.txid(t)), t.coinbase ? (e.height === 0 ? 'simulated genesis coinbase' : 'coinbase') : 'transfer', S.formatLio(t.outputs.reduce((a, o) => a + o.value, 0n))]), '')}`;
     } else if (res.kind === 'tx') out = renderTxDetail(n, res.txid, res.info);
     else if (res.kind === 'wallet') {
       const v = S.walletView(n, res.address); const hist = S.walletHistory(n, res.address).slice(0, 20);
-      out = `<h3>${esc(sim.walletName(res.address) || 'Simulated identifier')}</h3><p class="mono small break">${res.address}</p>${kv([['Spendable', lio(v.spendable)], ['Immature', lio(v.immature)], ['Pending incoming', lio(v.pendingIn)]])}${table(['Tx', 'Height', 'Net (LIO)'], hist.map((r) => [txLink(r.txid), r.height == null ? 'pending' : String(r.height), S.formatLio(r.net)]), 'No transactions for this identifier')}`;
+      out = `<h3>${esc(sim.walletName(res.address) || 'Simulated identifier')}</h3><p class="mono small break">${res.address}</p>${kv([['Spendable', lio(v.spendable)], ['Immature', lio(v.immature)], ['Pending incoming', lio(v.pendingIn)]])}${table(['Tx', 'Height', 'Net (LIRH)'], hist.map((r) => [txLink(r.txid), r.height == null ? 'pending' : String(r.height), S.formatLio(r.net)]), 'No transactions for this identifier')}`;
     }
     const recent = n.chain().slice(-8).reverse().map((h) => { const e = n.index.get(h); return [blockLink(h, String(e.height)), `<code>${short(h)}</code>`, String(e.block.txs.length)]; });
     return `<form class="card search-form" id="explorer-form" role="search"><div class="btn-row"><label for="explorer-node">Node</label><select id="explorer-node">${nodeOptions(ui.node)}</select></div>
@@ -277,7 +277,7 @@
     <div class="btn-row"><button type="button" class="btn btn--primary" data-act="run-consensus">Run all scenarios</button></div>
     <div aria-live="polite">${consensus ? `<p>${consensus.filter((r) => r.status === 'PASS').length}/${consensus.length} passed.</p>` + table(['ID', 'Scenario', 'Expected', 'Observed', 'Result'], consensus.map((r) => [r.id, esc(r.name), esc(r.expected), `<code class="break">${esc(r.observed)}</code>`, badge(r.status)]), '') : '<p class="muted">Not run in this session.</p>'}</div>`;
 
-  const UAT = ['Authorized load works', 'Anonymous access is blocked', 'Clean simulator state', 'Mine to maturity gives a correct balance', 'Send 10 LIO A→B; it goes pending',
+  const UAT = ['Authorized load works', 'Anonymous access is blocked', 'Clean simulator state', 'Mine to maturity gives a correct balance', 'Send 10 LIRH A→B; it goes pending',
     'Confirm; amounts, fee and change are correct', 'Invalid or duplicate spend rejected with balances unchanged', 'Explorer finds the transaction', 'Node disconnect and reconnect',
     'Refresh keeps the session', 'Mobile works', 'TEST/UAT/PROD metadata and storage are separated'];
   // Owner UAT checklist: steps and expected outcomes match the automated suite (tests/studio/studio-uat.js).
@@ -285,10 +285,10 @@
     ['Owner login', 'Open the PROD URL in a signed-out browser, then sign in with your Vercel account.', 'Signed out: Vercel login page, no LIORAH content. Signed in: Liorah Lab loads with the PROD badge.'],
     ['Dashboard', 'Open Dashboard.', 'Version 1.0.0, environment PROD, source commit and build time shown; simulated height 0 on a clean session; the simulation label is visible.'],
     ['Block generation', 'Mining Lab: set batch to 100, choose "Mine batch".', 'Height 100 on nodes A, B and C; each block shows previous hash, Merkle root, nonce and target.'],
-    ['Coinbase maturity', 'Wallet Lab after 100 blocks.', 'Wallet A: spendable 50.00000000 LIO, immature 4950.00000000 LIO (a reward matures after 100 blocks).'],
+    ['Coinbase maturity', 'Wallet Lab after 100 blocks.', 'Wallet A: spendable 50.00000000 LIRH, immature 4950.00000000 LIRH (a reward matures after 100 blocks).'],
     ['Wallet creation', 'Wallet Lab: "Add simulated wallet".', 'Wallet C appears with a simulated identifier and 0 balance (identifiers are not real addresses).'],
-    ['Transfer of 10 simulated LIO', 'Transaction Lab: Wallet A to Wallet B, amount 10, fee 0.0001, submit.', 'Accepted, "Pending in mempool" on all nodes; change 39.99990000 LIO; fee 0.00010000 LIO.'],
-    ['Transaction confirmation', '"Confirm: mine 1 block".', 'Block 101 contains the transaction; Wallet B +10 LIO; coinbase 50.0001 LIO; supply conserved.'],
+    ['Transfer of 10 simulated LIRH', 'Transaction Lab: Wallet A to Wallet B, amount 10, fee 0.0001, submit.', 'Accepted, "Pending in mempool" on all nodes; change 39.99990000 LIRH; fee 0.00010000 LIRH.'],
+    ['Transaction confirmation', '"Confirm: mine 1 block".', 'Block 101 contains the transaction; Wallet B +10 LIRH; coinbase 50.0001 LIRH; supply conserved.'],
     ['Invalid transaction rejection', 'Submit amount 0, an amount above the balance, or "Attempt duplicate spend of last tx".', 'Rejected with a reason code; balances unchanged.'],
     ['Explorer search', 'Block Explorer: search the txid, then height 101, then "zzz".', 'Transaction with 1 confirmation; Block 101; "Invalid query" for bad input.'],
     ['Node synchronization', 'Network Lab: disconnect A-B and A-C, mine on C, reconnect.', 'While split A stays at 101 and C reaches 102; after reconnect all nodes converge on 102.'],

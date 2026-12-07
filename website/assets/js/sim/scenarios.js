@@ -22,7 +22,7 @@
   const REF = S.makeParams('reference', 8);
 
   const SCENARIOS = [
-    { id: 'CSL-01', name: 'Halving boundaries (reference mode)', expected: '50, 50, 25, 25, 0.00000001, 0 LIO at heights 0, 209999, 210000, 419999, 6929999, 6930000',
+    { id: 'CSL-01', name: 'Halving boundaries (reference mode)', expected: '50, 50, 25, 25, 0.00000001, 0 LIRH at heights 0, 209999, 210000, 419999, 6929999, 6930000',
       run: () => [0, 209999, 210000, 419999, 6929999, 6930000].map((h) => S.formatLio(S.subsidy(h, REF))).join(', '),
       check: (o) => o === '50.00000000, 50.00000000, 25.00000000, 25.00000000, 0.00000001, 0.00000000' },
     { id: 'CSL-02', name: 'Maximum scheduled issuance', expected: '2,099,999,997,690,000 Lumi total; 2,099,994,997,690,000 spendable',

@@ -7,9 +7,9 @@
 # Never prints credentials.
 set -euo pipefail
 dist=$1; ENV=$2; repo=$(cd "$(dirname "$0")/../.." && pwd)
-case "$ENV" in TEST) project=liorah-studio-test; host=liorah-studio-test.vercel.app ;;
-               UAT)  project=liorah-studio-uat;  host=liorah-studio-uat.vercel.app ;;
-               PROD) project=liorah-studio;      host=liorah-studio.vercel.app ;;
+case "$ENV" in TEST) project=liorah-studio-test; host=liorahprotocol-test.vercel.app ;;
+               UAT)  project=liorah-studio-uat;  host=liorahprotocol-uat.vercel.app ;;
+               PROD) project=liorah-studio;      host=liorahprotocol.vercel.app ;;
                *) echo "unknown environment $ENV" >&2; exit 2 ;; esac
 token=${VERCEL_TOKEN:-proxyinjected}
 api() { curl -fsS --retry 3 --retry-delay 5 -H "Authorization: Bearer $token" "https://api.vercel.com$1"; }
@@ -54,4 +54,6 @@ else
 fi
 
 # 4. Smoke test (waits, bounded, until the new commit is served); its exit code is the result.
+# Node's built-in fetch ignores HTTPS_PROXY unless asked (proxied agent sessions); no effect without a proxy.
+[ -n "${HTTPS_PROXY:-}" ] && export NODE_USE_ENV_PROXY=1 NODE_NO_WARNINGS=1
 node "$repo/tests/studio/remote-smoke.js" --url "https://$host/" --env "$ENV" --commit "$commit" --version "$version" --wait 180

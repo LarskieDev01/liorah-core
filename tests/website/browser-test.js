@@ -95,8 +95,8 @@ function record(name, ok, info) { results.push({ name, ok, info }); console.log(
     const total = await d.textContent('[data-supply-total]');
     const spend = await d.textContent('[data-supply-spendable]');
     const rows = await d.$$eval('[data-halving-table] tr', r => r.length);
-    record('monetary: browser total = 20,999,999.97690000 LIO', total.trim() === '20,999,999.97690000 LIO', total);
-    record('monetary: browser spendable = 20,999,949.97690000 LIO', spend.trim() === '20,999,949.97690000 LIO', spend);
+    record('monetary: browser total = 20,999,999.97690000 LIRH', total.trim() === '20,999,999.97690000 LIRH', total);
+    record('monetary: browser spendable = 20,999,949.97690000 LIRH', spend.trim() === '20,999,949.97690000 LIRH', spend);
     record('monetary: 33 halving eras rendered', rows === 33, String(rows));
     record('monetary: chart svg rendered', await d.isVisible('[data-supply-chart] svg'));
 

@@ -155,6 +155,8 @@ jobs:
           DEPLOYMENT: ${{ inputs.rollback_deployment_id }}
         run: |
           [[ "$DEPLOYMENT" =~ ^dpl_[A-Za-z0-9]+$ ]] || { echo "::error::rollback_deployment_id must be a Vercel deployment id (dpl_...)"; exit 1; }
-          curl -fsS -X POST -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" \
-            -d '{"alias":"liorah-studio.vercel.app"}' "https://api.vercel.com/v2/deployments/$DEPLOYMENT/aliases" \
-            | python3 -c 'import json,sys; r=json.load(sys.stdin); print("alias", r.get("alias"), "->", r.get("uid") or r.get("error"))'
+          for alias in liorahprotocol.vercel.app liorah-studio.vercel.app; do
+            curl -fsS -X POST -H "Authorization: Bearer $VERCEL_TOKEN" -H "Content-Type: application/json" \
+              -d "{\"alias\":\"$alias\"}" "https://api.vercel.com/v2/deployments/$DEPLOYMENT/aliases" \
+              | python3 -c 'import json,sys; r=json.load(sys.stdin); print("alias", r.get("alias"), "->", r.get("uid") or r.get("error"))'
+          done

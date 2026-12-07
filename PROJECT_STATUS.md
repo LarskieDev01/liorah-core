@@ -1,4 +1,6 @@
-# PROJECT STATUS — last verified 2026-12-07 (foundation on Bitcoin Core v32.1; Liorah Lab v1.1.0 deployed privately; LIO-013.04 prepared, gated)
+# PROJECT STATUS — last verified 2026-12-07 (foundation on Bitcoin Core v32.1; Liorah Lab v1.2.0 deployed privately; zero-cost policy ADR-020; LIO-013.04 prepared, gated)
+
+**Budget: USD 0.00 (ADR-020).** No purchases, subscriptions, upgrades, trials, payment details or usage charges. Anything that costs money is deferred. Additional expenditure to date: USD 0.00.
 
 **Development model: cloud-first.** All LIORAH work runs in Claude's managed cloud development environment. The owner's personal computer is not used, inspected or required. No local installation of WSL2, Ubuntu, Docker, Python or Git is needed. (Supersedes the earlier requirement to inspect the owner's workstation.)
 
@@ -23,8 +25,8 @@
 ## Separate release statuses
 | Product | Status |
 |---|---|
-| LIORAH website (informational pages, new navigation) | PASS, deployed privately (TEST/UAT/PROD on Vercel); custom domain not registered (awaiting owner approval, ADR-018) |
-| Liorah Lab v1.1.0 (formerly Research Studio v1.0.0) | PASS (automated 2026-12-07: local 42/42, remote UAT on PROD 42/42, smoke 28/28 ×3, anonymous 30/30); owner UAT sign-off: NOT EXECUTED |
+| LIORAH website (informational pages, new navigation) | PASS, deployed privately (TEST/UAT/PROD on Vercel); no custom domain (purchase withdrawn, ADR-020); free URLs https://liorahprotocol.vercel.app/ (PROD), https://liorahprotocol-uat.vercel.app/, https://liorahprotocol-test.vercel.app/ |
+| Liorah Lab v1.2.0 (ticker LIRH) | PASS (automated 2026-12-07, commit `5049298`, artifact `0c01322be62d…`: local 22/22, 142/142, 28/28, 42/42; smoke 28/28 ×3; remote UAT on PROD via liorahprotocol.vercel.app 42/42; anonymous 60/60 blocked on 12 hosts); owner UAT sign-off: NOT EXECUTED |
 | Liorah Lab GitHub deploy automation (`deploy.sh`) | build/test PASS in CI; deploy BLOCKED until owner adds GitHub environment secrets |
 | LIORAH Core v0.1.0 Research Edition (native protocol) | NOT IMPLEMENTED; LIO-013.04 preparation complete (NETWORK_IDENTITY_SPEC §8: IANA ports PASS, exact change list), implementation BLOCKED by legal gate LIO-009 |
 | Mainnet readiness | NOT APPLICABLE (no network authorized) |
@@ -40,8 +42,9 @@
 | LIO-009 legal scope clarification (written) | NOT RECORDED: native work LIO-013.04+ stays BLOCKED |
 | Owner authorization for native implementation within that scope | NOT RECORDED |
 | Approved LIO-011 whitepaper manuscript | NOT IN REPOSITORY: website shows the generated draft |
-| Domain purchase (liorahprotocol.org, USD 9.99 + any checkout tax; renewal USD 10.99) | NOT APPROVED |
-| Ticker replacement (recommended LIRH, ADR-019) | NOT APPROVED |
+| Domain purchase | NOT APPLICABLE: withdrawn by the zero-cost directive (ADR-020) |
+| Ticker | LIRH approved provisionally by the owner (ADR-020); trademark/name clearance NOT RECORDED |
+| GitHub Actions free allowance and USD 0 spending limit | NOT VERIFIED (billing API not reachable from the session; owner checks Settings → Billing). No expensive workflow dispatched; existing CI evidence reused |
 
 ## Outstanding documentation requirements
 1. Import the complete owner-approved manuscripts LIO-001 to LIO-013 into `doc/liorah/`. The current files are clearly labelled **summaries**.
@@ -50,5 +53,5 @@
 ## Open blockers
 1. **Legal scope clarification** (request drafted: `doc/liorah/LEGAL_CLARIFICATION_REQUEST.md`) gates LIO-013.04 implementation, Genesis generation, mining and any network operation (LIO-009).
 2. Out-of-band signer-key certification is outstanding (low priority; mitigated by multiple independent signatures). Upstream tag refs are not on GitHub (the agent's proxy refuses tag pushes); the commits are in history.
-3. **Name/symbol clearance**: LIO symbol conflicts and LIORAH name/logo IP clearance are unresolved.
+3. **Name/symbol clearance**: LIORAH name, ticker LIRH and logo trademark clearance are unresolved (provisional identity, ADR-020).
 4. **Port review**: 19444/19443 coincide with another project's regtest defaults (ADR-006).

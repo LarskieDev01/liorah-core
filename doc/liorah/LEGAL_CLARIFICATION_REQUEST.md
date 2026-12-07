@@ -36,3 +36,16 @@ Please confirm, for an individual resident in the Kingdom of Saudi Arabia acting
 | 8 | Residency, commercial-registration or activity-licensing duties for items 1–7, including whether non-commercial status matters | Unknown |
 
 Requested output: a written answer per item (permitted / conditions / prohibited), any filing needed, and the conditions under which a public test network or production network could later be considered.
+
+## Appendix: free official Saudi sources found (2026-12-07; for counsel, no conclusion drawn)
+| Source | What it says (as published) |
+|---|---|
+| SAMA news, 12 Aug 2018 (https://www.sama.gov.sa/en-US/News/Pages/news12082018.aspx) | Standing committee warning: virtual currencies are not approved as official currency and no party is licensed for such activities in the Kingdom. |
+| SAMA/Ministry of Finance news, 21 Aug 2019 (https://www.sama.gov.sa/en-US/News/Pages/news21082019.aspx) | Use of the Kingdom's name, currency or emblems to market virtual currencies will face legal action. |
+| CMA press release "Virtual Currencies" (https://cma.gov.sa/en/MediaCenter/PR/Pages/Virtual_Currencies.aspx) | CMA warning on virtual-currency activity (read in full by counsel). |
+| CMA FinTech Lab and Experimental Permit Instructions (https://cma.gov.sa/en/Market/fintech/Pages/default.aspx) | Regulatory sandbox for capital-market fintech; draft update consulted April 2026. |
+| SAMA Rulebook (https://rulebook.sama.gov.sa/) | Official SAMA rule texts, including its sandbox framework. |
+
+None of these addresses a private, non-commercial research network without sales, exchange or public participation;
+that is exactly questions 1-3 of this request. LIORAH must not use the Kingdom's name, currency or emblems in any
+material (2019 statement). Free next step: ask counsel or the regulators' public enquiry channels the 8-item table above.

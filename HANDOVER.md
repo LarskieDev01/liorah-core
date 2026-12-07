@@ -60,15 +60,17 @@ Last results (v32.1, unmodified):
 - Website: all PASS.
 - CI 2026-12-06: full PASS (unit 376/0/0, functional 285/0/17); sanitizers unit 376/0/0, functional 3 RPC timeouts resolved with timeout factor 4 (targeted re-run 47692169191: 3/3 PASS, no sanitizer findings); fuzz smoke 237/237 PASS. See UPSTREAM_VERIFICATION.md.
 
-## Liorah Lab v1.1.0 (formerly Research Studio v1.0.0; deployed privately, 2026-12-07)
-- PROD https://liorah-studio.vercel.app/ · UAT https://liorah-studio-uat.vercel.app/ · TEST https://liorah-studio-test.vercel.app/ (Vercel login required).
-- Release commit `3083a66` (artifact `f21d8f83…`), deployments TEST `dpl_GBrSHK4xyw8F3ve2MHicPyYBPciK`, UAT `dpl_2QCRiYby5EPEWE9XBQiVrCEwss5p`, PROD `dpl_HeqHwhzUpvf5tgNrdnfza7Z3vUMD`. Promote with `BYPASS_TEST=… BYPASS_UAT=… BYPASS_PROD=… scripts/studio/promote.sh <dist>` (stops at the first failure; regression-tested). Automated: local 42/42, PROD remote UAT 42/42, smoke 28/28 ×3, anonymous 30/30. Owner UAT sign-off pending. GitHub deploy automation BLOCKED until the owner adds environment secrets (RELEASE_PROCESS). Domain: ADR-018 (recommended liorahprotocol.org, not purchased).
+## Zero-cost policy (ADR-020)
+Total additional budget USD 0.00. Do not buy domains, subscribe, upgrade, start trials, enter payment details or create usage charges; defer anything that costs money. The GitHub Actions allowance could not be verified from the session (billing API blocked), so no expensive workflows are dispatched; the owner sets a USD 0 budget with "stop usage" in GitHub Settings → Billing.
+
+## Liorah Lab v1.2.0 (deployed privately, 2026-12-07; ticker LIRH)
+- PROD https://liorahprotocol.vercel.app/ · UAT https://liorahprotocol-uat.vercel.app/ · TEST https://liorahprotocol-test.vercel.app/ (Vercel login required; free project domains). Old `liorah-studio*.vercel.app` URLs still serve the same deployments.
+- Release commit `5049298` (artifact `0c01322be62d…`), deployments TEST `dpl_8PTGYUKGArhqA379a71ti7oMnqKD`, UAT `dpl_5QfE3C2at4ifVEafjRUYkqCAPaPu`, PROD `dpl_HX2iyd8irF59TT7XPSqL4pTmN5E5`. Promote with `BYPASS_TEST=… BYPASS_UAT=… BYPASS_PROD=… scripts/studio/promote.sh <dist>` (stops at the first failure; regression-tested). Automated: local 42/42, PROD remote UAT 42/42, smoke 28/28 ×3, anonymous 60/60 (12 hosts). Owner UAT sign-off pending. GitHub deploy automation BLOCKED until the owner adds environment secrets (RELEASE_PROCESS). No custom domain (ADR-020). In proxied sessions `deploy.sh` sets `NODE_USE_ENV_PROXY=1` (Node fetch otherwise ignores the proxy).
 - Redeploy from a session: build, `python3 scripts/studio/package.py --out dist --commit <sha> ...`, write `assets/data/environment.json`, `vercel deploy --prod` with the project id; then `tests/studio/remote-smoke.js`.
 
 ## Known defects and limitations
 - The agent container has no IPv6, so bind tests must run in CI (they pass there).
 - 15 functional tests skipped by design (USDT, previous Bitcoin releases, bench, chainstate, GUI).
-- The IANA port registry was unreachable, so the port check is NOT EXECUTED.
 - A Cloudflare Workers & Pages GitHub app is attached to the repository (check suites stay `queued`, never run, so no Cloudflare build exists). LIORAH does not use it (ADR-017); the owner can remove its access to `liorah-core` in GitHub Settings → Applications without affecting the portfolio.
 - CVE-2026-117346 remains unfixed upstream for 32-bit systems and FAT32 block storage.
 - Signer keys: partial second-channel check only (keyserver + trusted-keys, 7/8 good with keyserver copies); no full out-of-band certification.
@@ -76,14 +78,14 @@ Last results (v32.1, unmodified):
 
 ## Blockers
 1. **Legal scope (LIO-009)**: open. Request drafted in `doc/liorah/LEGAL_CLARIFICATION_REQUEST.md`. It gates LIO-013.04 implementation, Genesis, mining and any network.
-2. Name, symbol and logo clearance (LIORAH, LIO).
+2. Name, ticker and logo trademark clearance (LIORAH, LIRH).
 3. Release signing keys do not exist yet (owner action, `RELEASE_PROCESS.md`).
 
 ## Exact next engineering task
 LIO-013.04 on `feature/network-identity`: apply the change list in `NETWORK_IDENTITY_SPEC.md` §8 (chain types
 `liorahresearch`/`liorahregtest`, §7 values, executables and names), add the AT-NET/AT-REP/AT-MON tests, build and run
 unit + functional tests. Starts only when the written LIO-009 scope and owner authorization are recorded in
-PROJECT_STATUS.md. Ticker display value follows ADR-019 once approved.
+PROJECT_STATUS.md. Ticker display: `CURRENCY_UNIT` "LIRH", `CURRENCY_ATOM` "lumi" (ADR-020).
 
 ## Recovery
 - The repository is the source of truth: `git clone https://github.com/LarskieDev01/liorah-core` (private; the session needs repo access).

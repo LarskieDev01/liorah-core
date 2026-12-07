@@ -53,7 +53,7 @@ def fmt_lio(lumi: int) -> str:
 MONETARY = {
     "status": "proposed protocol specification — not a live network",
     "currencyName": "Liorah",
-    "symbol": "LIO (provisional; symbol conflicts unresolved)",
+    "symbol": "LIRH (provisional, owner-approved 2026-12-07; name and trademark clearance outstanding)",
     "smallestUnit": "Lumi",
     "decimals": 8,
     "lumiPerLio": LUMI_PER_LIO,
@@ -148,7 +148,7 @@ DOCS = [
     ("LIO-003", "High-Level Architecture", "Describes the system as independent full nodes derived from Bitcoin Core, connected peer-to-peer, with wallet and CLI on top and no central authority deciding validity."),
     ("LIO-004", "Low-Level Architecture", "Maps LIORAH requirements to the upstream source: chain parameters, network identity, subsidy, executables and data directories, with the rule of minimal, reviewed changes to upstream code."),
     ("LIO-005", "Consensus and Mining", "SHA-256d Proof of Work over a Bitcoin-derived 80-byte header, greatest-cumulative-work chain selection and a Bitcoin-derived difficulty configuration. RandomX and ASERT remain research candidates only."),
-    ("LIO-006", "Coin Economics", "21 million nominal supply, 50 LIO initial subsidy, halving every 210,000 blocks, 8 decimals (100,000,000 Lumi per LIO), no premine, no founder, investor, developer or charity allocation, no tail emission."),
+    ("LIO-006", "Coin Economics", "21 million nominal supply, 50 LIRH initial subsidy, halving every 210,000 blocks, 8 decimals (100,000,000 Lumi per LIRH), no premine, no founder, investor, developer or charity allocation, no tail emission."),
     ("LIO-007", "Security Architecture", "Threat model covering key custody, consensus attacks on small Proof-of-Work networks, replay between chains, RPC exposure and software supply chain, plus the requirement for independent review."),
     ("LIO-008", "Infrastructure Architecture", "Local-first, three isolated research nodes (A: mining and wallet; B: wallet and validation; C: validation) in Docker, never exposed to the public internet, with no centralised consensus database."),
     ("LIO-009", "Legal and Regulatory Assessment", "Sets the boundary: research and documentation now; Genesis generation, mining and network operation only after legal scope clarification; no sales, fundraising, exchange or real-money activity."),
@@ -266,9 +266,9 @@ def page_hero(eyebrow: str, h1: str, lead: str) -> str:
 # Reusable content blocks
 # ---------------------------------------------------------------------------
 SPEC_ITEMS = [
-    ("21 million LIO", "Nominal maximum supply"), ("50 LIO", "Initial block subsidy"),
+    ("21 million LIRH", "Nominal maximum supply"), ("50 LIRH", "Initial block subsidy"),
     ("10 minutes", "Target block interval"), ("0%", "Premine"),
-    ("0 LIO", "Founder allocation"), ("Proof of Work", "Consensus (SHA-256d)"),
+    ("0 LIRH", "Founder allocation"), ("Proof of Work", "Consensus (SHA-256d)"),
     ("Independent Layer 1", "Architecture"), ("Open source intended", "Source model"),
 ]
 SPEC = """<div class="spec reveal">
@@ -316,7 +316,7 @@ GENESIS_HTML = """<div class="genesis">
     <dt>Timestamp</dt><dd class="pending">Pending</dd>
     <dt>Nonce</dt><dd class="pending">Pending</dd>
     <dt>Proof of Work</dt><dd class="pending">Pending</dd>
-    <dt>Coinbase</dt><dd>50 LIO, non-spendable (proposed)</dd>
+    <dt>Coinbase</dt><dd>50 LIRH, non-spendable (proposed)</dd>
   </dl>
 </div>"""
 
@@ -431,10 +431,10 @@ INDEX = f"""
 <section class="section" id="monetary-policy" aria-labelledby="mon-h">
   <div class="container">
     <div class="section__head"><span class="eyebrow">Monetary policy</span><h2 id="mon-h">Predictable, by rule.</h2>
-    <p>50 LIO per block, halving every 210,000 blocks, 8-decimal precision (1 LIO = 100,000,000 Lumi). Zero premine, zero founder allocation, no mandatory developer or charity tax and no tail emission.</p></div>
+    <p>50 LIRH per block, halving every 210,000 blocks, 8-decimal precision (1 LIRH = 100,000,000 Lumi). Zero premine, zero founder allocation, no mandatory developer or charity tax and no tail emission.</p></div>
     <div class="chart-wrap reveal"><div data-supply-chart><p class="muted">Enable JavaScript to view the interactive chart, or see the <a href="monetary.html#schedule">full issuance table</a>.</p></div>
       <div class="chart-legend"><span>Cumulative supply</span><span class="subsidy">Block subsidy</span></div></div>
-    <p class="muted" style="margin-top:1rem">Scheduled issuance: <span class="mono">{fmt_lio(TOTAL_LUMI)} LIO</span>. No price, return or market-capitalisation figures are given or implied. <a href="monetary.html">Full monetary policy →</a></p>
+    <p class="muted" style="margin-top:1rem">Scheduled issuance: <span class="mono">{fmt_lio(TOTAL_LUMI)} LIRH</span>. No price, return or market-capitalisation figures are given or implied. <a href="monetary.html">Full monetary policy →</a></p>
   </div>
 </section>
 
@@ -518,7 +518,7 @@ ABOUT = page_hero("About LIORAH", "Born from a single idea. <span class=\"gold\"
   <div>
     <div class="card"><h3>Identity</h3>
       <dl class="doc-meta">
-        <dt>Project</dt><dd>LIORAH</dd><dt>Currency</dt><dd>Liorah</dd><dt>Symbol</dt><dd>LIO <small>(provisional)</small></dd><dt>Smallest unit</dt><dd>Lumi</dd>
+        <dt>Project</dt><dd>LIORAH</dd><dt>Currency</dt><dd>Liorah</dd><dt>Symbol</dt><dd>LIRH <small>(provisional)</small></dd><dt>Smallest unit</dt><dd>Lumi</dd>
         <dt>Codename</dt><dd>Project Genesis</dd><dt>Origin</dt><dd>Riyadh, 2026</dd><dt>Software</dt><dd>Liorah Core v0.1.0 <small>(planned)</small></dd>
         <dt>License</dt><dd>MIT + upstream licenses</dd><dt>Funding</dt><dd>Self-funded</dd><dt>Status</dt><dd>Research and development</dd>
       </dl>
@@ -539,7 +539,7 @@ ABOUT = page_hero("About LIORAH", "Born from a single idea. <span class=\"gold\"
 <section class="section section--alt" id="future-generations"><div class="container narrow">
   <span class="eyebrow">Future generations</span><h2>A symbolic commitment.</h2>
   <p>LIORAH's commitment to future generations is expressed through accessibility, education and opportunity: documentation a student can follow, software a modest computer can run, and rules nobody can quietly change.</p>
-  <p class="muted">LIORAH does not claim that mining or acquiring LIO funds any charity. It includes no donation collection, no fundraising function and no personal data of children or anyone else.</p>
+  <p class="muted">LIORAH does not claim that mining or acquiring LIRH funds any charity. It includes no donation collection, no fundraising function and no personal data of children or anyone else.</p>
 </div></section>
 """
 
@@ -613,9 +613,9 @@ MONETARY_PAGE = page_hero("Monetary Policy · LIO-006", "Twenty-one million, by 
   <div class="prose">
     <h2 style="margin-top:0">Rules</h2>
     <ul>
-      <li>Initial block subsidy: <strong>50 LIO</strong> = 5,000,000,000 Lumi.</li>
+      <li>Initial block subsidy: <strong>50 LIRH</strong> = 5,000,000,000 Lumi.</li>
       <li>Halving interval: <strong>210,000 blocks</strong>.</li>
-      <li>Precision: <strong>8 decimals</strong>; 1 LIO = 100,000,000 Lumi.</li>
+      <li>Precision: <strong>8 decimals</strong>; 1 LIRH = 100,000,000 Lumi.</li>
       <li>Target block interval: <strong>600 seconds</strong>. Coinbase maturity: <strong>100 blocks</strong>.</li>
       <li>Premine, founder, investor allocation: <strong>zero</strong>.</li>
       <li>Mandatory developer tax, charity tax, tail emission: <strong>none</strong>.</li>
@@ -627,20 +627,20 @@ subsidy = 0 once the shift reaches 33 halvings (height ≥ {MONETARY["firstZeroS
   </div>
   <div>
     <dl class="kv">
-      <dt>Nominal maximum</dt><dd>21,000,000 LIO</dd>
-      <dt>Scheduled issuance</dt><dd data-supply-total>{fmt_lio(TOTAL_LUMI)} LIO</dd>
-      <dt>Potentially spendable</dt><dd data-supply-spendable>{fmt_lio(SPENDABLE_LUMI)} LIO</dd>
+      <dt>Nominal maximum</dt><dd>21,000,000 LIRH</dd>
+      <dt>Scheduled issuance</dt><dd data-supply-total>{fmt_lio(TOTAL_LUMI)} LIRH</dd>
+      <dt>Potentially spendable</dt><dd data-supply-spendable>{fmt_lio(SPENDABLE_LUMI)} LIRH</dd>
       <dt>Eras with subsidy</dt><dd>{len(ERAS)}</dd>
       <dt>Last subsidy</dt><dd>1 Lumi (era 32)</dd>
     </dl>
-    <p class="muted" style="margin-top:1rem">Scheduled issuance includes the 50 LIO Genesis subsidy. Following Bitcoin's behaviour, that output is assumed non-spendable, giving the potentially spendable figure. Rounding down at each halving is why the total falls just short of 21 million. These figures are computed independently by the site build and the browser and must match.</p>
+    <p class="muted" style="margin-top:1rem">Scheduled issuance includes the 50 LIRH Genesis subsidy. Following Bitcoin's behaviour, that output is assumed non-spendable, giving the potentially spendable figure. Rounding down at each halving is why the total falls just short of 21 million. These figures are computed independently by the site build and the browser and must match.</p>
     <div class="notice" style="margin-top:1rem"><p>No price forecasts, investment returns or market capitalisation are presented here or anywhere on this site. Experimental coins would have no monetary value.</p></div>
   </div>
 </div></section>
 <section class="section section--alt" id="schedule"><div class="container">
   <div class="section__head"><span class="eyebrow">Full schedule</span><h2>All {len(ERAS)} eras</h2></div>
   <div class="table-wrap"><table>
-    <thead><tr><th scope="col" class="num">Era</th><th scope="col" class="num">Start height</th><th scope="col" class="num">Subsidy (LIO)</th><th scope="col" class="num">Cumulative (LIO)</th></tr></thead>
+    <thead><tr><th scope="col" class="num">Era</th><th scope="col" class="num">Start height</th><th scope="col" class="num">Subsidy (LIRH)</th><th scope="col" class="num">Cumulative (LIRH)</th></tr></thead>
     <tbody data-halving-table>{halving_table_static()}</tbody>
   </table></div>
 </div></section>
@@ -672,7 +672,7 @@ WP_SECTIONS = [
     ("spv", "Simplified Payment Verification", """
 <p>A client can verify that a transaction is included in the chain without running a full node by keeping only block headers and requesting a Merkle branch linking the transaction to a block. This proves inclusion and the work built on top, but not validity: an SPV client trusts that the majority of hash power enforces the rules. Operators who need full assurance — and every research node in LIORAH's infrastructure — run full validation.</p>"""),
     ("value", "Combining and Splitting Value", """
-<p>Transactions may have multiple inputs and multiple outputs, so value can be combined from several smaller outputs and split into a payment and change. Amounts are integers in the smallest unit, the Lumi: 1 LIO = 100,000,000 Lumi, giving eight decimal places of precision.</p>"""),
+<p>Transactions may have multiple inputs and multiple outputs, so value can be combined from several smaller outputs and split into a payment and change. Amounts are integers in the smallest unit, the Lumi: 1 LIRH = 100,000,000 Lumi, giving eight decimal places of precision.</p>"""),
     ("privacy", "Privacy", """
 <p>The ledger is public, so privacy depends on keeping the link between keys and identities private. Using a new address for each payment limits linkage, though multi-input transactions can reveal common ownership. LIORAH inherits Bitcoin's pseudonymous — not anonymous — model. As a project rule, no personal information, including that of any child connected with the project's inspiration, is ever to be written to the chain.</p>"""),
     ("security-model", "Mathematical Security Model", """
@@ -682,9 +682,9 @@ WP_SECTIONS = [
 <div class="formula">P = 1 − Σ<sub>k=0..z</sub> (λ<sup>k</sup> e<sup>−λ</sup> / k!) · (1 − (q/p)<sup>z−k</sup>)</div>
 <p>The probability falls exponentially with <em>z</em> while <em>q</em> &lt; <em>p</em>. The model's crucial assumption is that honest nodes control most hash power. For a new SHA-256d chain that assumption is weak: an attacker can rent or redirect hash power from far larger networks, so <em>q</em> may exceed <em>p</em>, in which case the formula offers no protection at any depth. This is the central security limitation of LIORAH's initial design.</p>"""),
     ("monetary-policy", "Monetary Policy", f"""
-<p>The block subsidy begins at 50 LIO (5,000,000,000 Lumi) and halves every 210,000 blocks by integer right-shift:</p>
+<p>The block subsidy begins at 50 LIRH (5,000,000,000 Lumi) and halves every 210,000 blocks by integer right-shift:</p>
 <div class="formula">subsidy(h) = 5,000,000,000 &gt;&gt; ⌊h / 210,000⌋ Lumi</div>
-<p>The subsidy reaches zero after 33 halvings, at height {MONETARY["firstZeroSubsidyHeight"]:,}. Summing the schedule gives a scheduled issuance of {fmt_lio(TOTAL_LUMI)} LIO, just below the nominal 21,000,000 LIO because of rounding at each halving. If, as in Bitcoin, the Genesis coinbase output is not spendable, the potentially spendable issuance is {fmt_lio(SPENDABLE_LUMI)} LIO. There is no premine, no privileged allocation, no mandatory tax and no tail emission. Coinbase outputs mature after 100 blocks. These figures are design values; no LIO exists.</p>"""),
+<p>The subsidy reaches zero after 33 halvings, at height {MONETARY["firstZeroSubsidyHeight"]:,}. Summing the schedule gives a scheduled issuance of {fmt_lio(TOTAL_LUMI)} LIRH, just below the nominal 21,000,000 LIRH because of rounding at each halving. If, as in Bitcoin, the Genesis coinbase output is not spendable, the potentially spendable issuance is {fmt_lio(SPENDABLE_LUMI)} LIRH. There is no premine, no privileged allocation, no mandatory tax and no tail emission. Coinbase outputs mature after 100 blocks. These figures are design values; no LIRH exists.</p>"""),
     ("open-source", "Independent Open-Source Research", """
 <p>LIORAH is built from a maintained Bitcoin Core release rather than original cryptography or the obsolete 2009 implementation. Upstream copyright and license notices are preserved, and Bitcoin's inventions are attributed to their authors. Changes are kept minimal and documented in an architecture decision log. The project is self-funded and non-commercial; source publication, public contribution and any network operation each require separate review and approval.</p>"""),
     ("limitations", "Limitations and Research Requirements", """
@@ -694,7 +694,7 @@ WP_SECTIONS = [
 <li><strong>Long-term fee security.</strong> Whether fees can sustain security after subsidy decline is unresolved for any small network.</li>
 <li><strong>Replay and identity separation.</strong> Transactions must not be valid on Bitcoin or any other chain; this requires explicit testing.</li>
 <li><strong>Legal scope.</strong> Genesis generation, mining and network operation are conditional on legal clarification.</li>
-<li><strong>Naming.</strong> The LIO symbol and the LIORAH name and logo are provisional pending clearance.</li>
+<li><strong>Naming.</strong> The LIRH symbol and the LIORAH name and logo are provisional pending clearance.</li>
 <li><strong>Review.</strong> No independent security review has been performed.</li>
 </ul>"""),
     ("conclusion", "Conclusion", """
@@ -825,11 +825,11 @@ LEGAL = page_hero("Legal", "Research disclaimer.", "Please read before relying o
   <p>No regulatory approval, financial return or future exchange listing is guaranteed.</p>
   <p>Future software publication and operational deployment remain subject to applicable legal and security requirements.</p>
   <h2>No offer or advice</h2>
-  <p>Nothing on this site is an offer to sell, a solicitation to buy, or financial, investment, legal or tax advice. There is no token sale, pre-sale, airdrop, whitelist or allocation of any kind. Anyone claiming to sell LIO is not acting for this project.</p>
+  <p>Nothing on this site is an offer to sell, a solicitation to buy, or financial, investment, legal or tax advice. There is no token sale, pre-sale, airdrop, whitelist or allocation of any kind. Anyone claiming to sell LIRH is not acting for this project.</p>
   <h2>Regulatory status</h2>
   <p>The project architecture has been approved by its owner. No government or regulatory authorization has been obtained or is claimed. Experimental blockchain development, Genesis generation, mining and network operation remain conditional on legal scope clarification. The project will not use foreign hosting or pseudonyms to avoid applicable law.</p>
   <h2>Names and marks</h2>
-  <p>The LIORAH name, the provisional LIO symbol and the logo are provisional and are not registered trademarks. “Bitcoin” and “Bitcoin Core” refer to independent projects with no affiliation to LIORAH.</p>
+  <p>The LIORAH name, the provisional LIRH symbol and the logo are provisional and are not registered trademarks. “Bitcoin” and “Bitcoin Core” refer to independent projects with no affiliation to LIORAH.</p>
   <h2>Personal data</h2>
   <p>This static site uses no cookies, analytics, forms or tracking. The project will never record personal information — including that of children — on any blockchain.</p>
   <h2 id="license">License</h2>
@@ -914,7 +914,7 @@ def write_markdown_docs() -> None:
     (d / "README.md").write_text("\n".join(index) + "\n", encoding="utf-8")
 
 
-STUDIO_VERSION = "1.1.0"  # Liorah Lab; v1.0.0 was released as "LIORAH Research Studio" (renamed 2026-12-07)
+STUDIO_VERSION = "1.2.0"  # Liorah Lab; v1.0.0 was released as "LIORAH Research Studio" (renamed 2026-12-07)
 STUDIO_MODULES = [
     ("dashboard", "Dashboard", "Environment, build, simulation, verification and release status at a glance."),
     ("simulator", "Blockchain Simulator", "Deterministic initialisation, simulated genesis, chain view, supply tracking and full re-validation."),
@@ -991,7 +991,7 @@ def main() -> None:
     page("index.html", "LIORAH — Peer-to-Peer Digital Currency Research", SITE_DESC, INDEX, ("charts.js",))
     page("about.html", "About LIORAH", "Origin, vision, mission and founding principles of the LIORAH research project.", ABOUT)
     page("technology.html", "Technology — LIORAH", "LIORAH node architecture, transaction lifecycle, consensus and network identity.", TECH)
-    page("monetary.html", "Monetary Policy — LIORAH", "Proposed LIORAH issuance schedule: 21 million nominal supply, 50 LIO subsidy, halving every 210,000 blocks.", MONETARY_PAGE, ("charts.js",))
+    page("monetary.html", "Monetary Policy — LIORAH", "Proposed LIORAH issuance schedule: 21 million nominal supply, 50 LIRH subsidy, halving every 210,000 blocks.", MONETARY_PAGE, ("charts.js",))
     page("whitepaper.html", "Whitepaper (LIO-011) — LIORAH", "LIORAH: A Peer-to-Peer Independent Digital Currency System — research draft v1.0.", WHITEPAPER)
     page("roadmap.html", "Roadmap — LIORAH", "LIORAH architecture documents and LIO-013 source-code milestones with evidence-based status.", ROADMAP, ("roadmap.js",))
     page("documentation.html", "Documentation — LIORAH", "Summaries of LIORAH architecture documents LIO-001 to LIO-013 and contribution guidelines.", DOCUMENTATION)

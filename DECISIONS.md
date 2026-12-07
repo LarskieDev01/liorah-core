@@ -126,3 +126,16 @@ crypto directories via search results; trademark databases NOT EXECUTED, counsel
 Recommendation: **LIRH** (distinctive, follows L-I-oR-aH). Provisional until the owner approves and counsel clears it;
 no worldwide uniqueness or trademark clearance is claimed. Code impact: display only (NETWORK_IDENTITY_SPEC §8);
 supply, consensus, address formats and HRPs are unchanged. "LIO" stays in existing documents until approval.
+
+## ADR-020 Zero-cost policy and approved provisional identity (2026-12-07, owner)
+- **Budget: USD 0.00.** No domain purchases, paid services, upgrades, trials, paid compute, extra AI tokens,
+  usage-based charges, payment details or financial commitments. Anything requiring payment is deferred. Supersedes
+  the domain proposal in ADR-018 (liorahprotocol.org is not purchased).
+- Free infrastructure only: GitHub Free (private), GitHub Actions included minutes, Vercel Hobby, the Claude cloud
+  allowance, open-source tools. Expensive workflows (core.yml full/sanitizers/fuzz) are dispatched only when the free
+  Actions allowance has been verified; the billing API is not reachable from the agent session, so the owner checks it.
+- Identity (provisional, owner-approved): Project LIORAH; Protocol Liorah Protocol; Currency Liorah; ticker **LIRH**
+  (replaces LIO; ADR-019); unit Lumi; software Liorah Core; simulator Liorah Lab. Name and trademark clearance
+  outstanding. Document identifiers `LIO-001…LIO-013` are unchanged.
+- Free URLs: `liorahprotocol.vercel.app` (PROD), `liorahprotocol-uat.vercel.app`, `liorahprotocol-test.vercel.app`, added
+  as project domains to the existing Vercel projects (no new projects); the `liorah-studio*` URLs keep working.
