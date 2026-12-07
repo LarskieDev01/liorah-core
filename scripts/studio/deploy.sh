@@ -7,9 +7,9 @@
 # Never prints credentials.
 set -euo pipefail
 dist=$1; ENV=$2; repo=$(cd "$(dirname "$0")/../.." && pwd)
-case "$ENV" in TEST) project=liorah-studio-test; host=liorah-studio-test.vercel.app ;;
-               UAT)  project=liorah-studio-uat;  host=liorah-studio-uat.vercel.app ;;
-               PROD) project=liorah-studio;      host=liorah-studio.vercel.app ;;
+case "$ENV" in TEST) project=liorah-studio-test; host=liorahprotocol-test.vercel.app ;;
+               UAT)  project=liorah-studio-uat;  host=liorahprotocol-uat.vercel.app ;;
+               PROD) project=liorah-studio;      host=liorahprotocol.vercel.app ;;
                *) echo "unknown environment $ENV" >&2; exit 2 ;; esac
 token=${VERCEL_TOKEN:-proxyinjected}
 api() { curl -fsS --retry 3 --retry-delay 5 -H "Authorization: Bearer $token" "https://api.vercel.com$1"; }

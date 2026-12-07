@@ -54,7 +54,7 @@ A client can verify that a transaction is included in the chain without running 
 
 ## 10. Combining and Splitting Value
 
-Transactions may have multiple inputs and multiple outputs, so value can be combined from several smaller outputs and split into a payment and change. Amounts are integers in the smallest unit, the Lumi: 1 LIO = 100,000,000 Lumi, giving eight decimal places of precision.
+Transactions may have multiple inputs and multiple outputs, so value can be combined from several smaller outputs and split into a payment and change. Amounts are integers in the smallest unit, the Lumi: 1 LIRH = 100,000,000 Lumi, giving eight decimal places of precision.
 
 ## 11. Privacy
 
@@ -78,13 +78,13 @@ The probability falls exponentially with *z* while *q* < *p*. The model's crucia
 
 ## 13. Monetary Policy
 
-The block subsidy begins at 50 LIO (5,000,000,000 Lumi) and halves every 210,000 blocks by integer right-shift:
+The block subsidy begins at 50 LIRH (5,000,000,000 Lumi) and halves every 210,000 blocks by integer right-shift:
 
 ```
 subsidy(h) = 5,000,000,000 >> ⌊h / 210,000⌋ Lumi
 ```
 
-The subsidy reaches zero after 33 halvings, at height 6,930,000. Summing the schedule gives a scheduled issuance of 20,999,999.97690000 LIO, just below the nominal 21,000,000 LIO because of rounding at each halving. If, as in Bitcoin, the Genesis coinbase output is not spendable, the potentially spendable issuance is 20,999,949.97690000 LIO. There is no premine, no privileged allocation, no mandatory tax and no tail emission. Coinbase outputs mature after 100 blocks. These figures are design values; no LIO exists.
+The subsidy reaches zero after 33 halvings, at height 6,930,000. Summing the schedule gives a scheduled issuance of 20,999,999.97690000 LIRH, just below the nominal 21,000,000 LIRH because of rounding at each halving. If, as in Bitcoin, the Genesis coinbase output is not spendable, the potentially spendable issuance is 20,999,949.97690000 LIRH. There is no premine, no privileged allocation, no mandatory tax and no tail emission. Coinbase outputs mature after 100 blocks. These figures are design values; no LIRH exists.
 
 ## 14. Independent Open-Source Research
 
@@ -102,7 +102,7 @@ LIORAH is built from a maintained Bitcoin Core release rather than original cryp
 
 - **Legal scope.** Genesis generation, mining and network operation are conditional on legal clarification.
 
-- **Naming.** The LIO symbol and the LIORAH name and logo are provisional pending clearance.
+- **Naming.** The LIRH symbol and the LIORAH name and logo are provisional pending clearance.
 
 - **Review.** No independent security review has been performed.
 

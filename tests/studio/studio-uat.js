@@ -83,19 +83,19 @@ function record(name, ok, info, uatNo) {
     record('bounded mining: 100 blocks at 8 bits through the Web Worker', true, `${Date.now() - t0} ms`);
     await go(page, 'wallets');
     const wA = await page.textContent('#module-wallets .wallet:nth-of-type(1)');
-    record('mine to maturity: Wallet A spendable 50.00000000 LIO, immature 4950.00000000 LIO', wA.includes('Spendable (mature)50.00000000 LIO') && wA.includes('Immature coinbase4950.00000000 LIO'), wA.match(/Spendable \(mature\)[\d.]+ LIO/)?.[0], 4);
+    record('mine to maturity: Wallet A spendable 50.00000000 LIRH, immature 4950.00000000 LIRH', wA.includes('Spendable (mature)50.00000000 LIRH') && wA.includes('Immature coinbase4950.00000000 LIRH'), wA.match(/Spendable \(mature\)[\d.]+ LIRH/)?.[0], 4);
 
     await page.click('[data-act="add-wallet"]');
     record('wallet creation: Wallet C added with a simulated identifier and zero balance', await sim(page, () => { const s = window.LiorahStudio.sim; return s.wallets.length === 3 && s.wallets[2].name === 'Wallet C' && window.LiorahSim.walletView(s.nodes.A, s.wallets[2].address).spendable === 0n; }));
-    // UAT-5 send 10 LIO A→B, pending
+    // UAT-5 send 10 LIRH A→B, pending
     await go(page, 'transactions');
     await page.fill('#tx-amount', '10'); await page.fill('#tx-fee', '0.0001');
     await page.click('#tx-form button[type=submit]');
     await page.waitForSelector('#tx-result .badge--pass');
     const pend = await sim(page, () => { const s = window.LiorahStudio.sim; return ['A', 'B', 'C'].map((n) => s.nodes[n].mempool.size).join(); });
     const resTxt = await page.textContent('#tx-result');
-    record('send 10 LIO A→B: accepted as pending and relayed to all nodes', pend === '1,1,1' && resTxt.includes('Pending in mempool'), pend, 5);
-    record('change computed exactly (50 − 10 − 0.0001)', resTxt.includes('Change39.99990000 LIO') && resTxt.includes('Fee0.00010000 LIO'), '', 6);
+    record('send 10 LIRH A→B: accepted as pending and relayed to all nodes', pend === '1,1,1' && resTxt.includes('Pending in mempool'), pend, 5);
+    record('change computed exactly (50 − 10 − 0.0001)', resTxt.includes('Change39.99990000 LIRH') && resTxt.includes('Fee0.00010000 LIRH'), '', 6);
 
     // UAT-7 invalid and duplicate spends, balances unchanged
     const balBefore = await sim(page, () => { const S = window.LiorahSim, s = window.LiorahStudio.sim; return S.walletView(s.nodes.A, s.wallets[0].address).spendable.toString(); });
@@ -123,7 +123,7 @@ function record(name, ok, info, uatNo) {
         a: S.walletView(n, A).spendable.toString(), out: tx.outputs.map((o) => o.value.toString()).join(), conf: n.getTx(S.txid(tx)).confirmations, sup: n.supply().conserved };
     });
     record('confirmation: tx in block 101 on every node, mempools empty', conf.pool === 0 && conf.txs === 2 && conf.conf === 1, JSON.stringify(conf), 6);
-    record('confirmation: B +10 LIO; outputs 10 + 39.9999; coinbase 50.0001; supply conserved',
+    record('confirmation: B +10 LIRH; outputs 10 + 39.9999; coinbase 50.0001; supply conserved',
       conf.b === '1000000000' && conf.out === '1000000000,3999990000' && conf.cb === '5000010000' && conf.a === '8999990000' && conf.sup, '', 6);
 
     // UAT-8 explorer

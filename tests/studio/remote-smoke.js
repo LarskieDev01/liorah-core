@@ -9,7 +9,7 @@ const fs = require('fs');
 const arg = (k) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : null; };
 const BASE = (arg('--url') || '').replace(/\/?$/, '/');
 const ENV = arg('--env'); const COMMIT = arg('--commit'); const OUT = arg('--json');
-const VERSION = arg('--version') || '1.1.0';
+const VERSION = arg('--version') || '1.2.0';
 // After a deployment or alias change the edge can serve the previous build for a few seconds:
 // wait (bounded) until the expected commit is served before running the checks.
 const WAIT_S = Number(arg('--wait') || 120);
@@ -51,7 +51,7 @@ const accessBlocked = (r) => r.status === 401 || r.status === 403 || ((r.status 
   rec(`version ${VERSION}`, info.version === VERSION ? 'PASS' : 'FAIL', info.version);
   if (COMMIT) rec('commit matches', info.commit === COMMIT ? 'PASS' : 'FAIL', info.commit);
   const first = new URL(BASE).hostname.split('.')[0];
-  const detected = /^liorah-studio-test(-|$)/.test(first) ? 'TEST' : /^liorah-studio-uat(-|$)/.test(first) ? 'UAT' : 'PROD';
+  const detected = /^(liorah-studio|liorahprotocol)-test(-|$)/.test(first) ? 'TEST' : /^(liorah-studio|liorahprotocol)-uat(-|$)/.test(first) ? 'UAT' : 'PROD';
   rec(`hostname maps to ${ENV}`, detected === ENV ? 'PASS' : 'FAIL', detected);
   const envMeta = await (await get('assets/data/environment.json')).json();
   rec(`deployment metadata says ${ENV}`, envMeta.environment === ENV ? 'PASS' : 'FAIL', String(envMeta.environment));

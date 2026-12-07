@@ -3,7 +3,7 @@
    This is an educational model of Bitcoin-derived rules written in JavaScript. It is not
    LIORAH Core, it does not use Bitcoin Core code, it never touches a network, and its
    "simulated genesis" is not the LIORAH Genesis Block (LIO-013.05, gated).
-   All amounts are BigInt Lumi (1 LIO = 100,000,000 Lumi). No floating-point arithmetic.
+   All amounts are BigInt Lumi (1 LIRH = 100,000,000 Lumi). No floating-point arithmetic.
    Simplifications (documented, deliberate): ownership is a simulated owner field, not a
    digital signature; difficulty is a leading-zero-bit target chosen per block (minimum
    enforced) instead of Bitcoin's 2016-block retarget; timestamps are a simulated clock. */
@@ -109,11 +109,11 @@
     if (s === '') return { ok: false, error: 'Amount is required' };
     if (/^-/.test(s)) return { ok: false, error: 'Amount must be positive' };
     const m = /^(\d{1,8})(?:\.(\d+))?$/.exec(s);
-    if (!m) return { ok: false, error: 'Amount must be a decimal number of LIO' };
+    if (!m) return { ok: false, error: 'Amount must be a decimal number of LIRH' };
     const frac = m[2] || '';
-    if (frac.length > 8) return { ok: false, error: 'At most 8 decimal places (1 Lumi = 0.00000001 LIO)' };
+    if (frac.length > 8) return { ok: false, error: 'At most 8 decimal places (1 Lumi = 0.00000001 LIRH)' };
     const v = BigInt(m[1]) * LUMI_PER_LIO + BigInt((frac + '00000000').slice(0, 8));
-    if (v > MAX_MONEY) return { ok: false, error: 'Amount exceeds the 21,000,000 LIO money range' };
+    if (v > MAX_MONEY) return { ok: false, error: 'Amount exceeds the 21,000,000 LIRH money range' };
     return { ok: true, value: v };
   }
 
@@ -460,24 +460,24 @@
     if (!add('sender', ADDRESS_RE.test(from || ''), 'Sender is a simulated wallet identifier')) return result(false, { error: 'invalid-sender' });
     if (!add('recipient', ADDRESS_RE.test(to || ''), 'Recipient is a simulated wallet identifier (lsim1…)')) return result(false, { error: 'invalid-recipient' });
     const a = typeof amountInput === 'bigint' ? (amountInput > 0n ? { ok: true, value: amountInput } : { ok: false, error: 'Amount must be positive' }) : parseLio(amountInput);
-    if (!add('amount', a.ok && a.value > 0n, a.ok ? (a.value > 0n ? `${formatLio(a.value)} LIO (${a.value} Lumi, integer)` : 'Amount must be positive') : a.error)) return result(false, { error: 'invalid-amount' });
+    if (!add('amount', a.ok && a.value > 0n, a.ok ? (a.value > 0n ? `${formatLio(a.value)} LIRH (${a.value} Lumi, integer)` : 'Amount must be positive') : a.error)) return result(false, { error: 'invalid-amount' });
     const f = typeof feeInput === 'bigint' ? { ok: feeInput >= 0n, value: feeInput } : (String(feeInput).trim() === '0' ? { ok: true, value: 0n } : parseLio(feeInput));
-    if (!add('fee', f.ok && f.value <= LUMI_PER_LIO, f.ok ? (f.value <= LUMI_PER_LIO ? `${formatLio(f.value)} LIO` : 'Fee above 1 LIO rejected by simulation policy') : f.error)) return result(false, { error: 'invalid-fee' });
+    if (!add('fee', f.ok && f.value <= LUMI_PER_LIO, f.ok ? (f.value <= LUMI_PER_LIO ? `${formatLio(f.value)} LIRH` : 'Fee above 1 LIRH rejected by simulation policy') : f.error)) return result(false, { error: 'invalid-fee' });
     const w = walletView(node, from); const need = a.value + f.value;
     if (w.spendable < need) {
       const maturity = w.spendable + w.immature >= need;
       add(maturity ? 'maturity' : 'balance', false, maturity
-        ? `Only ${formatLio(w.spendable)} LIO is mature; ${formatLio(w.immature)} LIO coinbase rewards are immature (maturity ${node.params.maturity} blocks)`
-        : `Spendable ${formatLio(w.spendable)} LIO is less than amount + fee ${formatLio(need)} LIO`);
+        ? `Only ${formatLio(w.spendable)} LIRH is mature; ${formatLio(w.immature)} LIRH coinbase rewards are immature (maturity ${node.params.maturity} blocks)`
+        : `Spendable ${formatLio(w.spendable)} LIRH is less than amount + fee ${formatLio(need)} LIRH`);
       return result(false, { error: maturity ? 'immature-funds' : 'insufficient-funds' });
     }
-    add('balance', true, `Spendable ${formatLio(w.spendable)} LIO covers ${formatLio(need)} LIO`);
+    add('balance', true, `Spendable ${formatLio(w.spendable)} LIRH covers ${formatLio(need)} LIRH`);
     const inputs = []; let got = 0n;
     for (const u of w.utxos) { if (!u.mature || u.reserved) continue; const [id, vout] = u.outpoint.split(':'); inputs.push({ txid: id, vout: Number(vout), owner: from }); got += u.value; if (got >= need) break; }
     const change = got - need;
     const outputs = [{ value: a.value, address: to }];
     if (change > 0n) outputs.push({ value: change, address: from });
-    add('change', true, `Change ${formatLio(change)} LIO returned to sender`);
+    add('change', true, `Change ${formatLio(change)} LIRH returned to sender`);
     const tx = { version: 1, inputs, outputs };
     return result(true, { tx, txid: txid(tx), amount: a.value, fee: f.value, change });
   }
@@ -567,7 +567,7 @@
       const m = mineHeader(t.header, maxTries);
       const block = finalizeBlock(t.header, t.txs);
       const r = this.submitBlock(nodeName, block);
-      if (r.ok) this.record('block', `Node ${nodeName} mined block ${r.height} (${block.txs.length} tx, fees ${formatLio(t.fees)} LIO)`);
+      if (r.ok) this.record('block', `Node ${nodeName} mined block ${r.height} (${block.txs.length} tx, fees ${formatLio(t.fees)} LIRH)`);
       return Object.assign({ tries: m.tries, block }, r);
     }
     mineBlocks(nodeName, minerAddress, count) {
@@ -583,7 +583,7 @@
       if (!r.ok) return Object.assign(t, { ok: false, error: r.error, checks: t.checks.concat([{ name: 'mempool', ok: false, detail: r.detail || r.error }]) });
       t.checks.push({ name: 'mempool', ok: true, detail: 'Accepted into node ' + nodeName + ' mempool (pending)' });
       this.network.relay(nodeName, 'tx', t.tx); this.network.flush();
-      this.record('tx', `Tx ${t.txid.slice(0, 12)} ${formatLio(t.amount)} LIO pending on node ${nodeName}`);
+      this.record('tx', `Tx ${t.txid.slice(0, 12)} ${formatLio(t.amount)} LIRH pending on node ${nodeName}`);
       return t;
     }
     walletName(address) { const w = this.wallets.find((x) => x.address === address); return w ? w.name : null; }

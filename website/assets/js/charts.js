@@ -30,8 +30,8 @@
 
   var data = schedule();
 
-  document.querySelectorAll('[data-supply-total]').forEach(function (el) { el.textContent = fmtLio(data.total) + ' LIO'; });
-  document.querySelectorAll('[data-supply-spendable]').forEach(function (el) { el.textContent = fmtLio(data.total - INITIAL_SUBSIDY) + ' LIO'; });
+  document.querySelectorAll('[data-supply-total]').forEach(function (el) { el.textContent = fmtLio(data.total) + ' LIRH'; });
+  document.querySelectorAll('[data-supply-spendable]').forEach(function (el) { el.textContent = fmtLio(data.total - INITIAL_SUBSIDY) + ' LIRH'; });
 
   var tbody = document.querySelector('[data-halving-table]');
   if (tbody) {
@@ -58,7 +58,7 @@
   var svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', 'Proposed cumulative LIO supply and block subsidy for the first 12 halving eras. Supply approaches 21 million LIO; subsidy halves from 50 LIO every 210,000 blocks.');
+  svg.setAttribute('aria-label', 'Proposed cumulative LIRH supply and block subsidy for the first 12 halving eras. Supply approaches 21 million LIRH; subsidy halves from 50 LIRH every 210,000 blocks.');
 
   var parts = [];
   [0, 5, 10, 15, 20].forEach(function (m) {
@@ -73,8 +73,8 @@
     if (i % 2 === 0) parts.push('<text x="' + x(i) + '" y="' + (H - P.b + 18) + '" text-anchor="middle" font-size="11" fill="#94A3B8">' + (Number(e.startHeight) / 1000) + 'k</text>');
   });
   parts.push('<text x="' + (P.l + iw / 2) + '" y="' + (H - 6) + '" text-anchor="middle" font-size="11" fill="#94A3B8">Block height</text>');
-  parts.push('<text x="14" y="' + (P.t + ih / 2) + '" font-size="11" fill="#94A3B8" transform="rotate(-90 14 ' + (P.t + ih / 2) + ')" text-anchor="middle">Cumulative supply (LIO)</text>');
-  parts.push('<text x="' + (W - 12) + '" y="' + (P.t + ih / 2) + '" font-size="11" fill="#94A3B8" transform="rotate(90 ' + (W - 12) + ' ' + (P.t + ih / 2) + ')" text-anchor="middle">Subsidy (LIO / block)</text>');
+  parts.push('<text x="14" y="' + (P.t + ih / 2) + '" font-size="11" fill="#94A3B8" transform="rotate(-90 14 ' + (P.t + ih / 2) + ')" text-anchor="middle">Cumulative supply (LIRH)</text>');
+  parts.push('<text x="' + (W - 12) + '" y="' + (P.t + ih / 2) + '" font-size="11" fill="#94A3B8" transform="rotate(90 ' + (W - 12) + ' ' + (P.t + ih / 2) + ')" text-anchor="middle">Subsidy (LIRH / block)</text>');
 
   var sub = '', sup = 'M' + x(0) + ' ' + ySupply(0);
   shown.forEach(function (e, i) {
@@ -102,7 +102,7 @@
     if (!t.hasAttribute || !t.hasAttribute('data-i')) { tip.hidden = true; return; }
     var e = shown[Number(t.getAttribute('data-i'))];
     var rect = host.getBoundingClientRect();
-    tip.innerHTML = 'Era ' + e.era + ' · from block ' + fmtInt(e.startHeight) + '<br>Subsidy ' + fmtLio(e.subsidy) + ' LIO<br>Supply after era ' + fmtLio(e.cumulative) + ' LIO';
+    tip.innerHTML = 'Era ' + e.era + ' · from block ' + fmtInt(e.startHeight) + '<br>Subsidy ' + fmtLio(e.subsidy) + ' LIRH<br>Supply after era ' + fmtLio(e.cumulative) + ' LIRH';
     tip.style.left = (ev.clientX - rect.left) + 'px';
     tip.style.top = (ev.clientY - rect.top) + 'px';
     tip.hidden = false;
